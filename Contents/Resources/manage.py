@@ -32,6 +32,19 @@ def events():
             yield rec, f'Episode {n:03d} {label} production receipt recorded.', 'POD-FR'
     for rec in (FILES/'feed-receipt.json',FILES/'distribution.json',FILES/'llama-review.json',FILES/'limits.json'):
         if rec.is_file():yield rec,rec.stem+' register updated.', 'PUB-333'
+    for rec in (HERE/'social/metricool').glob('*-response.json'):
+        yield rec,'Publisher response recorded for '+rec.stem+'.','PUB-333'
+    for asset in load(FILES/'original-release.json',{}).get('assets',{}).values():
+        if asset.get('state')!='PUBLIC_MEDIA_VERIFIED':continue
+        digest=asset['sha256']
+        if len(digest)!=64 or not all(c in '0123456789abcdef' for c in digest):continue
+        if asset.get('remote_digest')!='sha256:'+digest or not asset.get('url'):continue
+        n=int(asset['seq'])
+        evidence=FILES/'original-host-receipts'/f'{n:03d}-{digest}.json'
+        if not evidence.exists():
+            evidence.parent.mkdir(exist_ok=True)
+            atomic(evidence,asset)
+        yield evidence,f'Episode {n:03d} original MP4 verified on the public media host.','PUB-333'
     for area in ('VIDEOS','ESSAYS','AUDIO','POSTING'):
         pattern='PUBLICATION_MANIFEST.v*.json' if area=='POSTING' else 'INDEX.v*.tsv'
         opts=list((ARCHIVE/area).glob(pattern))
