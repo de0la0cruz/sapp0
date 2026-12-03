@@ -100,7 +100,9 @@ def feed_due():
     current=eligible()
     public_count=sum(1 for r in load(FILES/'original-release.json',{}).get('assets',{}).values() if r.get('state')=='PUBLIC_MEDIA_VERIFIED')
     prior=load(FILES/'feed-receipt.json',{})
-    return bool(current) and (current!=old or public_count!=prior.get('originals_public',0))
+    contact=load(FILES/'public-feed-contact.json',{}).get('approved_public_email') or ''
+    fingerprint=hashlib.sha256(contact.encode()).hexdigest()
+    return bool(current) and (current!=old or public_count!=prior.get('originals_public',0) or fingerprint!=prior.get('public_email_fingerprint'))
 
 def loop():
     import fcntl

@@ -46,12 +46,16 @@ def release():
 def add(node,name,value):
     XML.SubElement(node,name).text=str(value)
 
-def feed(voice,items):
+def feed(voice,items,owner_email=None):
     title='333 Rhizomes · '+VOICE[voice]
     c=XML.Element('rss',{'version':'2.0'});channel=XML.SubElement(c,'channel')
     for k,v in {'title':title,'link':SITE+'/', 'description':'Trois cent trente-trois essais philosophiques sur les arts, la mémoire et l’athéologie. Édition en français avec narration de synthèse.', 'language':'fr-FR','{'+ITUNES+'}author':'Edgar de la Cruz','{'+ITUNES+'}explicit':'true','{'+ITUNES+'}type':'episodic'}.items():add(channel,k,v)
     XML.SubElement(channel,'{'+ITUNES+'}category',{'text':'Society & Culture'}).append(XML.Element('{'+ITUNES+'}category',{'text':'Philosophy'}))
     XML.SubElement(channel,'{'+ITUNES+'}image',{'href':SITE+'/'+voice+'.jpg'})
+    if owner_email:
+        owner=XML.SubElement(channel,'{'+ITUNES+'}owner')
+        add(owner,'{'+ITUNES+'}name','Edgar de la Cruz')
+        add(owner,'{'+ITUNES+'}email',owner_email)
     for script,receipt,asset in reversed(items):
         node=XML.SubElement(channel,'item');add(node,'title',receipt['title'])
         add(node,'description',script['title']+' · '+script['artist']+'. '+script['voice_credit']+' https://github.com/marytts/upmc-jessica-data · https://github.com/marytts/upmc-pierre-data · https://creativecommons.org/licenses/by-sa/4.0/ . '+script['credit']+' '+script['disclaimer'])
@@ -126,11 +130,13 @@ def publish():
         url=row.get('url','')
         if not url.startswith('https://github.com/'+REPO+'/releases/download/') or not url.endswith('.mp4'):continue
         data['originals'].append(dict(seq=seq,name=current['name'],url=url))
-    files={v+'.xml':feed(v,items) for v,items in shows.items()}
+    owner_email=load(ROOT/'var/public-feed-contact.json',{}).get('approved_public_email')
+    files={v+'.xml':feed(v,items,owner_email) for v,items in shows.items()}
     for v in VOICE:files[v+'.jpg']=(ROOT/'distribution'/(v+'.jpg')).read_bytes()
     files['index.html']=(ROOT/'distribution/public.html').read_bytes();files['catalog.json']=json.dumps(data,ensure_ascii=False).encode()
     commit=deploy(files)
     receipt={'site':SITE+'/','commit':commit,'feed_pairs':len(public),'originals_signature':hashlib.sha256(json.dumps(data['originals'],sort_keys=True).encode()).hexdigest(),'originals_public':len(data['originals']),'feed_episodes':public,'created_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    receipt['public_email_fingerprint']=hashlib.sha256((owner_email or '').encode()).hexdigest()
     temp=STAMP.with_suffix('.tmp');temp.write_text(json.dumps(receipt,ensure_ascii=False));os.replace(temp,STAMP)
     print('Feed deployment',commit,len(public),'pairs',flush=True)
 if __name__=='__main__':
