@@ -12,7 +12,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--seq',type=int,required=True);g=p.add_mutually_exclusive_group(required=True);g.add_argument('--part',type=int);g.add_argument('--parts');p.add_argument('--checkout',type=Path,required=True);a=p.parse_args();selected=[a.part] if a.part else [int(x) for x in a.parts.split(',')]
     def git(*args,check=True):
         cmd=['git','-C',str(a.checkout),'-c','credential.helper=','-c','credential.helper=!/opt/homebrew/bin/gh auth git-credential',*args]
-        r=subprocess.run(cmd,capture_output=True,text=True,timeout=900)
+        r=subprocess.run(cmd,capture_output=True,text=True,timeout=1200 if args and args[0]=='push' else 120)
         if check and r.returncode:raise RuntimeError(r.stderr[-2000:])
         return r
     if git('remote','get-url','origin').stdout.strip()!='https://github.com/de0la0cruz/apple-feeds.git':raise ValueError('Unexpected repository')
