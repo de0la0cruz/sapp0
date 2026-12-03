@@ -31,6 +31,15 @@ class Guards(unittest.TestCase):
         self.assertFalse((self.d/'244-youtube-request.json').exists())
         (self.r/'var/original-release.json').write_text(json.dumps({'assets':{'244':{'state':'PUBLIC_MEDIA_VERIFIED'}}}))
         with patch.object(ops.catalog,'posts_by_episode',return_value={}):self.assertEqual(ops.candidates(),[])
+    def test_global_hold_prevents_new_requests_without_blocking_receipts(self):
+        (self.d/'global-submission-hold.json').write_text('{"state":"HOLD"}')
+        self.assertEqual(ops.candidates(),[])
+        with self.assertRaisesRegex(ValueError,'Global submission hold'):ops.prepare(3,'instagram')
+        self.assertFalse((self.d/'003-instagram-request.json').exists())
+        old={'seq':2,'edition':'video','platform':'Instagram · Edgar','state':'SCHEDULED','url':None,'metricool_id':8,'metricool_uuid':'u'}
+        (self.d/'002-instagram-request.json').write_text(json.dumps({'receipt':old}))
+        response=self.r/'published.json';response.write_text(json.dumps({'content':[{'type':'text','text':json.dumps({'data':[{'id':8,'uuid':'u','providers':[{'network':'instagram','status':'PUBLISHED','publicUrl':'https://www.instagram.com/reel/example/'}]}]})}]}))
+        self.assertEqual(ops.reconcile(response)[0]['state'],'LIVE')
     def test_existing_live_kept_and_other_edition_preserved(self):
         row={'seq':2,'edition':'video','platform':'Instagram · Edgar','state':'LIVE','url':'https://www.instagram.com/reel/example/'};ops.upsert(row)
         with self.assertRaisesRegex(ValueError,'downgrade'):ops.upsert(dict(row,state='SCHEDULED',url=None))

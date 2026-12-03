@@ -24,6 +24,8 @@ Run `python3 -B social/audit_schedule.py` to check accepted publication times, d
 
 An unresolved shared-media failure can be retained in `metricool/NNN-media-transport-hold.json` with state `HOLD`. Both candidate selection and request preparation skip that episode until the evidence resolves the hold. Existing uncertain request guards remain separate and must never be deleted to force a retry. A failed provider import does not establish a platform quota or an invalid source file.
 
+The native planner later showed **10 of 20 monthly posts used** for this exact account. `metricool/global-submission-hold.json` therefore blocks all new connector placements until that observed plan capacity is resolved. It does not cancel existing schedules or block receipt reconciliation. Hosting and local preparation can continue. The exact observation is retained in `var/limits.json`, `var/RATE_LIMITS.csv` and the scoped evidence file; no paid upgrade was made.
+
 Run the meaningful guard tests with `python3 -B -m unittest discover -s social -p 'test_*.py' -v`. They cover unknown submissions, absent planner results, canonical permalink validation, preservation of other editions and verified LIVE rows, partial thread outcomes, parent-chain integrity, and accepted schedule audits. Tests do not publish or contact a browser.
 
 Official references: [daily limits](https://help.metricool.com/daily-posting-limits-on-social-media-sh58j), [media requirements](https://help.metricool.com/publishing-requirements-for-images-and-videos-from-metricool-vfc8n), [thread scheduling](https://help.metricool.com/how-to-schedule-threads-in-metricool-qq3fr), and [API schema](https://app.metricool.com/api/swagger.json).

@@ -58,9 +58,16 @@ def media_transport_hold(seq):
     return hold if hold.get('state')=='HOLD' else None
 
 
+def global_submission_hold():
+    path=D/'global-submission-hold.json'
+    hold=json.loads(path.read_text()) if path.exists() else {}
+    return hold if hold.get('state')=='HOLD' else None
+
+
 def prepare(seq,network):
     name=NAMES[network];request=D/f'{seq:03d}-{network}-request.json'
     if request.exists():raise ValueError('Existing attempt/receipt must be reconciled, not repeated')
+    if global_submission_hold():raise ValueError('Global submission hold: reconcile the observed account capacity before new placements')
     if media_transport_hold(seq):raise ValueError('Media transport hold requires reconciliation before another destination submission')
     base=catalog.posts_by_episode().get((seq,name),{})
     if seq==1 and network=='instagram' and base.get('state')=='APPROVAL':
@@ -147,6 +154,7 @@ def reconcile(response):
 
 
 def candidates():
+    if global_submission_hold():return []
     assets=json.loads((R/'var/original-release.json').read_text()).get('assets',{})
     source=catalog.posts_by_episode();result=[]
     for key,asset in sorted(assets.items()):
