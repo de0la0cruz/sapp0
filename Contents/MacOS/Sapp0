@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+appresources="$(cd "$(dirname "$0")/../Resources" && pwd)"
+exec /usr/bin/python3 "$appresources/server.py" "$@"

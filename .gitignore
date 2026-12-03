@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+Contents/Resources/library/
+Contents/Resources/var/
+Contents/Resources/podcasts/episodes/
+Contents/Resources/podcasts/status.json
+*.log
+.env*
+Contents/Resources/originals/media/
+Contents/Resources/podcasts/evidence/
+Contents/Resources/social/captions/
+Contents/Resources/social/next-batch.json
+Contents/Resources/social/*.lock

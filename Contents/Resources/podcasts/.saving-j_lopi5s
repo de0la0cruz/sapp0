@@ -1,0 +1,3099 @@
+{
+  "schema": 1,
+  "updated": "2026-12-03T18:08:56+00:00",
+  "running": true,
+  "pid": 63701,
+  "goal_episodes": 333,
+  "goal_editions": 666,
+  "source_index": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/sources/READINESS_001_333.v4.json",
+  "source_index_sha256": "60864ebfd79d76a4fb0584d8e17fc70e81b0a059c1b6b77e7f7027c17153cc06",
+  "verified_editions": 120,
+  "verified_pairs": 60,
+  "scripts_ready": 60,
+  "by_edition": {
+    "female": 60,
+    "male": 60
+  },
+  "active": [],
+  "errors": {},
+  "rows": [
+    {
+      "seq": 1,
+      "artist": "Kanye West",
+      "title": "La couture dans l’échantillon sonore",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/001/female.mp3",
+          "sha256": "7c2f0745b6bd35515aa755a49384786788204d12093f138af426607a4a67c331",
+          "duration_seconds": 250.37,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:01:36+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/001/male.mp3",
+          "sha256": "11b21fbaa64769c628a658b8b06748c6adb015f9d2d368ad6e3d4108d24f671b",
+          "duration_seconds": 242.58,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:01:47+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "Codex bilingual source comparison complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 2,
+      "artist": "Bianca Censori",
+      "title": "Le contour d'un vêtement",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/002/female.mp3",
+          "sha256": "b23d735c540604ed6dc0c4e90a8d21a983ddca0582cdb7e73054345123a15e97",
+          "duration_seconds": 235.014,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:06:36+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/002/male.mp3",
+          "sha256": "71542274255f7b451b915000e742de8fcfd3eb1700f42775d3a23e9a6e6ec85a",
+          "duration_seconds": 227.409,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:06:45+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 3,
+      "artist": "Drake",
+      "title": "Une mélodie entre les accents",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/003/female.mp3",
+          "sha256": "dc5abbfc5528349522fe1bb1c5a8c3d651cc1a44ba29e72a8f75a0f8321d0d20",
+          "duration_seconds": 237.741,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:06:44+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/003/male.mp3",
+          "sha256": "a8e97fe1f897ae5351fe516742923e1109af05be2d61abe03cc7c82c86519538",
+          "duration_seconds": 226.607,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:06:54+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 4,
+      "artist": "Kim Kardashian",
+      "title": "Le revers du cadre",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/004/female.mp3",
+          "sha256": "eeac4ab4d720fd06e91c384625db4b71ce82413105e799067bc8397867868959",
+          "duration_seconds": 224.441,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:06:51+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/004/male.mp3",
+          "sha256": "34b555c4dead659ce8f435f93a0252116960700f42428030293c4b33f0bac622",
+          "duration_seconds": 217.73,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:07:01+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 5,
+      "artist": "Kendall Jenner",
+      "title": "Le retour",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/005/female.mp3",
+          "sha256": "b707f7c2385c8b43e53f2861851ca464965bbc6e84a5f7fd4ae954c9411f9abf",
+          "duration_seconds": 231.368,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:06:26+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/005/male.mp3",
+          "sha256": "98d13a93ba53504cd4b68401de7a7c766fd8b08f4e6c06ac09117ca7f99ee1dd",
+          "duration_seconds": 220.977,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:06:36+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 6,
+      "artist": "Jimi Hendrix",
+      "title": "Une note après l'hymne",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/006/female.mp3",
+          "sha256": "eeccfc2142ea6fa778810d7ca9829680000bf2f0af50cffe5c66f249ca059369",
+          "duration_seconds": 231.777,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:06:22+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/006/male.mp3",
+          "sha256": "9924d6b5edfac09a58cfc1d27e9fb15084734e7b7316e817c1d9d846e8031fad",
+          "duration_seconds": 220.828,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:06:32+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 7,
+      "artist": "Jim Morrison",
+      "title": "L'espace avant le premier temps",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/007/female.mp3",
+          "sha256": "8346ff65b80a1fac5d32182447030ece7c249691ac8b05d22ef0d731d8beeb7c",
+          "duration_seconds": 223.071,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:06:58+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/007/male.mp3",
+          "sha256": "a14937f8cf5a6cec0174df13616b13ff52aaf0bd0972010d32c1fc9cc0b3709b",
+          "duration_seconds": 218.694,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:07:08+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 8,
+      "artist": "David Bowie",
+      "title": "Une constellation empruntée",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/008/female.mp3",
+          "sha256": "003d85c6794b636040ad662cb5542d26075266facccacdeb4d9ada969f494cf3",
+          "duration_seconds": 250.582,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:07:07+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/008/male.mp3",
+          "sha256": "849ac87b4f453408431d37509e8cac61b2119b44f7b219e2d5561bcc1130549d",
+          "duration_seconds": 236.22,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:07:18+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 9,
+      "artist": "Iggy Pop",
+      "title": "Une scène sans garde-corps",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/009/female.mp3",
+          "sha256": "102cf6661153ea7761ddceb5eacc3113052e975ec9c5c79857648a5df3890a22",
+          "duration_seconds": 235.585,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:07:14+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/009/male.mp3",
+          "sha256": "e9636bbe9a0b34f318fdc91c622bfaf0045b4a7a55c2af7b8b590ed7fecb223b",
+          "duration_seconds": 223.568,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:07:24+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 10,
+      "artist": "Patti Smith",
+      "title": "Un poème trouve un groupe",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/010/female.mp3",
+          "sha256": "ae9b5d984c8bca1654af9035b2fdbd40d5f336f26b6f921650eee1094ef265dc",
+          "duration_seconds": 230.743,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:07:22+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/010/male.mp3",
+          "sha256": "f00396df4739a5d05d2264ac54f88977da8c848c842e4dca87c0b74aa1eaf042",
+          "duration_seconds": 222.28,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:07:32+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 11,
+      "artist": "Lou Reed",
+      "title": "Une voix au niveau de la rue",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/011/female.mp3",
+          "sha256": "42bbd87f4284451cd27c90572292209ee04a692405c98718122b285640a81d17",
+          "duration_seconds": 216.798,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:07:29+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/011/male.mp3",
+          "sha256": "955142fff917c4b5781d6b7b4d6c814f926c7b4aa68b9f27ba19d5218ba8014c",
+          "duration_seconds": 206.895,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:07:38+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 12,
+      "artist": "Debbie Harry",
+      "title": "La surface froide",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/012/female.mp3",
+          "sha256": "b2592b6df2a09d5f7aeaf4e39d1b59f8aa4497752f341a46c90c2b25bd078e61",
+          "duration_seconds": 236.535,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:07:37+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/012/male.mp3",
+          "sha256": "6261c08232600e6023182459caa39068efcbebf1dcb0733d22140d1dfa1a1aed",
+          "duration_seconds": 226.481,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:07:47+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 13,
+      "artist": "Freddie Mercury",
+      "title": "La réponse du champ",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/013/female.mp3",
+          "sha256": "5c21ede098bebcacbc6ceb64edf7b7fcc35b22c892bdeda66940f5d82540775c",
+          "duration_seconds": 228.746,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:07:44+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/013/male.mp3",
+          "sha256": "2cf56fb5bd4d748bccb8f6f4cdb2c39ec112741350e6f10ac8d7632de565c357",
+          "duration_seconds": 221.014,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:07:54+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 14,
+      "artist": "Mick Jagger",
+      "title": "Un pas à côté du battement",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/014/female.mp3",
+          "sha256": "ef13498a9326b907a37db8d0d373a66a18d7953e3b1e313e74ca9ffe85cf505d",
+          "duration_seconds": 226.017,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:07:52+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/014/male.mp3",
+          "sha256": "ad5078306e9048a3da753d4bfacd72f1c52413cd8a815333e9234b3bff07db88",
+          "duration_seconds": 220.665,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:08:01+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 15,
+      "artist": "Keith Richards",
+      "title": "La corde continue de résonner",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/015/female.mp3",
+          "sha256": "b042d98d887a1e0879a5b7629b189b4711b84606cba24f0ea4c76bdcff1298f9",
+          "duration_seconds": 228.051,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:08:00+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/015/male.mp3",
+          "sha256": "559b79aede0db84005046f00c1ce0d784fb66e4eb3fb2eb16f0093a16dc0d1e6",
+          "duration_seconds": 218.67,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:08:09+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 16,
+      "artist": "Robert Plant",
+      "title": "Une voix sur la crête",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/016/female.mp3",
+          "sha256": "00b605beb5f83d0f3f0c43987ff83f305ae80d533ef67b0804d598f4a8f21183",
+          "duration_seconds": 225.974,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:08:07+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/016/male.mp3",
+          "sha256": "c2ec1de531b963dab851f937bc367fcf424c87cc34f693ed7bce355a79032eeb",
+          "duration_seconds": 216.302,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:08:17+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 17,
+      "artist": "Jimmy Page",
+      "title": "Un archet sur six cordes",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/017/female.mp3",
+          "sha256": "e8bd1cca56fd9966ef50d4383935ad1e02ae1176f215799647bf4dd1fd39b6bd",
+          "duration_seconds": 230.944,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:08:15+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/017/male.mp3",
+          "sha256": "13791add8c3e9720c727168ea29c570e34c273f3ca1a5c7410d0de75b61797f2",
+          "duration_seconds": 224.384,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:08:25+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 18,
+      "artist": "Prince",
+      "title": "Pourpre sous la lumière de la scène",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/018/female.mp3",
+          "sha256": "bd97859a520abedddf1c2b08831b6d9ba5190bda29cdecda6eba0a0bfae3a5e1",
+          "duration_seconds": 224.718,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:08:22+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/018/male.mp3",
+          "sha256": "5be48d550e38e24705b4f268fe3f07dbc284b99c5c0d2af7f28658ed56076d9b",
+          "duration_seconds": 218.425,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:08:32+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 19,
+      "artist": "Madonna",
+      "title": "Une pose qui voyage",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/019/female.mp3",
+          "sha256": "c72778b669b833c048a81547b5e631f86781ac83b51009db897121d1e8c519af",
+          "duration_seconds": 228.385,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:08:30+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/019/male.mp3",
+          "sha256": "0b9d2a5112273b4f4f243fb54f03b24d98c37ca682b0e7b442112c4708f52f42",
+          "duration_seconds": 220.56,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:08:40+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 20,
+      "artist": "Grace Jones",
+      "title": "L'angle de l'épaule",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/020/female.mp3",
+          "sha256": "6334619ac3714464f0f2ada1cd73693d467d9e088ee8529cd29532a0a902d858",
+          "duration_seconds": 224.891,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:08:37+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/020/male.mp3",
+          "sha256": "75d76fe42c9d5b492d149be8c016c7efa442a2ec4b08de9aacc3f6a793075dd8",
+          "duration_seconds": 217.623,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:08:46+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 21,
+      "artist": "Tina Turner",
+      "title": "La force d'un repos",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/021/female.mp3",
+          "sha256": "eab0a96b3abeb4355631c6ab3d15c4bf89049465e1fcc4443bfb9bc192969a11",
+          "duration_seconds": 224.672,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:08:44+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/021/male.mp3",
+          "sha256": "d180e8822f6ea51add0561273e36aa463cab59e3fe3dc00b097774f76f2fb9cb",
+          "duration_seconds": 214.85,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:08:53+00:00"
+        }
+      },
+      "mode": "French literary translation of verified English",
+      "linguistic_review": "independent bilingual model review complete",
+      "publication_ready": true
+    },
+    {
+      "seq": 22,
+      "artist": "Aretha Franklin",
+      "title": "The grammar of an answer",
+      "editions": {}
+    },
+    {
+      "seq": 23,
+      "artist": "James Brown",
+      "title": "On the first beat",
+      "editions": {}
+    },
+    {
+      "seq": 24,
+      "artist": "George Clinton",
+      "title": "A spacecraft lands on stage",
+      "editions": {}
+    },
+    {
+      "seq": 25,
+      "artist": "Fela Kuti",
+      "title": "What fits inside a bar",
+      "editions": {}
+    },
+    {
+      "seq": 26,
+      "artist": "Miles Davis",
+      "title": "A trumpet leaves space",
+      "editions": {}
+    },
+    {
+      "seq": 27,
+      "artist": "Nina Simone",
+      "title": "A left hand at the piano",
+      "editions": {}
+    },
+    {
+      "seq": 28,
+      "artist": "Betty Davis",
+      "title": "Ce que le grain accroche",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/028/female.mp3",
+          "sha256": "298cfa61cd5cb1f67a839203fc531ae4fdd3cf45a30434e5335c51fe5b79c136",
+          "duration_seconds": 211.956,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:55:57+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/028/male.mp3",
+          "sha256": "a3f4291d3148a5881ffdf88279127bcdfac11c9941fbc0e18453ed6bf42b037f",
+          "duration_seconds": 204.339,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T17:56:06+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 29,
+      "artist": "Sade",
+      "title": "The edge of a whisper",
+      "editions": {}
+    },
+    {
+      "seq": 30,
+      "artist": "Whitney Houston",
+      "title": "The held breath",
+      "editions": {}
+    },
+    {
+      "seq": 31,
+      "artist": "Michael Jackson",
+      "title": "The floor moves backwards",
+      "editions": {}
+    },
+    {
+      "seq": 32,
+      "artist": "Elton John",
+      "title": "A piano dressed for company",
+      "editions": {}
+    },
+    {
+      "seq": 33,
+      "artist": "Cher",
+      "title": "The audible alteration",
+      "editions": {}
+    },
+    {
+      "seq": 34,
+      "artist": "Dolly Parton",
+      "title": "Whose turn to speak",
+      "editions": {}
+    },
+    {
+      "seq": 35,
+      "artist": "Johnny Cash",
+      "title": "Time kept by a train",
+      "editions": {}
+    },
+    {
+      "seq": 36,
+      "artist": "Bob Marley",
+      "title": "Une porte à contretemps",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/036/female.mp3",
+          "sha256": "8a130bb9fae3ddfaa2c2ff4ebfc82cd37a16e043fef9aaced1cbeae89e9f0353",
+          "duration_seconds": 210.473,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:58:44+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/036/male.mp3",
+          "sha256": "97202e93467ab22a1396109e67dd05ffeed542d45d3b5143485476fb14518997",
+          "duration_seconds": 205.109,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T17:58:53+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 37,
+      "artist": "Stevie Nicks",
+      "title": "A shawl in motion",
+      "editions": {}
+    },
+    {
+      "seq": 38,
+      "artist": "Kate Bush",
+      "title": "A window and a voice",
+      "editions": {}
+    },
+    {
+      "seq": 39,
+      "artist": "Janis Joplin",
+      "title": "The rough part of a note",
+      "editions": {}
+    },
+    {
+      "seq": 40,
+      "artist": "John Lennon",
+      "title": "A piano in a white room",
+      "editions": {}
+    },
+    {
+      "seq": 41,
+      "artist": "Elvis Presley",
+      "title": "The movement the frame misses",
+      "editions": {}
+    },
+    {
+      "seq": 42,
+      "artist": "Kurt Cobain",
+      "title": "Two kinds of loudness",
+      "editions": {}
+    },
+    {
+      "seq": 43,
+      "artist": "Courtney Love",
+      "title": "A frayed edge on the refrain",
+      "editions": {}
+    },
+    {
+      "seq": 44,
+      "artist": "Björk",
+      "title": "L’instrument fait de bouches",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/044/female.mp3",
+          "sha256": "90be54847e7b8aee5a7ef5f9dd2daab1aa23f23aef9cb3db1f8c007de108d953",
+          "duration_seconds": 214.525,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:58:44+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/044/male.mp3",
+          "sha256": "fde76de6f2fd4bae42a36c103a652488fd6f746b78f01f09417d1f01e91736e7",
+          "duration_seconds": 205.887,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T17:58:54+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 45,
+      "artist": "Nick Cave",
+      "title": "A chorus for company",
+      "editions": {}
+    },
+    {
+      "seq": 46,
+      "artist": "Tom Waits",
+      "title": "Percussion in the yard",
+      "editions": {}
+    },
+    {
+      "seq": 47,
+      "artist": "Leonard Cohen",
+      "title": "A staircase of verses",
+      "editions": {}
+    },
+    {
+      "seq": 48,
+      "artist": "Bob Dylan",
+      "title": "The song in another coat",
+      "editions": {}
+    },
+    {
+      "seq": 49,
+      "artist": "Siouxsie Sioux",
+      "title": "Black drawn round an eye",
+      "editions": {}
+    },
+    {
+      "seq": 50,
+      "artist": "Robert Smith",
+      "title": "A chorus through the mist",
+      "editions": {}
+    },
+    {
+      "seq": 51,
+      "artist": "Joe Strummer",
+      "title": "A broadcast without a border",
+      "editions": {}
+    },
+    {
+      "seq": 52,
+      "artist": "John Lydon",
+      "title": "L’accroc dans la voix",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/052/female.mp3",
+          "sha256": "fb955531aabd9986ebdcd0dbbd70c0681d01d62a18c7ffc759515cfa7604f2bd",
+          "duration_seconds": 214.839,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:58:44+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/052/male.mp3",
+          "sha256": "744c6f5fd8e162d6c4ecd6213129a3f78c858ef864526a4d592c5bf51b435146",
+          "duration_seconds": 208.418,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T17:58:54+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 53,
+      "artist": "Joan Jett",
+      "title": "A chord for anyone's hands",
+      "editions": {}
+    },
+    {
+      "seq": 54,
+      "artist": "PJ Harvey",
+      "title": "A change of instrument",
+      "editions": {}
+    },
+    {
+      "seq": 55,
+      "artist": "Trent Reznor",
+      "title": "A noise put in place",
+      "editions": {}
+    },
+    {
+      "seq": 56,
+      "artist": "Axl Rose",
+      "title": "A high note over a crowd",
+      "editions": {}
+    },
+    {
+      "seq": 57,
+      "artist": "Slash",
+      "title": "The long arc of a solo",
+      "editions": {}
+    },
+    {
+      "seq": 58,
+      "artist": "Ozzy Osbourne",
+      "title": "The bell before the band",
+      "editions": {}
+    },
+    {
+      "seq": 59,
+      "artist": "Lemmy Kilmister",
+      "title": "A bass that takes up space",
+      "editions": {}
+    },
+    {
+      "seq": 60,
+      "artist": "Ian Curtis",
+      "title": "Le corps et la pulsation",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/060/female.mp3",
+          "sha256": "db0dbe9b90fb78649d297997e24362b2dc6a9eb053bbb5af658f475de9f94e79",
+          "duration_seconds": 224.755,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:58:45+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/060/male.mp3",
+          "sha256": "e79997081a994a0f5589133a05b2ad2f9937bd914b2bbf055f29342783bf66d2",
+          "duration_seconds": 218.138,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T17:58:55+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 61,
+      "artist": "Kim Gordon",
+      "title": "A bass line as a question",
+      "editions": {}
+    },
+    {
+      "seq": 62,
+      "artist": "Lydia Lunch",
+      "title": "Music at an awkward angle",
+      "editions": {}
+    },
+    {
+      "seq": 63,
+      "artist": "Brian Eno",
+      "title": "A room built of sound",
+      "editions": {}
+    },
+    {
+      "seq": 64,
+      "artist": "Morrissey",
+      "title": "A voice against the jangle",
+      "editions": {}
+    },
+    {
+      "seq": 65,
+      "artist": "Jeff Buckley",
+      "title": "The note before the word",
+      "editions": {}
+    },
+    {
+      "seq": 66,
+      "artist": "St. Vincent",
+      "title": "An angular guitar",
+      "editions": {}
+    },
+    {
+      "seq": 67,
+      "artist": "Marilyn Manson",
+      "title": "The mask in full view",
+      "editions": {}
+    },
+    {
+      "seq": 68,
+      "artist": "Joey Ramone",
+      "title": "On compte, et le groupe s’élance",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/068/female.mp3",
+          "sha256": "f229a934aa7bc8968ac00f513b387e3bb97047d188fa7aa961c4312e6827b082",
+          "duration_seconds": 227.994,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:59:04+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/068/male.mp3",
+          "sha256": "a39dce077cc57d76179576c5db9f3cff963c10be3c073b1c21936b80b33e7ec3",
+          "duration_seconds": 220.401,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T17:59:14+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 69,
+      "artist": "Tupac Shakur",
+      "title": "An address survives its moment",
+      "editions": {}
+    },
+    {
+      "seq": 70,
+      "artist": "The Notorious B.I.G.",
+      "title": "A story on the beat",
+      "editions": {}
+    },
+    {
+      "seq": 71,
+      "artist": "Nas",
+      "title": "A street read at walking pace",
+      "editions": {}
+    },
+    {
+      "seq": 72,
+      "artist": "Jay-Z",
+      "title": "The measure of a pause",
+      "editions": {}
+    },
+    {
+      "seq": 73,
+      "artist": "Eminem",
+      "title": "A rhyme within a rhyme",
+      "editions": {}
+    },
+    {
+      "seq": 74,
+      "artist": "Dr. Dre",
+      "title": "A bass line with air round it",
+      "editions": {}
+    },
+    {
+      "seq": 75,
+      "artist": "Snoop Dogg",
+      "title": "Behind the beat",
+      "editions": {}
+    },
+    {
+      "seq": 76,
+      "artist": "Ice Cube",
+      "title": "Quand la voix change",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/076/female.mp3",
+          "sha256": "d2e7d5bcffa57d71d62176cc2112fd5089c9674ae7fb7c251c98a84f03f85cbe",
+          "duration_seconds": 219.904,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:59:04+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/076/male.mp3",
+          "sha256": "b48ddf4c75c808b48e17738e731f75ebb576a7e53a7b00032d4c1228f9f3b875",
+          "duration_seconds": 215.098,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T17:59:14+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 77,
+      "artist": "Eazy-E",
+      "title": "A voice that carries through",
+      "editions": {}
+    },
+    {
+      "seq": 78,
+      "artist": "Kendrick Lamar",
+      "title": "Several voices in one verse",
+      "editions": {}
+    },
+    {
+      "seq": 79,
+      "artist": "Travis Scott",
+      "title": "The echo sings as well",
+      "editions": {}
+    },
+    {
+      "seq": 80,
+      "artist": "Tyler, the Creator",
+      "title": "The mask changes the colour",
+      "editions": {}
+    },
+    {
+      "seq": 81,
+      "artist": "Frank Ocean",
+      "title": "The space between two halves",
+      "editions": {}
+    },
+    {
+      "seq": 82,
+      "artist": "The Weeknd",
+      "title": "A falsetto after dark",
+      "editions": {}
+    },
+    {
+      "seq": 83,
+      "artist": "Nicki Minaj",
+      "title": "Who is speaking now",
+      "editions": {}
+    },
+    {
+      "seq": 84,
+      "artist": "Megan Thee Stallion",
+      "title": "La syllabe qui porte le poids",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/084/female.mp3",
+          "sha256": "d9fa4424f639fc7679a586c39f032f3d9e43c9e9727053d878c5dd02bd8a8d9f",
+          "duration_seconds": 228.737,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:59:05+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/084/male.mp3",
+          "sha256": "438c6081e32624e1f36c5c82c44dbe403237b25060f9b205327061c635a1fa6b",
+          "duration_seconds": 221.353,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T17:59:15+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 85,
+      "artist": "Cardi B",
+      "title": "A syllable with a face",
+      "editions": {}
+    },
+    {
+      "seq": 86,
+      "artist": "A$AP Rocky",
+      "title": "The cut of the verse",
+      "editions": {}
+    },
+    {
+      "seq": 87,
+      "artist": "Pharrell Williams",
+      "title": "A beat with daylight in it",
+      "editions": {}
+    },
+    {
+      "seq": 88,
+      "artist": "André 3000",
+      "title": "The player changes instruments",
+      "editions": {}
+    },
+    {
+      "seq": 89,
+      "artist": "MF DOOM",
+      "title": "The face made of metal",
+      "editions": {}
+    },
+    {
+      "seq": 90,
+      "artist": "J Dilla",
+      "title": "The unstraightened beat",
+      "editions": {}
+    },
+    {
+      "seq": 91,
+      "artist": "RZA",
+      "title": "The cut between two rooms",
+      "editions": {}
+    },
+    {
+      "seq": 92,
+      "artist": "Rakim",
+      "title": "Deux courants dans la mesure",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/092/female.mp3",
+          "sha256": "461e2e52b079f233b2212d936383cb709f7b97bdb732ebec18c513bda9a95aa4",
+          "duration_seconds": 222.722,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:59:06+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/092/male.mp3",
+          "sha256": "4f42f3c103bc8f6103b45584c5f494d02f963fb0397bda2053930eaa12e0b71c",
+          "duration_seconds": 215.14,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T17:59:15+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 93,
+      "artist": "Chuck D",
+      "title": "A crowd behind the voice",
+      "editions": {}
+    },
+    {
+      "seq": 94,
+      "artist": "Lil Wayne",
+      "title": "A comparison takes a turn",
+      "editions": {}
+    },
+    {
+      "seq": 95,
+      "artist": "Future",
+      "title": "A voice after treatment",
+      "editions": {}
+    },
+    {
+      "seq": 96,
+      "artist": "Playboi Carti",
+      "title": "Sound before the sentence",
+      "editions": {}
+    },
+    {
+      "seq": 97,
+      "artist": "Yasiin Bey",
+      "title": "Two voices share the name",
+      "editions": {}
+    },
+    {
+      "seq": 98,
+      "artist": "Solange",
+      "title": "A seat set aside",
+      "editions": {}
+    },
+    {
+      "seq": 99,
+      "artist": "SZA",
+      "title": "A phrase takes the long way",
+      "editions": {}
+    },
+    {
+      "seq": 100,
+      "artist": "Missy Elliott",
+      "title": "Un cadre plein de rythme",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/100/female.mp3",
+          "sha256": "6bc7710b9a792c178545a1fdabbde7b08234dc93b663039ecbc17ee191673866",
+          "duration_seconds": 228.911,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:59:24+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/100/male.mp3",
+          "sha256": "292e6dee4df359cbf9857d240056b7983878f0e632cd9394e499e04781698214",
+          "duration_seconds": 220.064,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T17:59:35+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 101,
+      "artist": "Lauryn Hill",
+      "title": "A voice between two practices",
+      "editions": {}
+    },
+    {
+      "seq": 102,
+      "artist": "Erykah Badu",
+      "title": "Elastic time at the microphone",
+      "editions": {}
+    },
+    {
+      "seq": 103,
+      "artist": "D'Angelo",
+      "title": "The measured looseness",
+      "editions": {}
+    },
+    {
+      "seq": 104,
+      "artist": "Aaliyah",
+      "title": "A light line over a broken beat",
+      "editions": {}
+    },
+    {
+      "seq": 105,
+      "artist": "Janet Jackson",
+      "title": "Steps with an audible edge",
+      "editions": {}
+    },
+    {
+      "seq": 106,
+      "artist": "Bad Bunny",
+      "title": "A language at full volume",
+      "editions": {}
+    },
+    {
+      "seq": 107,
+      "artist": "Rosalía",
+      "title": "Hands as instruments",
+      "editions": {}
+    },
+    {
+      "seq": 108,
+      "artist": "Burna Boy",
+      "title": "Un rythme traverse l’eau",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/108/female.mp3",
+          "sha256": "8ea91b90594d46a411408d26b1d4ae4a49ec70eec42523caf6daca8578cb2200",
+          "duration_seconds": 217.812,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:59:24+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/108/male.mp3",
+          "sha256": "fe282bd049075f9af7521791f12d7e335f0ea13a8a18eb2687bbc53ce52fe8c4",
+          "duration_seconds": 209.708,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T17:59:34+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 109,
+      "artist": "Tems",
+      "title": "The low register carries",
+      "editions": {}
+    },
+    {
+      "seq": 110,
+      "artist": "Amy Winehouse",
+      "title": "The turn of a vowel",
+      "editions": {}
+    },
+    {
+      "seq": 111,
+      "artist": "Lana Del Rey",
+      "title": "A landscape on a record",
+      "editions": {}
+    },
+    {
+      "seq": 112,
+      "artist": "Lady Gaga",
+      "title": "The hinge of a costume",
+      "editions": {}
+    },
+    {
+      "seq": 113,
+      "artist": "Rihanna",
+      "title": "A tune under an umbrella",
+      "editions": {}
+    },
+    {
+      "seq": 114,
+      "artist": "Beyoncé",
+      "title": "The voice inside the formation",
+      "editions": {}
+    },
+    {
+      "seq": 115,
+      "artist": "Wizkid",
+      "title": "The time between two beats",
+      "editions": {}
+    },
+    {
+      "seq": 116,
+      "artist": "Doja Cat",
+      "title": "La vitesse du changement",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/116/female.mp3",
+          "sha256": "dc757e14a208473444f1c457d48910b7490a21a47b0128b06e05c980ceb54ea2",
+          "duration_seconds": 207.185,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:59:24+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/116/male.mp3",
+          "sha256": "3a1b031ad32eec0afaef8b09392dcc5221c8510cd2d55acbf8cd7b2b1aacb576",
+          "duration_seconds": 198.942,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T17:59:34+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 117,
+      "artist": "Adele",
+      "title": "A room cleared for a voice",
+      "editions": {}
+    },
+    {
+      "seq": 118,
+      "artist": "Usher",
+      "title": "A dancer's punctuation",
+      "editions": {}
+    },
+    {
+      "seq": 119,
+      "artist": "Justin Bieber",
+      "title": "A song enters through a screen",
+      "editions": {}
+    },
+    {
+      "seq": 120,
+      "artist": "Bruno Mars",
+      "title": "A band that moves together",
+      "editions": {}
+    },
+    {
+      "seq": 121,
+      "artist": "Thom Yorke",
+      "title": "The falsetto and the circuitry",
+      "editions": {}
+    },
+    {
+      "seq": 122,
+      "artist": "FKA twigs",
+      "title": "A voice aloft",
+      "editions": {}
+    },
+    {
+      "seq": 123,
+      "artist": "SOPHIE",
+      "title": "Matter made from a sound",
+      "editions": {}
+    },
+    {
+      "seq": 124,
+      "artist": "Billie Eilish",
+      "title": "Un microphone rapproché",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/124/female.mp3",
+          "sha256": "623144112e28767984aa67ae65272e144c92b8b6e1d1aaed2a8a8843eb5aaafa",
+          "duration_seconds": 208.103,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:59:25+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/124/male.mp3",
+          "sha256": "640e14f149f1bb9883b59434f1783f3b611a726fbe6be21eaff4e9f0818c2788",
+          "duration_seconds": 200.708,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T17:59:34+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 125,
+      "artist": "Naomi Campbell",
+      "title": "The length of the stride",
+      "editions": {}
+    },
+    {
+      "seq": 126,
+      "artist": "Cindy Crawford",
+      "title": "What the cover can hold",
+      "editions": {}
+    },
+    {
+      "seq": 127,
+      "artist": "Kate Moss",
+      "title": "A silhouette and a decade",
+      "editions": {}
+    },
+    {
+      "seq": 128,
+      "artist": "Linda Evangelista",
+      "title": "The art of changing outline",
+      "editions": {}
+    },
+    {
+      "seq": 129,
+      "artist": "Christy Turlington",
+      "title": "A portrait between pages",
+      "editions": {}
+    },
+    {
+      "seq": 130,
+      "artist": "Iman",
+      "title": "Where the palette begins",
+      "editions": {}
+    },
+    {
+      "seq": 131,
+      "artist": "Gia Carangi",
+      "title": "The pause before the shutter",
+      "editions": {}
+    },
+    {
+      "seq": 132,
+      "artist": "Twiggy",
+      "title": "Le trait du crayon",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/132/female.mp3",
+          "sha256": "16f7ace616b019ac04406dd3148994fc09445d065f9794d4da8b536459818fdf",
+          "duration_seconds": 216.616,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:59:36+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/132/male.mp3",
+          "sha256": "2e40ce99a948c418e476aa67d5f4b42639983c93b954c6ba45feeede824753cd",
+          "duration_seconds": 206.945,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T17:59:45+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 133,
+      "artist": "Lauren Hutton",
+      "title": "A detail that stays",
+      "editions": {}
+    },
+    {
+      "seq": 134,
+      "artist": "Beverly Johnson",
+      "title": "The cover becomes a door",
+      "editions": {}
+    },
+    {
+      "seq": 135,
+      "artist": "Claudia Schiffer",
+      "title": "Repetition on the page",
+      "editions": {}
+    },
+    {
+      "seq": 136,
+      "artist": "Shalom Harlow",
+      "title": "Paint reaches the dress",
+      "editions": {}
+    },
+    {
+      "seq": 137,
+      "artist": "Stella Tennant",
+      "title": "An angular line in motion",
+      "editions": {}
+    },
+    {
+      "seq": 138,
+      "artist": "Gisele Bündchen",
+      "title": "A walk makes weather",
+      "editions": {}
+    },
+    {
+      "seq": 139,
+      "artist": "Cara Delevingne",
+      "title": "A face in two media",
+      "editions": {}
+    },
+    {
+      "seq": 140,
+      "artist": "Bella Hadid",
+      "title": "Le retour du manteau",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/140/female.mp3",
+          "sha256": "b8c588f64eef0779e9d18ba00eb70b0d445ff87370b9db33e05875a72b7e32f8",
+          "duration_seconds": 215.803,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:59:43+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/140/male.mp3",
+          "sha256": "40083f712e068051fdbcdc8e163a012f2198dbb74377d727ae39ed5c811c7bd9",
+          "duration_seconds": 207.34,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T17:59:53+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 141,
+      "artist": "Adut Akech",
+      "title": "A dress assembles itself",
+      "editions": {}
+    },
+    {
+      "seq": 142,
+      "artist": "Alek Wek",
+      "title": "What light is measured for",
+      "editions": {}
+    },
+    {
+      "seq": 143,
+      "artist": "Jerry Hall",
+      "title": "A pose held through time",
+      "editions": {}
+    },
+    {
+      "seq": 144,
+      "artist": "Virgil Abloh",
+      "title": "The quotation marks on the object",
+      "editions": {}
+    },
+    {
+      "seq": 145,
+      "artist": "Alexander McQueen",
+      "title": "The dress after the machine",
+      "editions": {}
+    },
+    {
+      "seq": 146,
+      "artist": "John Galliano",
+      "title": "A coat cut on the bias",
+      "editions": {}
+    },
+    {
+      "seq": 147,
+      "artist": "Karl Lagerfeld",
+      "title": "A vocabulary in tweed",
+      "editions": {}
+    },
+    {
+      "seq": 148,
+      "artist": "Yves Saint Laurent",
+      "title": "Le smoking au seuil",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/148/female.mp3",
+          "sha256": "386a885fecdb799a0c8ce3fffef3019f8eaaada499dd7e6231365ba5303881e2",
+          "duration_seconds": 220.946,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:59:44+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/148/male.mp3",
+          "sha256": "2936fa4413115ac165079d25906dcbb5245b1920cc9b29f22bd73fa51cbea56c",
+          "duration_seconds": 208.732,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T17:59:54+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 149,
+      "artist": "Coco Chanel",
+      "title": "A pocket that a hand can use",
+      "editions": {}
+    },
+    {
+      "seq": 150,
+      "artist": "Rei Kawakubo",
+      "title": "The disputed outline",
+      "editions": {}
+    },
+    {
+      "seq": 151,
+      "artist": "Vivienne Westwood",
+      "title": "A seam left showing",
+      "editions": {}
+    },
+    {
+      "seq": 152,
+      "artist": "Jean-Paul Gaultier",
+      "title": "A stripe crosses the room",
+      "editions": {}
+    },
+    {
+      "seq": 153,
+      "artist": "Tom Ford",
+      "title": "The weight of a lapel",
+      "editions": {}
+    },
+    {
+      "seq": 154,
+      "artist": "Donatella Versace",
+      "title": "A print refuses the background",
+      "editions": {}
+    },
+    {
+      "seq": 155,
+      "artist": "Miuccia Prada",
+      "title": "Nylon in an unexpected room",
+      "editions": {}
+    },
+    {
+      "seq": 156,
+      "artist": "Marc Jacobs",
+      "title": "Une allure grunge sur le podium",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/156/female.mp3",
+          "sha256": "1c8358ebb366f4aa254f726fc7dbc11fb842750abad0a2e3e12a99e2fb7b95c2",
+          "duration_seconds": 218.3,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:59:44+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/156/male.mp3",
+          "sha256": "5f2ae52ebeca910c22abf892702102e77614c8eca507c11a31ac6631380f994e",
+          "duration_seconds": 210.08,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T17:59:54+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 157,
+      "artist": "Rick Owens",
+      "title": "A hem near the ground",
+      "editions": {}
+    },
+    {
+      "seq": 158,
+      "artist": "Michele Lamy",
+      "title": "An ornament at the wrist",
+      "editions": {}
+    },
+    {
+      "seq": 159,
+      "artist": "Demna",
+      "title": "An altered proportion",
+      "editions": {}
+    },
+    {
+      "seq": 160,
+      "artist": "Hedi Slimane",
+      "title": "A narrow suit and a wide stage",
+      "editions": {}
+    },
+    {
+      "seq": 161,
+      "artist": "Martin Margiela",
+      "title": "Four stitches at the back",
+      "editions": {}
+    },
+    {
+      "seq": 162,
+      "artist": "Azzedine Alaïa",
+      "title": "A shape that needs a body",
+      "editions": {}
+    },
+    {
+      "seq": 163,
+      "artist": "Thierry Mugler",
+      "title": "The silhouette as architecture",
+      "editions": {}
+    },
+    {
+      "seq": 164,
+      "artist": "Issey Miyake",
+      "title": "Quand le pli s’ouvre",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/164/female.mp3",
+          "sha256": "e9f01bcfaee1b5896e9a9e09fdf991895727462f33883c8f49f0982a0382a5bb",
+          "duration_seconds": 213.04,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:59:44+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/164/male.mp3",
+          "sha256": "3fc3e0f02845a90d5c29ba3bcad0a7c0b1194f01e42d0b08f39c91109fb82a33",
+          "duration_seconds": 198.342,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T17:59:54+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 165,
+      "artist": "Yohji Yamamoto",
+      "title": "The space within the coat",
+      "editions": {}
+    },
+    {
+      "seq": 166,
+      "artist": "Anna Wintour",
+      "title": "The act of choosing a cover",
+      "editions": {}
+    },
+    {
+      "seq": 167,
+      "artist": "André Leon Talley",
+      "title": "A cape occupies a sentence",
+      "editions": {}
+    },
+    {
+      "seq": 168,
+      "artist": "Jack Nicholson",
+      "title": "A pause before the grin",
+      "editions": {}
+    },
+    {
+      "seq": 169,
+      "artist": "Al Pacino",
+      "title": "A door closes slowly",
+      "editions": {}
+    },
+    {
+      "seq": 170,
+      "artist": "Robert De Niro",
+      "title": "The mirror cannot answer",
+      "editions": {}
+    },
+    {
+      "seq": 171,
+      "artist": "Marlon Brando",
+      "title": "The quiet voice in the room",
+      "editions": {}
+    },
+    {
+      "seq": 172,
+      "artist": "Samuel L. Jackson",
+      "title": "La réplique et son auditeur",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/172/female.mp3",
+          "sha256": "8e7f6c630fcb1ba5a55a030db67440118b3fe7455951c3976b084b5f553da7d8",
+          "duration_seconds": 229.835,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T17:59:56+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/172/male.mp3",
+          "sha256": "64549b3b526789cd13e20cdd5f1ae39f1ad6c8780b19f36ff208b293dc5a9bb8",
+          "duration_seconds": 215.067,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:00:05+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 173,
+      "artist": "Denzel Washington",
+      "title": "A fence in a back garden",
+      "editions": {}
+    },
+    {
+      "seq": 174,
+      "artist": "Leonardo DiCaprio",
+      "title": "A figure against the horizon",
+      "editions": {}
+    },
+    {
+      "seq": 175,
+      "artist": "Brad Pitt",
+      "title": "A gesture in the ensemble",
+      "editions": {}
+    },
+    {
+      "seq": 176,
+      "artist": "Angelina Jolie",
+      "title": "A figure made from light",
+      "editions": {}
+    },
+    {
+      "seq": 177,
+      "artist": "Uma Thurman",
+      "title": "A dance between cuts",
+      "editions": {}
+    },
+    {
+      "seq": 178,
+      "artist": "Winona Ryder",
+      "title": "A visitor with scissors for hands",
+      "editions": {}
+    },
+    {
+      "seq": 179,
+      "artist": "Keanu Reeves",
+      "title": "A choice rendered visible",
+      "editions": {}
+    },
+    {
+      "seq": 180,
+      "artist": "Tilda Swinton",
+      "title": "Ce que reconnaît un visage",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/180/female.mp3",
+          "sha256": "6c04a76b74ad74f38bc6230ccd963fd8201dc7d3178a410196e84681407036ef",
+          "duration_seconds": 235.121,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:00:04+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/180/male.mp3",
+          "sha256": "b2cb242e837605d8f8591f833b0fc2a40f30d97736bc73236534178528c22cf9",
+          "duration_seconds": 226.146,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:00:14+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 181,
+      "artist": "Cate Blanchett",
+      "title": "Several people at one lectern",
+      "editions": {}
+    },
+    {
+      "seq": 182,
+      "artist": "Nicole Kidman",
+      "title": "Chalk lines for walls",
+      "editions": {}
+    },
+    {
+      "seq": 183,
+      "artist": "Penélope Cruz",
+      "title": "The room that the camera warms",
+      "editions": {}
+    },
+    {
+      "seq": 184,
+      "artist": "Salma Hayek",
+      "title": "A painter in a frame",
+      "editions": {}
+    },
+    {
+      "seq": 185,
+      "artist": "Monica Bellucci",
+      "title": "The gaze across the square",
+      "editions": {}
+    },
+    {
+      "seq": 186,
+      "artist": "Isabelle Huppert",
+      "title": "A face withholds the answer",
+      "editions": {}
+    },
+    {
+      "seq": 187,
+      "artist": "Heath Ledger",
+      "title": "A smile painted in advance",
+      "editions": {}
+    },
+    {
+      "seq": 188,
+      "artist": "Joaquin Phoenix",
+      "title": "Une voix sans corps visible",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/188/female.mp3",
+          "sha256": "2a94b6605249ad8ac13f52118cf360fa7280ae727c33e2948067e4f38e881f34",
+          "duration_seconds": 232.589,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:00:04+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/188/male.mp3",
+          "sha256": "0f455d3ec47d2622f4e58cb91df7157d1c03c9c45aa3d5f0065cd56fbf3240e6",
+          "duration_seconds": 222.256,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:00:14+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 189,
+      "artist": "James Dean",
+      "title": "The red jacket outlasts the scene",
+      "editions": {}
+    },
+    {
+      "seq": 190,
+      "artist": "Marilyn Monroe",
+      "title": "A comic beat held open",
+      "editions": {}
+    },
+    {
+      "seq": 191,
+      "artist": "Charlie Chaplin",
+      "title": "A boot at the table",
+      "editions": {}
+    },
+    {
+      "seq": 192,
+      "artist": "Clint Eastwood",
+      "title": "A face framed by a brim",
+      "editions": {}
+    },
+    {
+      "seq": 193,
+      "artist": "Steve McQueen",
+      "title": "A chase with gradients",
+      "editions": {}
+    },
+    {
+      "seq": 194,
+      "artist": "Sigourney Weaver",
+      "title": "A door aboard a ship",
+      "editions": {}
+    },
+    {
+      "seq": 195,
+      "artist": "Michelle Yeoh",
+      "title": "The balance before the leap",
+      "editions": {}
+    },
+    {
+      "seq": 196,
+      "artist": "Maggie Cheung",
+      "title": "Une robe au retour du couloir",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/196/female.mp3",
+          "sha256": "88140bc39f05fadb750665c040344e5b3ab8230df0d8fe01acc5f365878f95c5",
+          "duration_seconds": 216.626,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:00:04+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/196/male.mp3",
+          "sha256": "e36a330803647092eaab14f187690a95ce14ccd108f3aeb3ea3c17ba26203e99",
+          "duration_seconds": 205.422,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:00:13+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 197,
+      "artist": "Tony Leung Chiu-wai",
+      "title": "A glance held back",
+      "editions": {}
+    },
+    {
+      "seq": 198,
+      "artist": "Bruce Lee",
+      "title": "The space around a movement",
+      "editions": {}
+    },
+    {
+      "seq": 199,
+      "artist": "Zendaya",
+      "title": "The stills and the sequence",
+      "editions": {}
+    },
+    {
+      "seq": 200,
+      "artist": "Lupita Nyong'o",
+      "title": "A voice meets its double",
+      "editions": {}
+    },
+    {
+      "seq": 201,
+      "artist": "Viola Davis",
+      "title": "A silence with weight",
+      "editions": {}
+    },
+    {
+      "seq": 202,
+      "artist": "Angela Bassett",
+      "title": "An actor keeping time",
+      "editions": {}
+    },
+    {
+      "seq": 203,
+      "artist": "Pam Grier",
+      "title": "A route through the airport",
+      "editions": {}
+    },
+    {
+      "seq": 204,
+      "artist": "Eva Green",
+      "title": "Une réponse sous le regard",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/204/female.mp3",
+          "sha256": "103dbd257f1e19540b6f8334bc74261f919b7774a1e4163efc2eba73dd589584",
+          "duration_seconds": 234.785,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:00:05+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/204/male.mp3",
+          "sha256": "46add484b0d11c60b9739fea8e2b98f67be5bb1ed1e19c19993a05e8f043dc75",
+          "duration_seconds": 223.361,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:00:15+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 205,
+      "artist": "Quentin Tarantino",
+      "title": "What a cut puts first",
+      "editions": {}
+    },
+    {
+      "seq": 206,
+      "artist": "Martin Scorsese",
+      "title": "The long way through the kitchen",
+      "editions": {}
+    },
+    {
+      "seq": 207,
+      "artist": "Francis Ford Coppola",
+      "title": "The sound behind the sound",
+      "editions": {}
+    },
+    {
+      "seq": 208,
+      "artist": "Spike Lee",
+      "title": "A neighbourhood in the heat",
+      "editions": {}
+    },
+    {
+      "seq": 209,
+      "artist": "Wong Kar-wai",
+      "title": "A clock in the corridor",
+      "editions": {}
+    },
+    {
+      "seq": 210,
+      "artist": "David Lynch",
+      "title": "A curtain in a room",
+      "editions": {}
+    },
+    {
+      "seq": 211,
+      "artist": "Stanley Kubrick",
+      "title": "A match across ages",
+      "editions": {}
+    },
+    {
+      "seq": 212,
+      "artist": "Sofia Coppola",
+      "title": "La fenêtre du visiteur",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/212/female.mp3",
+          "sha256": "57f67aee9f3f7626b9a1046d385cf95ed55bd729150b594c6dff43e51eacf2e3",
+          "duration_seconds": 215.338,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:00:15+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/212/male.mp3",
+          "sha256": "503f1ebecca7a94f0ffa18fbe15658c6dda22846ce22e84ae786fa184c5bb964",
+          "duration_seconds": 208.059,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:00:25+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 213,
+      "artist": "Paul Thomas Anderson",
+      "title": "A story in several houses",
+      "editions": {}
+    },
+    {
+      "seq": 214,
+      "artist": "Wes Anderson",
+      "title": "The edge of a symmetrical room",
+      "editions": {}
+    },
+    {
+      "seq": 215,
+      "artist": "Lars von Trier",
+      "title": "A town marked on the floor",
+      "editions": {}
+    },
+    {
+      "seq": 216,
+      "artist": "Pedro Almodóvar",
+      "title": "Red in the next room",
+      "editions": {}
+    },
+    {
+      "seq": 217,
+      "artist": "Park Chan-wook",
+      "title": "The second telling",
+      "editions": {}
+    },
+    {
+      "seq": 218,
+      "artist": "Akira Kurosawa",
+      "title": "Rain across the threshold",
+      "editions": {}
+    },
+    {
+      "seq": 219,
+      "artist": "Jean-Luc Godard",
+      "title": "A jump in the street",
+      "editions": {}
+    },
+    {
+      "seq": 220,
+      "artist": "Agnès Varda",
+      "title": "Ce qu'une main peut encore ramasser",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/220/female.mp3",
+          "sha256": "d5842b34fc7ec443b189bc15085f6cca564607f83def9877dbb680d763a6b7c4",
+          "duration_seconds": 209.113,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:00:22+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/220/male.mp3",
+          "sha256": "a936a3a37b44f151775eb63645157cd214337999b1fca1a9d7522123218534c3",
+          "duration_seconds": 202.368,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:00:32+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 221,
+      "artist": "Claire Denis",
+      "title": "Bodies in formation",
+      "editions": {}
+    },
+    {
+      "seq": 222,
+      "artist": "Jordan Peele",
+      "title": "The sound of a teaspoon",
+      "editions": {}
+    },
+    {
+      "seq": 223,
+      "artist": "Steve McQueen (director)",
+      "title": "A view beside a photograph",
+      "editions": {}
+    },
+    {
+      "seq": 224,
+      "artist": "John Waters",
+      "title": "The shoes on the pavement",
+      "editions": {}
+    },
+    {
+      "seq": 225,
+      "artist": "Jean-Michel Basquiat",
+      "title": "A crown drawn in a hurry",
+      "editions": {}
+    },
+    {
+      "seq": 226,
+      "artist": "Keith Haring",
+      "title": "A line that walks",
+      "editions": {}
+    },
+    {
+      "seq": 227,
+      "artist": "Andy Warhol",
+      "title": "The second print",
+      "editions": {}
+    },
+    {
+      "seq": 228,
+      "artist": "Cindy Sherman",
+      "title": "Un film qui n'a jamais existé",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/228/female.mp3",
+          "sha256": "3c3242e3f4544a8a927683caedcd77052963ae50e5ab1c0a4adeb78232d4e34b",
+          "duration_seconds": 212.634,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:00:24+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/228/male.mp3",
+          "sha256": "0db4fbca43c358d23470c640d78882eba51ac3b1a4e69512c9bbec002c9a5356",
+          "duration_seconds": 204.855,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:00:34+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 229,
+      "artist": "Barbara Kruger",
+      "title": "A pronoun in public",
+      "editions": {}
+    },
+    {
+      "seq": 230,
+      "artist": "Jeff Koons",
+      "title": "A balloon that weighs a great deal",
+      "editions": {}
+    },
+    {
+      "seq": 231,
+      "artist": "Damien Hirst",
+      "title": "Glass between the bodies",
+      "editions": {}
+    },
+    {
+      "seq": 232,
+      "artist": "Kara Walker",
+      "title": "The silhouette and the wall",
+      "editions": {}
+    },
+    {
+      "seq": 233,
+      "artist": "Kehinde Wiley",
+      "title": "The pose changes hands",
+      "editions": {}
+    },
+    {
+      "seq": 234,
+      "artist": "Yayoi Kusama",
+      "title": "The reflection beyond my shoulder",
+      "editions": {}
+    },
+    {
+      "seq": 235,
+      "artist": "Marina Abramović",
+      "title": "A chair facing a chair",
+      "editions": {}
+    },
+    {
+      "seq": 236,
+      "artist": "Ai Weiwei",
+      "title": "Une graine dans le champ",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/236/female.mp3",
+          "sha256": "a81451ead76ca52d85e196c216d3120cd7329f31afa5e80a1dd31b0d8037477b",
+          "duration_seconds": 214.466,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:00:24+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/236/male.mp3",
+          "sha256": "bbd60459d8da1e77f8b99805b4fbed3785f72a882cbfd52734aaa47995f43707",
+          "duration_seconds": 208.174,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:00:34+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 237,
+      "artist": "Takashi Murakami",
+      "title": "The face of a flower",
+      "editions": {}
+    },
+    {
+      "seq": 238,
+      "artist": "Jenny Holzer",
+      "title": "Words crossing a building",
+      "editions": {}
+    },
+    {
+      "seq": 239,
+      "artist": "Nan Goldin",
+      "title": "The interval between slides",
+      "editions": {}
+    },
+    {
+      "seq": 240,
+      "artist": "Robert Mapplethorpe",
+      "title": "A flower held in light",
+      "editions": {}
+    },
+    {
+      "seq": 241,
+      "artist": "Helmut Newton",
+      "title": "The heel and the pavement",
+      "editions": {}
+    },
+    {
+      "seq": 242,
+      "artist": "Richard Avedon",
+      "title": "A background stripped bare",
+      "editions": {}
+    },
+    {
+      "seq": 243,
+      "artist": "Irving Penn",
+      "title": "A corner made for portraits",
+      "editions": {}
+    },
+    {
+      "seq": 244,
+      "artist": "Annie Leibovitz",
+      "title": "Ce que prête un décor",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/244/female.mp3",
+          "sha256": "52d59a0c5d32b54a33a99dcfcd7fbd104eb0e0dbb486626fca2292bad15c06c4",
+          "duration_seconds": 201.559,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:00:24+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/244/male.mp3",
+          "sha256": "03542ac131bb53c82c7c9e2e24031202b46dfd9b17284e238c7b74ea83d96a4e",
+          "duration_seconds": 192.294,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:00:33+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 245,
+      "artist": "Peter Lindbergh",
+      "title": "The light left on a face",
+      "editions": {}
+    },
+    {
+      "seq": 246,
+      "artist": "Juergen Teller",
+      "title": "An uncompromising flash",
+      "editions": {}
+    },
+    {
+      "seq": 247,
+      "artist": "Wolfgang Tillmans",
+      "title": "A photograph pinned to a wall",
+      "editions": {}
+    },
+    {
+      "seq": 248,
+      "artist": "Francesca Woodman",
+      "title": "A figure during the exposure",
+      "editions": {}
+    },
+    {
+      "seq": 249,
+      "artist": "Diane Arbus",
+      "title": "The distance to the sitter",
+      "editions": {}
+    },
+    {
+      "seq": 250,
+      "artist": "Gordon Parks",
+      "title": "A broom before a flag",
+      "editions": {}
+    },
+    {
+      "seq": 251,
+      "artist": "Lucian Freud",
+      "title": "A surface made slowly",
+      "editions": {}
+    },
+    {
+      "seq": 252,
+      "artist": "David Hockney",
+      "title": "L’eau après le plongeon",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/252/female.mp3",
+          "sha256": "d8a7621fe420276643fba7daa7c0a58108057691591010529862ccc83dda79ac",
+          "duration_seconds": 218.265,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:00:35+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/252/male.mp3",
+          "sha256": "7690a511dcdb26e80668aa7ea78f8f98e7b70a31ae11bf59c75f1367e4b192ff",
+          "duration_seconds": 206.806,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:00:44+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 253,
+      "artist": "Louise Bourgeois",
+      "title": "The space beneath the spider",
+      "editions": {}
+    },
+    {
+      "seq": 254,
+      "artist": "Ana Mendieta",
+      "title": "A figure traced in earth",
+      "editions": {}
+    },
+    {
+      "seq": 255,
+      "artist": "James Joyce",
+      "title": "A city walked into a book",
+      "editions": {}
+    },
+    {
+      "seq": 256,
+      "artist": "Ezra Pound",
+      "title": "A short poem at a station",
+      "editions": {}
+    },
+    {
+      "seq": 257,
+      "artist": "T. S. Eliot",
+      "title": "Voices on the same page",
+      "editions": {}
+    },
+    {
+      "seq": 258,
+      "artist": "Virginia Woolf",
+      "title": "A clock strikes across town",
+      "editions": {}
+    },
+    {
+      "seq": 259,
+      "artist": "Marcel Proust",
+      "title": "A mouthful opens a room",
+      "editions": {}
+    },
+    {
+      "seq": 260,
+      "artist": "Franz Kafka",
+      "title": "Une porte familière",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/260/female.mp3",
+          "sha256": "cba21bdaf37280c2e06b7de85ee4e81ec9ffce24072a6c4d0c50b649bc08c00e",
+          "duration_seconds": 204.751,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:00:41+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/260/male.mp3",
+          "sha256": "83338631c3f1f1eeb76f46752eb6c13529ceb386d59cde7e5741f989f6bda5a5",
+          "duration_seconds": 196.229,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:00:49+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 261,
+      "artist": "Samuel Beckett",
+      "title": "A tree and an appointment",
+      "editions": {}
+    },
+    {
+      "seq": 262,
+      "artist": "William Faulkner",
+      "title": "A story told by turns",
+      "editions": {}
+    },
+    {
+      "seq": 263,
+      "artist": "Jorge Luis Borges",
+      "title": "A book without a last shelf",
+      "editions": {}
+    },
+    {
+      "seq": 264,
+      "artist": "Gertrude Stein",
+      "title": "A word on its return",
+      "editions": {}
+    },
+    {
+      "seq": 265,
+      "artist": "Ernest Hemingway",
+      "title": "An omission with weight",
+      "editions": {}
+    },
+    {
+      "seq": 266,
+      "artist": "F. Scott Fitzgerald",
+      "title": "A light across the water",
+      "editions": {}
+    },
+    {
+      "seq": 267,
+      "artist": "Vladimir Nabokov",
+      "title": "A poem and its unruly notes",
+      "editions": {}
+    },
+    {
+      "seq": 268,
+      "artist": "Federico García Lorca",
+      "title": "Une maison aux volets clos",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/268/female.mp3",
+          "sha256": "8d4e522922cd5fab51a2b79146e954b25fea0cedee82ff4c7971b69dd4305fe2",
+          "duration_seconds": 225.483,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:00:44+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/268/male.mp3",
+          "sha256": "11254155e4d0e16cded7e510619d77afe56792a0537b93a84971597aedaa1f0e",
+          "duration_seconds": 214.721,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:00:54+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 269,
+      "artist": "Fernando Pessoa",
+      "title": "One desk and many writers",
+      "editions": {}
+    },
+    {
+      "seq": 270,
+      "artist": "Clarice Lispector",
+      "title": "An ordinary room grows strange",
+      "editions": {}
+    },
+    {
+      "seq": 271,
+      "artist": "Gabriel García Márquez",
+      "title": "A town with recurring names",
+      "editions": {}
+    },
+    {
+      "seq": 272,
+      "artist": "Langston Hughes",
+      "title": "A line that keeps time",
+      "editions": {}
+    },
+    {
+      "seq": 273,
+      "artist": "Zora Neale Hurston",
+      "title": "A story told on a porch",
+      "editions": {}
+    },
+    {
+      "seq": 274,
+      "artist": "Ralph Ellison",
+      "title": "A lit room underground",
+      "editions": {}
+    },
+    {
+      "seq": 275,
+      "artist": "Albert Camus",
+      "title": "A town seen through its gates",
+      "editions": {}
+    },
+    {
+      "seq": 276,
+      "artist": "Simone de Beauvoir",
+      "title": "Le visage que les autres nous rendent",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/276/female.mp3",
+          "sha256": "9b1db8cf9770238515675dd6398a05a6f354dd060b7b943a46b3ba6b708381cf",
+          "duration_seconds": 223.383,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:00:44+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/276/male.mp3",
+          "sha256": "cd5f5b03db5fdcb4a81a45049fed097f880604b814271a7139d379fda28854c7",
+          "duration_seconds": 211.332,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:00:54+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 277,
+      "artist": "Georges Bataille",
+      "title": "An expenditure with no return",
+      "editions": {}
+    },
+    {
+      "seq": 278,
+      "artist": "Martin Heidegger",
+      "title": "A tool interrupts my thought",
+      "editions": {}
+    },
+    {
+      "seq": 279,
+      "artist": "Emmanuel Levinas",
+      "title": "The face before the description",
+      "editions": {}
+    },
+    {
+      "seq": 280,
+      "artist": "Jacques Derrida",
+      "title": "A word at the edge of a page",
+      "editions": {}
+    },
+    {
+      "seq": 281,
+      "artist": "Jean-Luc Nancy",
+      "title": "A body listens",
+      "editions": {}
+    },
+    {
+      "seq": 282,
+      "artist": "Hélène Cixous",
+      "title": "Who can enter a sentence",
+      "editions": {}
+    },
+    {
+      "seq": 283,
+      "artist": "Jean Cocteau",
+      "title": "A mirror becomes a passage",
+      "editions": {}
+    },
+    {
+      "seq": 284,
+      "artist": "Jean Genet",
+      "title": "Deux rôles dans une chambre",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/284/female.mp3",
+          "sha256": "1cab76cd61a4e6514e0f9076e461697cc28676784b25b06053fe9104829c9519",
+          "duration_seconds": 204.624,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:00:43+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/284/male.mp3",
+          "sha256": "453108436184223e0d54a85c5682af3e428084c49780b6076578faa86cbe9d89",
+          "duration_seconds": 196.044,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:00:52+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 285,
+      "artist": "Antonin Artaud",
+      "title": "A voice adequate to the room",
+      "editions": {}
+    },
+    {
+      "seq": 286,
+      "artist": "Yukio Mishima",
+      "title": "A building kept in the mind",
+      "editions": {}
+    },
+    {
+      "seq": 287,
+      "artist": "Sylvia Plath",
+      "title": "A box full of bees",
+      "editions": {}
+    },
+    {
+      "seq": 288,
+      "artist": "Paul Celan",
+      "title": "The space between words",
+      "editions": {}
+    },
+    {
+      "seq": 289,
+      "artist": "James Baldwin",
+      "title": "A musician heard twice",
+      "editions": {}
+    },
+    {
+      "seq": 290,
+      "artist": "Toni Morrison",
+      "title": "A house with a memory",
+      "editions": {}
+    },
+    {
+      "seq": 291,
+      "artist": "Susan Sontag",
+      "title": "A photograph held at arm's length",
+      "editions": {}
+    },
+    {
+      "seq": 292,
+      "artist": "Joan Didion",
+      "title": "Le détail que garde un carnet",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/292/female.mp3",
+          "sha256": "ea594b84fbdc54e86196e5ed8f32682f6de3e23bc08ba0b8a359a5081285bb74",
+          "duration_seconds": 201.361,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:00:54+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/292/male.mp3",
+          "sha256": "44b46af4dca770ddc9ed6afa73c95902ed626291dbe7e5745b97e6d0a7dbf108",
+          "duration_seconds": 193.177,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:01:03+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 293,
+      "artist": "Hunter S. Thompson",
+      "title": "The reporter in the frame",
+      "editions": {}
+    },
+    {
+      "seq": 294,
+      "artist": "William S. Burroughs",
+      "title": "A sentence cut and joined",
+      "editions": {}
+    },
+    {
+      "seq": 295,
+      "artist": "Allen Ginsberg",
+      "title": "A line the length of a breath",
+      "editions": {}
+    },
+    {
+      "seq": 296,
+      "artist": "Kathy Acker",
+      "title": "A borrowed page rewritten",
+      "editions": {}
+    },
+    {
+      "seq": 297,
+      "artist": "bell hooks",
+      "title": "The work done by love",
+      "editions": {}
+    },
+    {
+      "seq": 298,
+      "artist": "Audre Lorde",
+      "title": "A difference that can speak",
+      "editions": {}
+    },
+    {
+      "seq": 299,
+      "artist": "Octavia Butler",
+      "title": "A journey that changes the traveller",
+      "editions": {}
+    },
+    {
+      "seq": 300,
+      "artist": "George Washington",
+      "title": "La charge rendue à d’autres",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/300/female.mp3",
+          "sha256": "881369e12c1f60632212c9e5c47d38598da15fd2d639646516433a65dac3f3e2",
+          "duration_seconds": 231.836,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:01:00+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/300/male.mp3",
+          "sha256": "2fbe4ec0daad2cd932968d34151cac99bcd149b4cf65c1c67d041a94ffdc6dd2",
+          "duration_seconds": 217.254,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:01:10+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 301,
+      "artist": "Benjamin Franklin",
+      "title": "A map carried by a current",
+      "editions": {}
+    },
+    {
+      "seq": 302,
+      "artist": "Alexander Hamilton",
+      "title": "A signature among several",
+      "editions": {}
+    },
+    {
+      "seq": 303,
+      "artist": "James Madison",
+      "title": "A constitution in the plural",
+      "editions": {}
+    },
+    {
+      "seq": 304,
+      "artist": "Abraham Lincoln",
+      "title": "A sentence at Gettysburg",
+      "editions": {}
+    },
+    {
+      "seq": 305,
+      "artist": "Napoleon Bonaparte",
+      "title": "A figure painted on horseback",
+      "editions": {}
+    },
+    {
+      "seq": 306,
+      "artist": "John F. Kennedy",
+      "title": "A destination announced aloud",
+      "editions": {}
+    },
+    {
+      "seq": 307,
+      "artist": "Lyndon B. Johnson",
+      "title": "A signature and a threshold",
+      "editions": {}
+    },
+    {
+      "seq": 308,
+      "artist": "Richard Nixon",
+      "title": "Là où un discours est entendu",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/308/female.mp3",
+          "sha256": "cd8e7ed3c681ecac113a9a1bc7c87b90ce414a1e2daf40f4c5b6153d9900cb40",
+          "duration_seconds": 239.34,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:01:03+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/308/male.mp3",
+          "sha256": "1cfb3200b9ec1f91bfb01c4d9aae7741129dcaf97a49b07e81bc5cae8cee91c5",
+          "duration_seconds": 229.924,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:01:14+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 309,
+      "artist": "Jimmy Carter",
+      "title": "A hammer after high office",
+      "editions": {}
+    },
+    {
+      "seq": 310,
+      "artist": "Bill Clinton",
+      "title": "A saxophone on television",
+      "editions": {}
+    },
+    {
+      "seq": 311,
+      "artist": "Barack Obama",
+      "title": "A speech and its listeners",
+      "editions": {}
+    },
+    {
+      "seq": 312,
+      "artist": "Joe Biden",
+      "title": "A railway timetable in public life",
+      "editions": {}
+    },
+    {
+      "seq": 313,
+      "artist": "Donald Trump",
+      "title": "A name on a facade",
+      "editions": {}
+    },
+    {
+      "seq": 314,
+      "artist": "RuPaul",
+      "title": "The last turn of the runway",
+      "editions": {}
+    },
+    {
+      "seq": 315,
+      "artist": "Divine",
+      "title": "A silhouette against convention",
+      "editions": {}
+    },
+    {
+      "seq": 316,
+      "artist": "Leigh Bowery",
+      "title": "Ce qui échappe au premier regard",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/316/female.mp3",
+          "sha256": "290c3e9a5585d940ce80ea71f9d32dece62af2a2fb89ea4ff5cca5db2afc2696",
+          "duration_seconds": 203.232,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:01:03+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/316/male.mp3",
+          "sha256": "5781274a9b66b9e19293924a2db14e8c0563f78edd7a5f7be7256e66987dac65",
+          "duration_seconds": 194.188,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:01:12+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 317,
+      "artist": "Klaus Nomi",
+      "title": "A voice above an angular collar",
+      "editions": {}
+    },
+    {
+      "seq": 318,
+      "artist": "Pina Bausch",
+      "title": "Chairs in the path",
+      "editions": {}
+    },
+    {
+      "seq": 319,
+      "artist": "Rudolf Nureyev",
+      "title": "The return from the leap",
+      "editions": {}
+    },
+    {
+      "seq": 320,
+      "artist": "Mike Tyson",
+      "title": "The preparation before the bell",
+      "editions": {}
+    },
+    {
+      "seq": 321,
+      "artist": "Kobe Bryant",
+      "title": "The arc after release",
+      "editions": {}
+    },
+    {
+      "seq": 322,
+      "artist": "LeBron James",
+      "title": "A pass across the floor",
+      "editions": {}
+    },
+    {
+      "seq": 323,
+      "artist": "Dennis Rodman",
+      "title": "The second chance in the air",
+      "editions": {}
+    },
+    {
+      "seq": 324,
+      "artist": "Muhammad Ali",
+      "title": "Ce que fait une rime",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/324/female.mp3",
+          "sha256": "87bae3b9ca32eb6f91d8c1c4c6def6f7f001525636665e8f2e46423f94e2eab6",
+          "duration_seconds": 213.33,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:01:04+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/324/male.mp3",
+          "sha256": "b27a285b1edc5001b478a4b4dd4dc0d349114f815f2b3a2bc302d94b9ac90838",
+          "duration_seconds": 204.088,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:01:13+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 325,
+      "artist": "Michael Jordan",
+      "title": "The space below the shoe",
+      "editions": {}
+    },
+    {
+      "seq": 326,
+      "artist": "David Beckham",
+      "title": "The ball bends in flight",
+      "editions": {}
+    },
+    {
+      "seq": 327,
+      "artist": "Serena Williams",
+      "title": "The instant of the toss",
+      "editions": {}
+    },
+    {
+      "seq": 328,
+      "artist": "Zaha Hadid",
+      "title": "A building draws a curve",
+      "editions": {}
+    },
+    {
+      "seq": 329,
+      "artist": "Bianca Jagger",
+      "title": "Who gets the camera's attention",
+      "editions": {}
+    },
+    {
+      "seq": 330,
+      "artist": "Jane Birkin",
+      "title": "A basket in the street",
+      "editions": {}
+    },
+    {
+      "seq": 331,
+      "artist": "Serge Gainsbourg",
+      "title": "A spoken line in a song",
+      "editions": {}
+    },
+    {
+      "seq": 332,
+      "artist": "Catherine Deneuve",
+      "title": "Un parapluie et une couleur",
+      "editions": {
+        "female": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/332/female.mp3",
+          "sha256": "53456967a8a804153a858b8c73adf65d22deaadc788f142e3bfe29fd5374ecfa",
+          "duration_seconds": 232.251,
+          "speaker": "Jessica",
+          "verified_at": "2026-12-03T18:01:13+00:00"
+        },
+        "male": {
+          "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/podcasts/episodes/332/male.mp3",
+          "sha256": "4158347bb476ae722aead319aebbcfef8010ea0edc7f6e1ba061de3b6e0ffd4a",
+          "duration_seconds": 222.336,
+          "speaker": "Pierre",
+          "verified_at": "2026-12-03T18:01:23+00:00"
+        }
+      },
+      "mode": "canonical French",
+      "linguistic_review": "canonical French essay",
+      "publication_ready": true
+    },
+    {
+      "seq": 333,
+      "artist": "Brigitte Bardot",
+      "title": "The dance and the second look",
+      "editions": {}
+    }
+  ]
+}
