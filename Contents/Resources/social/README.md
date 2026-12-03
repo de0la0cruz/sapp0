@@ -1,4 +1,28 @@
-# Original-series social preparation
+# Original-series social distribution
+
+## Current operation — 3 December 2026
+
+The owner authorized public hosting of verified original MP4s on `de0la0cruz/apple-feeds`. `release_originals.py` uses the separate `sapp0-333-original-videos-v1` release, content-addressed names and canonical SHA-256/size checks against GitHub's server digest. It preserves originals and canonical indexes. `var/original-release.json.by_seq` supplies verified public original URLs.
+
+`original_host_worker.py` is the resumable low-priority host worker. Its lock prevents simultaneous full-index passes; after each pass it waits ten minutes and includes newly indexed originals. It never schedules social posts. `original-host-worker.stop` stops it at the next checkpoint.
+
+Official Metricool provider receipts confirm [Instagram 002](https://www.instagram.com/reel/DgfzfnuhM95/), [YouTube 003](https://www.youtube.com/watch?v=VxiR5tm4uNk), and [Instagram 003](https://www.instagram.com/reel/Dgf3IMCzsCC/) are published. Later placements remain scheduled until a provider publication response supplies a canonical destination URL. Exact connected destinations are Instagram **edgar.dela.cruz**, YouTube **UCu8m4hZOpTtpmazTa3WffRg**, and Bluesky **edgarinthemoment.bsky.social**. Read the current derived progress file for subsequent receipts.
+
+`metricool_ops.py prepare --seq N --network instagram|youtube` validates the frozen caption/media and writes a durable ATTEMPTED guard. Submit its exact payload with the official Metricool create tool once, save the actual response and run `receipt --seq N --network NETWORK --response PATH`. Do not repeat uncertain submissions. Run `reconcile --response PATH` on a saved actual planner response; absence never proves success. Atomic operational updates preserve other editions and cannot downgrade a LIVE receipt. Spacing is 32 minutes for Instagram and 150 minutes for YouTube, below conservative documented daily limits. `refresh_progress.py` writes the current derived counts and links to `var/original-social-progress.json` without publishing.
+
+Native Chrome access recovered and is shared by explicit handoff with the narration lane. Episode 043 received explicit sharing confirmations on **pure_atheologist** and **AntiGod NotGod**. Both remain SUBMITTED until the exact new reel permalink is independently observed; the old background reel URL is not evidence of the new post. X **@pornotheologist** still requires its authorized native route and prior ambiguous submissions must be reconciled. The differently connected Facebook identity is not used.
+
+For Bluesky, `prepare_bluesky_thread.py --seq N` makes consecutive copy-codec segments within 60 seconds/50 MB. Every encoded video/audio packet must match the complete original in per-stream order. The entire frozen caption is preserved across <=300-character parts, with the full original link. `host_bluesky_thread.py` fully decodes each part and verifies its remote digest. These scripts do not schedule; a remote draft must retain complete media and parent/child thread relationships before activation. Format constraints are tracked separately from actual account rate limits.
+
+The first five-part episode 002 thread failed at its root with an outbound `application/octet-stream` MIME error and zero published parts. GitHub Releases asset metadata says `video/mp4`, but its final download response is `application/octet-stream`. Metricool's normalized root serves `video/mp4`; its child media retain the original origins. The owner approved a narrow GitHub Pages MIME test for this single thread. `pages_git_media.py` adds only immutable, hash-addressed media paths through a non-force Git push and rebases over concurrent feed commits. Every Pages object needs a full HTTP content-type, size and SHA-256 verification before using it. Repair the existing failed thread, never create a duplicate. See the operational `thread-receipt.json`, `mime-rca.json` and `var/original-route-status.json` for the current result.
+
+Run the meaningful guard tests with `python3 -B -m unittest discover -s social -p 'test_*.py' -v`. They cover unknown submissions, absent planner results, canonical permalink validation, preservation of other editions and verified LIVE rows, partial thread outcomes, and parent-chain integrity. Tests do not publish or contact a browser.
+
+Official references: [daily limits](https://help.metricool.com/daily-posting-limits-on-social-media-sh58j), [media requirements](https://help.metricool.com/publishing-requirements-for-images-and-videos-from-metricool-vfc8n), [thread scheduling](https://help.metricool.com/how-to-schedule-threads-in-metricool-qq3fr), and [API schema](https://app.metricool.com/api/swagger.json).
+
+## Earlier local preparation record
+
+The following records describe the initial preparation before public hosting was authorized. Current operational receipts above supersede its delivery and browser blockers.
 
 The current batch is prepared locally, not scheduled or newly published. `next-batch.json` binds seven exact original videos to 18 proposed placements (three for each destination). The seven captions in `captions/` are exact copies of existing caption packets. No original was edited, trimmed, re-voiced or uploaded by this preparation.
 

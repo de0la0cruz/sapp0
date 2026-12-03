@@ -12,5 +12,10 @@ Contents/Resources/podcasts/evidence/
 Contents/Resources/social/captions/
 Contents/Resources/social/next-batch.json
 Contents/Resources/social/*.lock
+Contents/Resources/social/metricool/
+Contents/Resources/social/native/
+Contents/Resources/social/bluesky-threads/
+Contents/Resources/social/*-reconciliation.json
+Contents/Resources/social/*.stop
 Contents/Resources/originals/packets/
 Contents/Resources/originals/responses/
