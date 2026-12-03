@@ -7,6 +7,8 @@ import json
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
+import shutil
 import tempfile
 import uuid
 import xml.etree.ElementTree as XML
@@ -26,7 +28,7 @@ VOICE={'female':'voix féminine','male':'voix masculine'}
 STAMP=ROOT/'var/feed-receipt.json'
 
 def gh(*args,body=None):
-    r=subprocess.run(['gh',*args],input=json.dumps(body).encode() if body is not None else None,capture_output=True)
+    r=subprocess.run([shutil.which('gh') or '/opt/homebrew/bin/gh',*args],input=json.dumps(body).encode() if body is not None else None,capture_output=True)
     if r.returncode:raise RuntimeError(r.stderr.decode()[-1500:])
     return r.stdout.decode()
 
@@ -75,7 +77,8 @@ def deploy(files):
 def publish():
     rel=release();assets={r['name']:r for r in rel['assets']}
     shows={v:[] for v in VOICE}; public=[]
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(max_workers=3) as uploader:
+        uploads=[]
         for p in sorted((ROOT/'podcasts/episodes').glob('*/script.json')):
             s=json.loads(p.read_text())
             if s['mode']!='canonical French' and s.get('publication_ready') is not True:continue
@@ -84,7 +87,7 @@ def publish():
                 receipt=p.parent/(v+'.json');f=p.parent/(v+'.mp3')
                 if not receipt.exists() or not f.exists():break
                 r=json.loads(receipt.read_text())
-                if r.get('sequence')!=s['seq'] or r.get('edition')!=v or not r['full_decode_verified'] or r['text_sha256']!=s['text_sha256'] or r['sha256']!=digest(f):break
+                if r.get('sequence')!=s['seq'] or r.get('edition')!=v or r.get('bytes')!=f.stat().st_size or digest(p.parent/'french.txt')!=s['text_sha256'] or not r['full_decode_verified'] or r['text_sha256']!=s['text_sha256'] or r['sha256']!=digest(f):break
                 both.append((v,r,f))
             if len(both)!=2:continue
             row=dict(seq=s['seq'],name=s['artist'],title=s['title'])
@@ -92,14 +95,19 @@ def publish():
                 name=f"{int(s['seq']):03d}-{v}-{r['sha256'][:12]}.mp3"
                 if name not in assets:
                     dest=Path(tmp)/name;os.link(f,dest)
-                    gh('release','upload',TAG,str(dest),'--repo',REPO)
+                    uploads.append(uploader.submit(gh,'release','upload',TAG,str(dest),'--repo',REPO))
                 else:
                     expected=assets[name].get('digest')
                     if expected!='sha256:'+r['sha256']:raise ValueError('Remote checksum mismatch: '+name)
                 url=f'https://github.com/{REPO}/releases/download/{TAG}/{name}'
                 shows[v].append((s,r,url));row[v]=url
             public.append(row)
+        for outstanding in uploads:outstanding.result()
     if not public:raise ValueError('No complete approved pairs')
+    if STAMP.is_file():
+        previous=json.loads(STAMP.read_text())
+        missing={x['seq'] for x in previous['feed_episodes']}-{x['seq'] for x in public}
+        if missing:raise ValueError('Keeping the previous feed while locally missing releases are reconciled: '+str(sorted(missing)))
     if rel['isDraft']:gh('release','edit',TAG,'--repo',REPO,'--draft=false')
     # Check every release object independently before exposing feed enclosures.
     remote=json.loads(gh('release','view',TAG,'--repo',REPO,'--json','assets'))['assets']

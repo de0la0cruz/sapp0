@@ -89,7 +89,7 @@ def loop():
     with (FILES/'supervision.lock').open('a') as lock:
         try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:return
-        publication=None; mirror=None; last_feed=0;last_mirror=0
+        publication=None; mirror=None; last_feed=float('-inf');last_mirror=float('-inf')
         while True:
             cycle={'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pid':os.getpid()}
             try:

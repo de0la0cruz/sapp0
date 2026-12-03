@@ -14,7 +14,7 @@ MODEL='llama3.2:3b'
 
 def generate(prompt,schema):
     req={"model":MODEL,"prompt":prompt,"format":schema,"stream":False,"options":{"temperature":0,"num_predict":110,"num_ctx":2048}}
-    http=urllib.request.Request(os.environ.get("SAPP0_LLAMA_URL","http://127.0.0.1:11654")+"/api/generate",json.dumps(req).encode(),{'Content-Type':'application/json'})
+    http=urllib.request.Request(os.environ.get("SAPP0_LLAMA_URL","http://127.0.0.1:11654" if sys.platform=="darwin" else "http://127.0.0.1:11434")+"/api/generate",json.dumps(req).encode(),{'Content-Type':'application/json'})
     with urllib.request.urlopen(http,timeout=240) as resp:return json.loads(json.load(resp)['response'])
 
 def classify_request(text):
