@@ -7,3 +7,5 @@ The 333 series precedes the backlog. Anima and other already prepared videos hav
 The user confirmed the earlier X identity after a spoken naming discrepancy. The existing YouTube destination and owner-specified podcast accounts require account verification at publication. Store account references in the private account directory. Recover passwords and verification codes through their respective providers.
 
 The stable project references are the GEN_333.v1 folder under REGEX GENERATIONS, the Studio Sapp0 handoffs and verification reports, the AGNG2 project on the Desktop, and its iCloud materials. Use the live catalog for counts, exact media paths and current release state.
+
+The owner approved the designated public contact in both French podcast RSS feeds for directory ownership verification. The approved original MP4s can also be hosted publicly on the existing podcast media host.
