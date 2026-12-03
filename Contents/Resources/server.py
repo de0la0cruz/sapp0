@@ -36,6 +36,16 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError,ConnectionResetError):pass
     def route(self):
         path=urlsplit(self.path).path
+        if path in ("/originals","/originals/","/originals/app.js","/originals/style.css"):
+            name=path.rsplit("/",1)[-1];name=name if name in ("app.js","style.css") else "index.html"
+            f=HERE/'originals'/name
+            return self.send_bytes(f.read_bytes(),mimetypes.guess_type(name)[0] or "text/plain")
+        if path=="/api/originals" or path.startswith("/originals/media/"):
+            from originals import review_store
+            try:
+                if path=="/api/originals":return self.json(review_store.snapshot())
+                return self.stream(review_store.playback(path.rsplit("/",1)[-1]))
+            except (ValueError,OSError,KeyError,StopIteration):return self.send_error(404)
         if path=="/api/status":return self.json(snapshot())
         if path=="/health":return self.json({"app":"Sapp0","version":1})
         if path=="/rates.csv":
@@ -97,11 +107,16 @@ class Handler(BaseHTTPRequestHandler):
                 self.wfile.write(chunk);remaining-=len(chunk)
     def do_POST(self):
         if not self.local_host() or self.headers.get("Origin")!="http://"+self.headers.get("Host","") or self.headers.get_content_type()!="application/json":return self.send_error(403)
-        if self.path!="/api/intake":return self.send_error(404)
+        if self.path not in ("/api/intake","/api/originals/review"):return self.send_error(404)
         try:
             length=int(self.headers.get("Content-Length","0"))
             if not 0<length<=16000:return self.send_error(413)
-            data=json.loads(self.rfile.read(length));msg=data["text"].strip()
+            data=json.loads(self.rfile.read(length))
+            if self.path=="/api/originals/review":
+                from originals.review_store import record_decision
+                receipt=record_decision(data)
+                return self.json(receipt,201)
+            msg=data["text"].strip()
             if not 0<len(msg)<=3000:return self.send_error(400)
             sys.path.insert(0,str(HERE/"governance"));from intake import record
             from steer import classify_request
