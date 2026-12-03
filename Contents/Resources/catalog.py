@@ -74,6 +74,26 @@ def edition(n, voice):
     except (KeyError,OSError):pass
     return None
 
+def podcast_video(n,voice):
+    folder=LIB/'French YouTube Podcasts'/f'{n:03d}'
+    audio=load(HERE/'podcasts/episodes'/f'{n:03d}'/(voice+'.json'),{})
+    hash_value=audio.get('sha256','')
+    if not re.fullmatch('[0-9a-f]{64}',hash_value):return None
+    base=voice+'-'+hash_value[:16]
+    receipt=load(folder/(base+'.json'),{})
+    if receipt.get('sequence')!=n or receipt.get('edition')!=voice or receipt.get('source_audio_sha256')!=hash_value or receipt.get('full_decode_verified') is not True:return None
+    video=folder/(base+'.mp4')
+    return video if video.is_file() and file_hash(video)==receipt.get('sha256') else None
+
+def mirror_state():
+    path=Path.home()/'Library/Mobile Documents/com~apple~CloudDocs/AGNG2/Sapp0 Studio/MIRROR-RECEIPT.json'
+    receipt=load(path,{})
+    cloud=receipt.get('cloud',{})
+    return {'local':receipt.get('local_state','Awaiting local mirror'),'files':receipt.get('files',0),
+            'checked':receipt.get('completed_at'),'cloud':cloud.get('state','unknown'),
+            'statuses':cloud.get('flags',cloud.get('resource_status_counts',{})),
+            'errors':cloud.get('error_counts',{})}
+
 def ledger_counts():
     sys.path.insert(0,str(HERE/'governance'))
     from intake import default_data
@@ -94,6 +114,8 @@ def snapshot():
         for gender in ('female','male'):
             job['editions'][gender]=bool(edition(i,gender))
             counts[gender]+=int(job['editions'][gender])
+        job['podcastVideos']={voice:bool(podcast_video(i,voice)) for voice in ('female','male')}
+        counts['podcastVideos']+=sum(job['podcastVideos'].values())
         for dest in SOCIAL:
             row=pubs.get((i,dest),{"platform":dest,"state":"READY" if ready else "GEN","url":None})
             if ready and row['state'] in ('GEN','CAPTION-DRAFT / HELD','CAPTION-PENDING','CAPTION-REVIEWED / GLOBAL-HOLD'):row=dict(row,state="READY")
@@ -109,4 +131,4 @@ def snapshot():
     return {"episodes":jobs,"total":len(jobs),"counts":dict(counts),"accounts":load(FILES/"accounts.json",[]),
             "limits":load(FILES/"limits.json",[]),"tasks":load(HERE/'governance/master_tasks.json',[]),
             "podcastWorker":{k:v for k,v in load(HERE/'podcasts/status.json',{}).items() if k in ("verified_pairs","active","running","updated","errors","scripts_ready")},
-            "blockchain":ledger_counts(),"feed":{k:v for k,v in load(FILES/"feed-receipt.json",{}).items() if k!="feed_episodes"},"directoryStatus":load(FILES/"directories.json",[]),"library":str(ARCHIVE)}
+            "blockchain":ledger_counts(),"feed":{k:v for k,v in load(FILES/"feed-receipt.json",{}).items() if k!="feed_episodes"},"directoryStatus":load(FILES/"directories.json",[]),"mirror":mirror_state(),"library":str(ARCHIVE)}

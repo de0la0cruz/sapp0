@@ -1,0 +1,58 @@
+{
+  "schema": "agng-original-video-resume-plan-v1",
+  "created_utc": "2026-12-03T18:19:12.103391+00:00",
+  "canonical_index_writer": "backend_frontend_audit",
+  "active_render_sequences": [
+    135,
+    177
+  ],
+  "render_state": "AWAITING_INDEPENDENT_MEDIA_REVIEW",
+  "next_review_packets": [
+    {
+      "review_id": "credit-141-v1",
+      "seq": 141,
+      "seconds": 40.8721875,
+      "packet_ref": {
+        "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/packets/credit-141-v1/PACKET.json",
+        "sha256": "60d244b8ce2f67aa0cff01284108875b322fcefee12303441820ce9160761703",
+        "bytes": 7748
+      },
+      "native_audio_sha256": "c838cf2778902b6fff38418f0a0ef23fc521b496d8c682fedd86bcfdee2d6d8c",
+      "state": "AWAITING_OPERATOR_LISTENING_DECISION"
+    },
+    {
+      "review_id": "credit-147-v1",
+      "seq": 147,
+      "seconds": 37.080729166666664,
+      "packet_ref": {
+        "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/packets/credit-147-v1/PACKET.json",
+        "sha256": "c5ca18395765c2b8312c776489e11e42fd23f3fae89a1c6449e7dbed06d38d4b",
+        "bytes": 6962
+      },
+      "native_audio_sha256": "ff1a3527e8f00dee4e5782e5598bf1ad3d1409acbe29d87aaebd236b90baa7e3",
+      "state": "AWAITING_OPERATOR_LISTENING_DECISION"
+    },
+    {
+      "review_id": "credit-187-v1",
+      "seq": 187,
+      "seconds": 32.822291666666665,
+      "packet_ref": {
+        "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/packets/credit-187-v1/PACKET.json",
+        "sha256": "c256dd436ccf8769f6b3cadc69f2525fcabdd17a35aea7ede33a3cae647c4bcc",
+        "bytes": 6754
+      },
+      "native_audio_sha256": "351fb4b6f0a17424ed5b0c0ad65a137ff9f0504a02930a7af5f40bb4b1a36333",
+      "state": "AWAITING_OPERATOR_LISTENING_DECISION"
+    }
+  ],
+  "next_machine_step": "Use the operator response as additional bound evidence, then independently verify complete credit correspondence and native boundaries before creating an inventory; do not auto-release on a button response.",
+  "browser_needed_only_if": "A genuine new voice capture is required after review; existing saved PCM and backend rendering need no Chrome.",
+  "new_capture_requirements": [
+    "Visible assigned voice setting observed",
+    "Actual audio capture provenance",
+    "Exact approved source script",
+    "Independent source/caption review"
+  ],
+  "posting_performed": false,
+  "no_human_listening_claimed": true
+}

@@ -124,4 +124,9 @@ def publish():
     receipt={'site':SITE+'/','commit':commit,'feed_pairs':len(public),'feed_episodes':public,'created_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}
     temp=STAMP.with_suffix('.tmp');temp.write_text(json.dumps(receipt,ensure_ascii=False));os.replace(temp,STAMP)
     print('Feed deployment',commit,len(public),'pairs',flush=True)
-if __name__=='__main__':publish()
+if __name__=='__main__':
+    import fcntl
+    with (ROOT/'var/feed.lock').open('a') as owner:
+        try:fcntl.flock(owner,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:sys.exit(0)
+        publish()

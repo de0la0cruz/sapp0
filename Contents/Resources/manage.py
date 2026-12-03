@@ -36,6 +36,8 @@ def events():
         pattern='PUBLICATION_MANIFEST.v*.json' if area=='POSTING' else 'INDEX.v*.tsv'
         opts=list((ARCHIVE/area).glob(pattern))
         if opts:yield latest(ARCHIVE/area,pattern),area+' canonical index recorded.', 'GEN-333'
+    for rec in (ARCHIVE.parent/'French YouTube Podcasts').glob('*/*.json'):
+        yield rec,'Verified French YouTube podcast video packaged.', 'POD-FR'
     for rec in (HERE/'originals/responses').glob('*.json'):
         yield rec, 'Original narration listening decision recorded.', 'GEN-333'
     if (HERE/'podcasts/evidence').is_dir():
