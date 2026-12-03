@@ -58,9 +58,13 @@ def media_transport_hold(seq):
     return hold if hold.get('state')=='HOLD' else None
 
 
-def global_submission_hold():
+def global_submission_hold(target=None):
     path=D/'global-submission-hold.json'
     hold=json.loads(path.read_text()) if path.exists() else {}
+    if hold.get('mode')=='MONTHLY_ENTITLEMENT':
+        from metricool_capacity import assess
+        assessed=assess(R,target=target)
+        return assessed if assessed['state']=='HOLD' else None
     return hold if hold.get('state')=='HOLD' else None
 
 
@@ -97,6 +101,7 @@ def prepare(seq,network):
     for old in D.glob(f'*-{network}-request.json'):
         x=json.loads(old.read_text())
         if x.get('receipt'):when=max(when,dt.datetime.fromisoformat(x['payload']['date'])+spacing)
+    if global_submission_hold(target=when):raise ValueError('Global submission hold: target month requires available observed entitlement')
     info={'providers':[{'network':network}],'publicationDate':{'dateTime':when.strftime('%Y-%m-%dT%H:%M:%S'),'timezone':'America/Detroit'},'text':packet['caption'],'media':[asset['url']],'autoPublish':True,'draft':False,'shortener':False}
     if network=='instagram':info['instagramData']={'type':'REEL','showReelOnFeed':True,'isAiGenerated':True}
     else:info['youtubeData']={'title':packet['youtube_title'],'type':'video','privacy':'public','tags':[],'madeForKids':packet['made_for_kids'],'isAiGeneratedContent':True}

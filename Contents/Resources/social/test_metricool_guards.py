@@ -32,7 +32,7 @@ class Guards(unittest.TestCase):
         (self.r/'var/original-release.json').write_text(json.dumps({'assets':{'244':{'state':'PUBLIC_MEDIA_VERIFIED'}}}))
         with patch.object(ops.catalog,'posts_by_episode',return_value={}):self.assertEqual(ops.candidates(),[])
     def test_global_hold_prevents_new_requests_without_blocking_receipts(self):
-        (self.d/'global-submission-hold.json').write_text('{"state":"HOLD"}')
+        (self.d/'global-submission-hold.json').write_text('{"state":"HOLD","mode":"MONTHLY_ENTITLEMENT"}')
         self.assertEqual(ops.candidates(),[])
         with self.assertRaisesRegex(ValueError,'Global submission hold'):ops.prepare(3,'instagram')
         self.assertFalse((self.d/'003-instagram-request.json').exists())
