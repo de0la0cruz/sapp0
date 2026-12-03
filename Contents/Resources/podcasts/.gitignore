@@ -1,4 +1,7 @@
 /archive/
-/revisions/
+/revisions/*
+!/revisions/source-checked-corrections-v1.json
+!/revisions/spoken-credit-corrections-v1.json
+.saving-*
 .*.lock
 /sources/

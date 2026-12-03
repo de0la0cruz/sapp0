@@ -51,7 +51,19 @@ def review_translation(seq, source, source_hash, draft=None):
                        (i==0 or 0.48*len(source[i])<len(s)<2.45*len(source[i])) for i,s in enumerate(out)):
                     return out
                 payload=dict(payload,instruction="Respecte encore plus attentivement le nombre, la longueur et le contenu des paragraphes.")
-            raise ValueError("Editorial paragraph coverage failed")
+            # Keep every source paragraph when a long structured answer drops or merges entries.
+            single_spec={"type":"object","properties":{"francais":{"type":"string"}},"required":["francais"],"additionalProperties":False}
+            single_prompt="Tu traduis un passage pour un essai sonore. Renvoie la traduction complète du seul passage à traduire. Le titre et les phrases voisines servent de contexte. Préserve les détails, citations et termes philosophiques, avec un français littéraire naturel."
+            repaired=[]
+            for i,original in enumerate(source):
+                context={"titre":source[0],"avant":source[i-1][-260:] if i>1 else "",
+                         "après":source[i+1][:260] if i+1<len(source) else "",
+                         "passage_à_traduire":original,"remarques":payload.get("remarques_à_vérifier",[])}
+                segment=ask(MODEL,single_prompt,context,single_spec,950)["francais"].strip()
+                if not segment or (i and not 0.48*len(original)<len(segment)<2.45*len(original)):
+                    raise ValueError(f"Editorial coverage failed for paragraph {i+1}")
+                repaired.append(segment)
+            return repaired
         french=generate({"anglais":source})
         revisions=[]
         final_issues=[]

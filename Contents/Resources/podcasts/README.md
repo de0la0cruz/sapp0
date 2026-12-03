@@ -47,6 +47,16 @@ For distribution, verify both MP3 hashes against their edition receipts, require
 
 Run `python3 -B audit_catalog.py` from this directory for a complete secondary audit. It loads every frozen source, checks paragraph coverage and the pairing of text and voice, rehashes and decodes every MP3, and records per-episode duration and release eligibility. Scope the same verifier to the native French essays with `--scope native`. Full-speech recognition samples and catalog evidence live in `evidence/` or next to their episodes.
 
+## Independent spoken-text audit
+
+An additional local recognizer can transcribe every complete recording and compare it with the episode script. It resumes from existing, hash-bound results and runs one copy at a time.
+
+```sh
+"$HOME/Library/Application Support/Sapp0/podcast-runtime/asr-venv/bin/python" -B "$HOME/Desktop/Sapp0.app/Contents/Resources/podcasts/audit_spoken_catalog.py"
+```
+
+The running count is in `~/Library/Application Support/Sapp0/podcast-runtime/spoken-catalog-progress.json`. The final ranked report is `evidence/spoken-catalog-complete.json`. The cross-check in `review_spoken_coverage.py` binds all 666 observations to the current release. It records its screened cases and any remaining issues in `evidence/spoken-coverage-review.json`. Word differences can include proper names, abbreviations and how a recognizer writes numbers. The report gives access to each timed recognition for listening review. Editorial changes preserve earlier renders in `archive/editorial-corrections-20261203/` and use `revisions/source-checked-corrections-v1.json` to reproduce corrected scripts.
+
 ## Credits
 
 Jessica and Pierre are French neural speech profiles from the UPMC / ISIR French corpora, recorded by Jessica Durand and Pierre Chauvin. Piper renders these recordings as synthetic narration, and the cast does not participate in the essays. The model card identifies the corpus license as Creative Commons Attribution-ShareAlike 4.0. [Voice model and card](https://huggingface.co/rhasspy/piper-voices/tree/9642c3d66c983be64ac78d7c95eaa30aee17f638/fr/fr_FR/upmc/medium) · [Jessica corpus](https://github.com/marytts/upmc-jessica-data) · [Pierre corpus](https://github.com/marytts/upmc-pierre-data) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

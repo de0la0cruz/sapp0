@@ -7,6 +7,7 @@ import unicodedata
 from pathlib import Path
 import mlx_whisper
 from rapidfuzz.distance import Levenshtein
+from produce import write_json
 
 ROOT=Path(__file__).resolve().parent
 SNAP=Path.home()/".cache/huggingface/hub/models--mlx-community--whisper-large-v3-turbo/snapshots/a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb"
@@ -27,7 +28,7 @@ def audit(path):
               'reference_words':len(ref),'recognized_words':len(hyp),'text':result['text'],
               'segments':[{'start':v['start'],'end':v['end'],'text':v['text']} for v in result['segments']]}
     out=path.with_suffix('.speech-audit.json')
-    out.write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
+    write_json(out,evidence)
     print(path,round(wer,4),len(hyp),len(ref),flush=True)
 
 if __name__=='__main__':

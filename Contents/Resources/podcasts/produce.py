@@ -63,6 +63,18 @@ def write_json(path, value):
     atomic(path, (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode())
 
 
+def write_versioned_evidence(path, value):
+    """Retain previous findings when a media revision changes the evidence."""
+    if path.is_file():
+        previous = json.loads(path.read_bytes())
+        if {k:v for k,v in previous.items() if k != "date"} == {k:v for k,v in value.items() if k != "date"}:
+            return
+        archive = ROOT / "archive" / "evidence-versions" / (hash_file(path) + ".json")
+        if not archive.is_file():
+            atomic(archive, path.read_bytes())
+    write_json(path, value)
+
+
 def read_ref(ref):
     archived = BUNDLED / "objects" / ref["sha256"]
     data = (archived if archived.is_file() else Path(ref["path"])).read_bytes()
@@ -123,6 +135,19 @@ def prepare_script(row, dest):
         source = [row["source_title"], *paragraphs]
         revised = review_translation(row["seq"], source, row["source_text"]["sha256"])
         out = revised["segments"]
+        overrides_path = ROOT / "revisions" / "source-checked-corrections-v1.json"
+        if overrides_path.is_file():
+            correction = json.loads(overrides_path.read_bytes()).get(str(row["seq"]))
+            if correction:
+                original_hash = digest(json.dumps(out, ensure_ascii=False).encode())
+                if (original_hash != correction["before_segments_sha256"] or
+                        correction["source_sha256"] != row["source_text"]["sha256"]):
+                    raise ValueError("Editorial correction differs from pinned source or initial translation")
+                out = correction["segments"]
+                if len(out) != len(source):
+                    raise ValueError("Corrected translation lost source paragraphs")
+                revised = dict(revised, model="Codex supervised translation", editorially_flagged=False,
+                               outstanding_model_notes=[])
         alignment = [{"source":a,"french":b} for a,b in zip(source,out)]
         title, body = out[0], "\n\n".join(out[1:])
         mode = "French literary translation of verified English"
@@ -130,6 +155,13 @@ def prepare_script(row, dest):
     credit = re.sub(r"\s*\(https?://[^)]*\)", "", credit)
     credit = credit.replace("Photo:", "Photographie :").replace("Painting:", "Peinture :")
     credit = credit.replace("Public domain", "domaine public").replace("via Wikimedia Commons", "via Wikimédia Commons")
+    credit_overrides = ROOT / "revisions" / "spoken-credit-corrections-v1.json"
+    if credit_overrides.is_file():
+        replacement = json.loads(credit_overrides.read_bytes()).get(str(row["seq"]))
+        if replacement:
+            if digest(row["credit"].encode()) != replacement["source_credit_sha256"]:
+                raise ValueError("Spoken credit correction differs from the frozen image attribution")
+            credit = replacement["spoken"]
     intro = f"Qu’est-ce que l’athéologie ? Épisode {row['seq']}. {row['artist']}. {title.rstrip('.!?')}."
     closing = f"Ni {row['artist']} ni ses ayants droit ne parrainent cet épisode."
     text = "\n\n".join([intro, body, credit.rstrip(".") + ".", closing]) + "\n"
@@ -245,7 +277,8 @@ def produce(row):
 def snapshot(rows, errors, active, running):
     store = []
     completed = {"female":0,"male":0}
-    pairs = scripts = 0
+    pairs = scripts = release_eligible = 0
+    unresolved = {}
     for seq, row in rows.items():
         dest = EPISODES / f"{seq:03}"
         item = {"seq":seq,"artist":row["artist"],"title":row["source_title"],"editions":{}}
@@ -262,15 +295,18 @@ def snapshot(rows, errors, active, running):
                 if audio.is_file() and audio.stat().st_size == receipt["bytes"]:
                     item["editions"][label] = {k:receipt[k] for k in ("path","sha256","duration_seconds","speaker","verified_at")}
                     completed[label] += 1
-        pairs += len(item["editions"]) == 2
-        if seq in errors:
+        complete = len(item["editions"]) == 2
+        pairs += complete
+        release_eligible += complete and item.get("publication_ready",False)
+        if seq in errors and not complete:
             item["error"] = errors[seq]
+            unresolved[seq] = errors[seq]
         store.append(item)
     total = sum(completed.values())
     status = dict(schema=1, updated=now(),running=running,pid=os.getpid() if running else None,
                   goal_episodes=333,goal_editions=666,source_index=str(INDEX),source_index_sha256=INDEX_HASH,
-                  verified_editions=total,verified_pairs=pairs,scripts_ready=scripts,by_edition=completed,
-                  active=sorted(active),errors={str(k):v for k,v in errors.items()},rows=store)
+                  verified_editions=total,verified_pairs=pairs,release_eligible_pairs=release_eligible,held_pairs=pairs-release_eligible,scripts_ready=scripts,by_edition=completed,
+                  active=sorted(active),errors={str(k):v for k,v in unresolved.items()},rows=store)
     write_json(RUNTIME/"status.json",status)
     return status
 
@@ -313,8 +349,9 @@ def run(jobs, only):
                         errors[seq]=str(exc)[:800]
                         print(f"{now()} {seq:03} failed: {exc}",flush=True)
                 snapshot(rows,errors,active.values(),True)
-        print(json.dumps({k:v for k,v in snapshot(rows,errors,[],False).items() if k!="rows"}),flush=True)
-        return bool(errors)
+        final_status = snapshot(rows,errors,[],False)
+        print(json.dumps({k:v for k,v in final_status.items() if k!="rows"}),flush=True)
+        return bool(final_status["errors"])
 
 
 if __name__ == "__main__":

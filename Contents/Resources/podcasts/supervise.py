@@ -38,9 +38,14 @@ def main():
             snapshot=progress()
             if snapshot.get("verified_pairs")==333 and not snapshot.get("errors"):
                 proof=Path.home()/"Library/Application Support/Sapp0/podcast-runtime/completed-catalog-audit.json"
-                if proof.is_file():
-                    return 0
-                return subprocess.run([sys.executable,"-B",str(root/'audit_catalog.py')],cwd=root).returncode
+                if not proof.is_file():
+                    result=subprocess.run([sys.executable,"-B",str(root/'audit_catalog.py')],cwd=root)
+                    if result.returncode:
+                        return result.returncode
+                recognizer=proof.parent/"asr-venv/bin/python"
+                if recognizer.is_file() and not (root/"evidence/spoken-catalog-complete.json").is_file():
+                    return subprocess.run([str(recognizer),"-B",str(root/"audit_spoken_catalog.py")],cwd=root).returncode
+                return 0
             with services():
                 env=dict(os.environ,SAPP0_EDITORIAL_PORT="11652",SAPP0_REVIEW_PORT="11653")
                 ret=subprocess.run([sys.executable,"-B",str(root/'produce.py'),"--jobs","5"],cwd=root,env=env).returncode
