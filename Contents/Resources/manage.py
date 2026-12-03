@@ -94,6 +94,8 @@ def loop():
             cycle={'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pid':os.getpid()}
             try:
                 fresh_archive();register()
+                from follow_session import follow
+                follow()
                 from reports import render
                 render()
                 if publication is not None and publication.poll() is not None:
