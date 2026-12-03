@@ -14,7 +14,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
-from catalog import LIB, HERE, FILES, load, media, snapshot, table, edition, podcast_video
+from catalog import LIB, HERE, FILES, load, media, snapshot, table, edition, podcast_video, file_hash
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -66,6 +66,14 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_bytes(f.read_bytes(),mimetypes.guess_type(f.name)[0] or "text/plain")
         if path=="/register.md":
             return self.send_bytes((FILES/"VIDEOS_YET_TO_POST.md").read_bytes(),"text/markdown; charset=utf-8")
+        if path=="/api/prepared":
+            batch=load(HERE/'social/next-batch.json',{}); social=HERE/'social/captions'
+            items={}
+            for row in batch.get('prepared_episodes',[]):
+                seq=row['seq'];cap=social/f'{seq:03d}.txt';actual=media('VIDEOS',table('VIDEOS').get(seq,{}).get('file'))
+                if not cap.is_file() or file_hash(cap)!=row['caption_sha256'] or not actual or file_hash(actual)!=row['video']['sha256']:continue
+                items[seq]={'seq':seq,'title':row['name'],'caption':cap.read_text(),'path':str(actual)}
+            return self.json({'items':items,'placements':batch.get('placements',[])})
         if path=="/api/backlog":return self.json(load(FILES/'backlog.json',{}))
         if path.startswith("/backlog/"):
             m=re.fullmatch(r"/backlog/(videos|stories)/([a-zA-Z0-9_.-]+[.]mp4)",path)
