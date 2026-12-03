@@ -94,7 +94,10 @@ def main():
             if asset is None:
                 print(json.dumps({'seq':seq,'state':'UPLOADING','bytes':size}),flush=True)
                 url=f'https://uploads.github.com/repos/{REPO}/releases/{release["id"]}/assets?name={urllib.parse.quote(name)}'
-                asset=api(url,'--method','POST','-H','Content-Type: video/mp4','--input',str(source),timeout=900)
+                # Large verified originals share this host's uplink with narration
+                # and other deliveries. Preserve uncertain uploads for reconciliation
+                # while allowing a bounded 30-minute transfer on future passes.
+                asset=api(url,'--method','POST','-H','Content-Type: video/mp4','--input',str(source),timeout=1800)
             if asset.get('state')!='uploaded' or asset.get('size')!=size or asset.get('digest')!='sha256:'+expected:
                 raise ValueError('Remote asset state/size/SHA-256 does not match original; no schedule URL admitted')
             return key,{'seq':seq,'state':'PUBLIC_MEDIA_VERIFIED','sha256':expected,'bytes':size,'asset_name':name,'url':asset['browser_download_url'],'asset_id':asset['id'],'release_tag':TAG,'remote_digest':asset['digest'],'verified_at':now(),'preserved_incomplete_asset_id':incomplete_id,'verification':'Local canonical index SHA-256 equals GitHub server asset digest and size.'}
