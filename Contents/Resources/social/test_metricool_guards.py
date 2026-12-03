@@ -39,4 +39,27 @@ class Guards(unittest.TestCase):
         response.write_text(json.dumps({'content':[{'type':'text','text':json.dumps({'data':[{'id':8,'uuid':'u','providers':[{'network':'instagram','status':'PUBLISHED'}]}]})}]}))
         result=ops.reconcile(response);self.assertEqual(result[0]['state'],'PUBLISHED · LINK PENDING');self.assertIsNone(result[0]['url'])
 
+    def test_stale_planner_preserves_both_live_records(self):
+        for state in ['PENDING','PUBLISHING','PUBLISHED','ERROR']:
+            with self.subTest(state=state):
+                old={'seq':2,'edition':'video','platform':'Instagram · Edgar','state':'LIVE','url':'https://www.instagram.com/reel/example/','metricool_id':8,'metricool_uuid':'u','last_observation_ref':'verified-publication.json','provider_status':[{'network':'instagram','status':'PUBLISHED','publicUrl':'https://www.instagram.com/reel/example/'}]}
+                ops.upsert(old)
+                path=self.d/'002-instagram-request.json';path.write_text(json.dumps({'state':'LIVE','receipt':old}))
+                response=self.r/'stale-response.json';response.write_text(json.dumps({'content':[{'type':'text','text':json.dumps({'data':[{'id':8,'uuid':'u','providers':[{'network':'instagram','status':state}]}]})}]}))
+                result=ops.reconcile(response)[0]
+                self.assertEqual(result['state'],'LIVE');self.assertEqual(result['url'],old['url'])
+                self.assertEqual(result['last_observation_ref'],'verified-publication.json')
+                self.assertEqual(result['latest_provider_observation']['providers'][0]['status'],state)
+                self.assertEqual(json.loads(path.read_text())['receipt'],result)
+                rows=json.loads((self.r/'var/distribution.json').read_text())
+                self.assertEqual(next(x for x in rows if x['edition']=='video'),result)
+
+    def test_rejected_creation_receipt_replay_leaves_request_unchanged(self):
+        old={'seq':2,'edition':'video','platform':'Instagram · Edgar','state':'LIVE','url':'https://www.instagram.com/reel/example/','metricool_id':8,'metricool_uuid':'u'}
+        ops.upsert(old);request={'state':'LIVE','receipt':old}
+        path=self.d/'002-instagram-request.json';path.write_text(json.dumps(request))
+        response=self.r/'create-response.json';response.write_text(json.dumps({'content':[{'type':'text','text':json.dumps({'data':{'id':8,'uuid':'u','draft':False,'providers':[{'network':'instagram'}]}})}]}))
+        with self.assertRaisesRegex(ValueError,'downgrade'):ops.receipt(2,'instagram',response)
+        self.assertEqual(json.loads(path.read_text()),request)
+
 if __name__=='__main__':unittest.main()

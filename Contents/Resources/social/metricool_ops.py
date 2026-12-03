@@ -106,7 +106,8 @@ def receipt(seq,network,response):
     else:
         row.update(state='SUBMISSION NEEDS RECONCILIATION',reason=raw[:2000])
         if any(x in raw.lower() for x in ['limit','quota','plan','upgrade']):row['state']='BLOCKED · PROVIDER LIMIT'
-    request.update(state=row['state'],receipt=row);atomic(path,request);upsert(row)
+    upsert(row)  # Validate LIVE preservation before replacing the request record.
+    request.update(state=row['state'],receipt=row);atomic(path,request)
     return row
 
 
@@ -128,7 +129,13 @@ def reconcile(response):
             if canonical_url(network,url):row.update(state='LIVE',url=url,verification='Official Metricool provider published status with canonical destination URL.')
             else:row.update(state='PUBLISHED · LINK PENDING',url=None)
         else:row.update(state='RECONCILIATION REQUIRED',reason=str(provider))
-        request.update(state=row['state'],receipt=row);atomic(path,request);upsert(row);changed.append(row)
+        if old.get('state')=='LIVE' and row['state']!='LIVE':
+            row=dict(old,latest_provider_observation={
+                'providers':post['providers'],'observed_at':row['last_observed_at'],
+                'response_ref':str(response),'requires_review':state in ('ERROR','FAILED','UNKNOWN'),
+                'note':'Prior verified publication receipt retained; this observation does not replace its canonical link or evidence.'})
+        upsert(row)
+        request.update(state=row['state'],receipt=row);atomic(path,request);changed.append(row)
     return changed
 
 
