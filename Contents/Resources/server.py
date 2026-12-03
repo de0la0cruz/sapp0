@@ -51,6 +51,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self.stream(review_store.playback(path.rsplit("/",1)[-1]))
             except (ValueError,OSError,KeyError,StopIteration):return self.send_error(404)
         if path=="/api/status":return self.json(snapshot())
+        if path=="/api/production-counts":
+            library=snapshot()
+            return self.json({"source":"sapp0-studio-v1","target":library["total"],
+                              "counts":library["counts"],"feed_pairs":library["feed"].get("feed_pairs",0)})
         if path=="/health":return self.json({"app":"Sapp0","version":1})
         if path=="/rates.csv":
             out=io.StringIO();rows=load(FILES/"limits.json",[])
