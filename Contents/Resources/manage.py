@@ -94,6 +94,8 @@ def loop():
             cycle={'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pid':os.getpid()}
             try:
                 fresh_archive();register()
+                from reports import render
+                render()
                 if publication is not None and publication.poll() is not None:
                     cycle['feed_last_exit']=publication.returncode;publication=None
                 now=time.monotonic()
@@ -104,7 +106,7 @@ def loop():
                 icloud=HERE/'icloud.py'
                 if icloud.is_file() and (FILES/'icloud-enabled').exists() and now-last_mirror>=480 and (mirror is None or mirror.poll() is not None):
                     with (FILES/'icloud.log').open('ab') as out:
-                        mirror=subprocess.Popen([sys.executable,str(icloud)],stdout=out,stderr=out)
+                        mirror=subprocess.Popen([sys.executable,str(icloud),'--incremental','--git-bundle'],stdout=out,stderr=out)
                     last_mirror=now
                 cycle['feed_upload_active']=publication is not None
                 cycle['chain']=sync(default_data(),limit=32)

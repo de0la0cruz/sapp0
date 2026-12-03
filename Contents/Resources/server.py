@@ -14,7 +14,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
-from catalog import HERE, FILES, load, media, snapshot, table, edition
+from catalog import LIB, HERE, FILES, load, media, snapshot, table, edition
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -54,6 +54,15 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/","/style.css","/app.js"):
             f=HERE/"web"/(path.lstrip("/") or "index.html")
             return self.send_bytes(f.read_bytes(),mimetypes.guess_type(f.name)[0] or "text/plain")
+        if path=="/register.md":
+            return self.send_bytes((FILES/"VIDEOS_YET_TO_POST.md").read_bytes(),"text/markdown; charset=utf-8")
+        if path=="/api/backlog":return self.json(load(FILES/'backlog.json',{}))
+        if path.startswith("/backlog/"):
+            m=re.fullmatch(r"/backlog/(videos|stories)/([a-zA-Z0-9_.-]+[.]mp4)",path)
+            if not m:return self.send_error(404)
+            selected=next((r for r in load(FILES/'backlog.json',{}).get('items',[]) if (r['edition'],r['file'])==(m[1],m[2])),None)
+            if not selected:return self.send_error(404)
+            return self.stream(LIB/'Anima Renaissance'/m[1]/m[2])
         if path=="/api/tasks":
             sys.path.insert(0,str(HERE/"governance"))
             from intake import record
