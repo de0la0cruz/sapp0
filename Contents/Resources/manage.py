@@ -85,7 +85,9 @@ def feed_due():
     stamped=load(FILES/'feed-receipt.json',{}).get('feed_episodes',[])
     old={x['seq']:[x[v].rsplit('-',1)[-1].split('.')[0] for v in ('female','male')] for x in stamped}
     current=eligible()
-    return bool(current) and current!=old
+    public_count=sum(1 for r in load(FILES/'original-release.json',{}).get('assets',{}).values() if r.get('state')=='PUBLIC_MEDIA_VERIFIED')
+    prior=load(FILES/'feed-receipt.json',{})
+    return bool(current) and (current!=old or public_count!=prior.get('originals_public',0))
 
 def loop():
     import fcntl

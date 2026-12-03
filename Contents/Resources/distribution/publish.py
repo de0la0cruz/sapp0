@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from archive import digest
-from catalog import snapshot
+from catalog import snapshot, load
 REPO='de0la0cruz/apple-feeds'
 TAG='sapp0-333-french-volume-01'
 SITE='https://de0la0cruz.github.io/apple-feeds/sapp0'
@@ -117,11 +117,20 @@ def publish():
             if hashes.get(url.rsplit('/',1)[1])!='sha256:'+r['sha256']:raise ValueError('Asset verification failed: '+url)
     summary=snapshot()
     data={'total':summary['total'],'videos':summary['counts']['videos'],'posts':summary['counts']['live'],'episodes':public}
+    originals=load(ROOT/'var/original-release.json',{}).get('assets',{})
+    indexed={e['seq']:e for e in summary['episodes']}
+    data['originals']=[]
+    for key,row in sorted(originals.items()):
+        seq=int(key); current=indexed.get(seq)
+        if not current or not current['video'] or row.get('state')!='PUBLIC_MEDIA_VERIFIED':continue
+        url=row.get('url','')
+        if not url.startswith('https://github.com/'+REPO+'/releases/download/') or not url.endswith('.mp4'):continue
+        data['originals'].append(dict(seq=seq,name=current['name'],url=url))
     files={v+'.xml':feed(v,items) for v,items in shows.items()}
     for v in VOICE:files[v+'.jpg']=(ROOT/'distribution'/(v+'.jpg')).read_bytes()
     files['index.html']=(ROOT/'distribution/public.html').read_bytes();files['catalog.json']=json.dumps(data,ensure_ascii=False).encode()
     commit=deploy(files)
-    receipt={'site':SITE+'/','commit':commit,'feed_pairs':len(public),'feed_episodes':public,'created_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    receipt={'site':SITE+'/','commit':commit,'feed_pairs':len(public),'originals_signature':hashlib.sha256(json.dumps(data['originals'],sort_keys=True).encode()).hexdigest(),'originals_public':len(data['originals']),'feed_episodes':public,'created_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}
     temp=STAMP.with_suffix('.tmp');temp.write_text(json.dumps(receipt,ensure_ascii=False));os.replace(temp,STAMP)
     print('Feed deployment',commit,len(public),'pairs',flush=True)
 if __name__=='__main__':

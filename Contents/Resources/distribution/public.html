@@ -1,1 +1,57 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f7fa"><title>Sapp0 · 333 Rhizomes</title><style>*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:0;background:#f7f6fa;color:#22202b}main{max-width:900px;margin:0 auto;padding:44px 22px}header{font-size:25px;font-weight:720}h1{font-size:clamp(48px,10vw,96px);line-height:.92;letter-spacing:-.07em;margin:65px 0 18px}p{line-height:1.5}a{color:#423279}.feeds{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0}.feeds a{padding:13px 18px;border-radius:18px;text-decoration:none;background:#dfd3fc;font-weight:600}.feeds a+a{background:#bdeed7}input{width:100%;padding:14px;font:inherit;border:1px solid #cdc7d6;border-radius:13px}article{background:white;padding:18px 24px;border-radius:20px;margin:13px 0}h2{font-size:25px;letter-spacing:-.04em}label{display:block;margin:10px 0 5px}audio{width:100%}small{color:#605b69}</style></head><body><main><header>Sapp0</header><h1>333 Rhizomes</h1><p>Essais d’athéologie en français, à écouter avec Jessica ou Pierre. Narration de synthèse.</p><div class="feeds"><a href="female.xml">Flux RSS · voix féminine</a><a href="male.xml">Flux RSS · voix masculine</a></div><p id="status"></p><input type="search" id="q" placeholder="Rechercher un artiste ou un épisode" aria-label="Rechercher"><section id="list"></section></main><script>let last='',items=[];const el=id=>document.getElementById(id);function draw(){const q=el('q').value.toLowerCase();el('list').replaceChildren();for(const x of items){if(!(x.name+' '+x.title+' '+x.seq).toLowerCase().includes(q))continue;const a=document.createElement('article'),h=document.createElement('h2'),s=document.createElement('small');s.textContent='Épisode '+String(x.seq).padStart(3,'0');h.textContent=x.name+' · '+x.title;a.append(s,h);for(const [k,label] of [['female','Jessica'],['male','Pierre']]){const l=document.createElement('label'),au=document.createElement('audio');l.textContent=label;au.controls=true;au.preload='none';au.src=x[k];a.append(l,au)}el('list').append(a)}}async function refresh(){try{const d=await(await fetch('catalog.json',{cache:'no-cache'})).json(),sig=JSON.stringify(d);if(sig===last)return;last=sig;items=d.episodes;el('status').textContent=items.length+' épisodes disponibles dans les deux voix · '+d.videos+' vidéos vérifiées sur '+d.total;draw()}catch{el('status').textContent='Catalogue momentanément indisponible.'}}el('q').oninput=draw;refresh();setInterval(refresh,60000)</script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f3">
+<title>Sapp0 · 333 Rhizomes</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:0;background:#f7f6f3;color:#211f24}main{max-width:960px;margin:auto;padding:32px 24px 80px}header{font-weight:750;font-size:25px}h1{font-size:clamp(50px,9vw,100px);line-height:.9;letter-spacing:-.075em;margin:65px 0 20px}a{color:#382571}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #653192;outline-offset:4px}.feeds,.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.feeds{margin:24px 0}.feeds a{padding:10px 17px;border-radius:14px;background:#e0d1ff;text-decoration:none;font-weight:600}.feeds a+a{background:#b8e9d5}.filters{margin:22px 0}input,select{font:inherit;background:white;border:1px solid #c7c4c1;border-radius:12px;padding:10px 14px}input{flex:1;min-width:175px}details{background:white;margin:8px 0;border-radius:14px;overflow:hidden}summary{cursor:pointer;padding:14px 20px;font-size:20px;font-weight:650}summary small{font-weight:450;color:#655e6a;font-size:13px;font-variant-numeric:tabular-nums;margin-right:12px}.players{padding:0 20px 20px}.players p{margin:2px 0 12px}.players label{display:block;color:#5b5360;margin-top:10px}.players audio,.players video{display:block;width:100%;margin-top:5px}.players video{max-height:420px;background:#161518;border-radius:8px}#status{color:#514853}
+</style>
+</head>
+<body><main>
+<header>Sapp0</header><h1>333 Rhizomes</h1>
+<p>Essais d’athéologie. Regardez les vidéos originales ou écoutez les éditions françaises lues par les voix de synthèse Jessica et Pierre.</p>
+<div class="feeds"><a href="female.xml">Flux RSS · voix féminine</a><a href="male.xml">Flux RSS · voix masculine</a></div>
+<p id="status" aria-live="polite">Chargement du catalogue…</p>
+<div class="filters"><input type="search" id="search" aria-label="Rechercher un artiste ou un épisode" placeholder="Rechercher un artiste ou un épisode"><select id="format" aria-label="Format"><option value="all">Tous les formats</option><option value="audio">Podcasts en français</option><option value="video">Vidéos originales</option></select></div><section id="list" aria-label="Épisodes"></section>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+let catalog=[],signature='';
+function node(tag,text){const el=document.createElement(tag);if(text)el.textContent=text;return el}
+function player(holder,kind,src,label){
+  if(!src)return;
+  const el=node(kind);el.controls=true;el.preload='none';el.src=src;
+  const title=node('label',label);title.append(el);holder.append(title)
+}
+function show(){
+  const q=get('search').value.trim().toLocaleLowerCase(),format=get('format').value;
+  const open=new Set([...get('list').querySelectorAll('details[open]')].map(el=>el.dataset.seq));
+  get('list').replaceChildren();
+  for(const record of catalog){
+    const seq=String(record.seq).padStart(3,'0');
+    if(!(seq+' '+record.name+' '+(record.title||'')).toLocaleLowerCase().includes(q))continue;
+    if(format==='audio'&&!record.female||format==='video'&&!record.video)continue;
+    const details=node('details'),summary=node('summary');details.dataset.seq=seq;details.open=open.has(seq);
+    summary.append(node('small',seq),document.createTextNode(record.name));details.append(summary);
+    const players=node('div');players.className='players';
+    if(record.title)players.append(node('p',record.title));
+    player(players,'video',record.video,'Vidéo originale');player(players,'audio',record.female,'Jessica · voix féminine');player(players,'audio',record.male,'Pierre · voix masculine');
+    details.append(players);get('list').append(details)
+  }
+  if(!get('list').childElementCount)get('list').append(node('p','Aucun épisode disponible pour cette recherche.'))
+}
+async function refresh(){
+  try{
+    const response=await fetch('catalog.json',{cache:'no-cache'});if(!response.ok)throw Error();
+    const d=await response.json(),sig=JSON.stringify(d);if(sig===signature)return;
+    // Protect the listener's active playback when the catalog grows in the background.
+    if([...document.querySelectorAll('audio,video')].some(media=>!media.paused))return;
+    signature=sig;
+    const records=new Map(d.episodes.map(e=>[e.seq,{...e}]));
+    for(const video of d.originals||[]){const item=records.get(video.seq)||{seq:video.seq,name:video.name};item.video=video.url;records.set(video.seq,item)}
+    catalog=[...records.values()].sort((a,b)=>a.seq-b.seq);
+    get('status').textContent=d.episodes.length+' épisodes en deux voix · '+(d.originals||[]).length+' vidéos originales en ligne · '+d.videos+' vidéos vérifiées sur '+d.total;show()
+  }catch{get('status').textContent='Catalogue momentanément indisponible.'}
+}
+get('search').oninput=show;get('format').onchange=show;refresh();setInterval(refresh,60000);
+</script></body></html>
