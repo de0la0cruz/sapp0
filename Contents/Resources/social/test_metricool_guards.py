@@ -25,6 +25,12 @@ class Guards(unittest.TestCase):
     def test_unknown_attempt_blocks_resubmission(self):
         (self.d/'002-instagram-request.json').write_text('{"state":"ATTEMPTED"}')
         with self.assertRaisesRegex(ValueError,'reconciled'):ops.prepare(2,'instagram')
+    def test_media_transport_hold_prevents_another_route(self):
+        (self.d/'244-media-transport-hold.json').write_text('{"state":"HOLD"}')
+        with self.assertRaisesRegex(ValueError,'Media transport hold'):ops.prepare(244,'youtube')
+        self.assertFalse((self.d/'244-youtube-request.json').exists())
+        (self.r/'var/original-release.json').write_text(json.dumps({'assets':{'244':{'state':'PUBLIC_MEDIA_VERIFIED'}}}))
+        with patch.object(ops.catalog,'posts_by_episode',return_value={}):self.assertEqual(ops.candidates(),[])
     def test_existing_live_kept_and_other_edition_preserved(self):
         row={'seq':2,'edition':'video','platform':'Instagram · Edgar','state':'LIVE','url':'https://www.instagram.com/reel/example/'};ops.upsert(row)
         with self.assertRaisesRegex(ValueError,'downgrade'):ops.upsert(dict(row,state='SCHEDULED',url=None))

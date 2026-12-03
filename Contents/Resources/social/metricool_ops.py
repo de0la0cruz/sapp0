@@ -52,9 +52,16 @@ def upsert(row):
         atomic(p,[x for x in rows if key(x)!=key(row)]+[row])
 
 
+def media_transport_hold(seq):
+    path=D/f'{seq:03d}-media-transport-hold.json'
+    hold=json.loads(path.read_text()) if path.exists() else {}
+    return hold if hold.get('state')=='HOLD' else None
+
+
 def prepare(seq,network):
     name=NAMES[network];request=D/f'{seq:03d}-{network}-request.json'
     if request.exists():raise ValueError('Existing attempt/receipt must be reconciled, not repeated')
+    if media_transport_hold(seq):raise ValueError('Media transport hold requires reconciliation before another destination submission')
     base=catalog.posts_by_episode().get((seq,name),{})
     if seq==1 and network=='instagram' and base.get('state')=='APPROVAL':
         reconciliation=D/'001-instagram-route-reconciliation.json'
@@ -145,6 +152,7 @@ def candidates():
     for key,asset in sorted(assets.items()):
         if asset.get('state')!='PUBLIC_MEDIA_VERIFIED':continue
         seq=int(key)
+        if media_transport_hold(seq):continue
         for network,name in NAMES.items():
             if (D/f'{seq:03d}-{network}-request.json').exists():continue
             if source.get((seq,name),{}).get('state') in ('LIVE','SUBMITTED','APPROVAL','LIMIT—Y','LIMIT—B'):continue
