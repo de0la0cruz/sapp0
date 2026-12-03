@@ -34,4 +34,23 @@ for filename,expected in assets.items():
 for model in ("gemma4:12b","qwen3.5:latest"):
     if subprocess.run(["ollama","show",model],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode:
         subprocess.run(["ollama","pull",model],check=True)
+# Keep changing state under Application Support while exposing the documented app location.
+root = Path(__file__).resolve().parent
+link = root / "status.json"
+target = runtime / "status.json"
+if link.is_symlink() and link.readlink() != target:
+    temp_link = root / ".new-status-link"
+    temp_link.symlink_to(target)
+    os.replace(temp_link, link)
+elif not link.exists() and not link.is_symlink():
+    link.symlink_to(target)
+elif link.exists() and not link.is_symlink():
+    if not target.exists():
+        shutil.copy2(link, target)
+    if target.read_bytes() == link.read_bytes():
+        temp_link = root / ".new-status-link"
+        temp_link.symlink_to(target)
+        os.replace(temp_link, link)
+    else:
+        raise RuntimeError("Two different status snapshots require reconciliation before installing the live link.")
 print("The French podcast runtime is ready.")

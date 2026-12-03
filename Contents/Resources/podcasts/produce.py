@@ -211,8 +211,8 @@ def render(seq, label, metadata, text, dest):
                 int(audio["sample_rate"]) != 44100 or not len(last_words)*0.16 < duration < len(last_words)*2):
             raise ValueError(f"Unexpected decoded stream or duration: {duration}")
         decoded = subprocess.run([FFMPEG,"-nostdin","-hide_banner","-nostats","-xerror","-i",str(encoded),
-                                  "-af","volumedetect","-f","null","-"],capture_output=True,text=True,check=True)
-        rms = re.search(r"mean_volume: (-?[\d.]+) dB",decoded.stderr)
+                                  "-af","volumedetect","-f","null","-"],capture_output=True,check=True)
+        rms = re.search(rb"mean_volume: (-?[\d.]+) dB",decoded.stderr)
         if not rms or not -40 < float(rms[1]) < -4:
             raise ValueError("Decoded speech level out of range.")
         data = dict(sequence=seq, edition=label, speaker=name, speaker_id=speaker, title=title,
