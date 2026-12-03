@@ -1,0 +1,91 @@
+{
+  "schema": "sapp0-original-delivery-completion-v2",
+  "at": "2026-12-03T18:58:53.232341+00:00",
+  "result": "CHECKED_DELIVERED",
+  "supersedes_completion_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/COMPLETED.v1.json",
+    "sha256": "a8c5144c706da4d37d0b61e4e7a28c797e5f2d82d834ad11e5043adb0429f3d3",
+    "bytes": 2914
+  },
+  "checks": [
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY147_MECHANICAL_CHECK.v1.json",
+      "sha256": "351339ee59ba821ac89850d881f201e05bff25e8922c68f2503621bf6374b7b9",
+      "bytes": 840663
+    },
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY187_MECHANICAL_CHECK.v1.json",
+      "sha256": "a172911c81dcf7cfc01792c5d3f05e7351c24ed92ea7c6ff79a6574b5408d90b",
+      "bytes": 847320
+    }
+  ],
+  "latest_indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v139.tsv",
+      "sha256": "4feff64a93e71771960118ac698e446b41543de2529df97b0c18ede7a63761ef",
+      "bytes": 37454
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v139.tsv",
+      "sha256": "142d37e39130f8e20cdcb0052500f83e8c538eb2c3129bdbf7efb11d76c1520b",
+      "bytes": 53156
+    }
+  },
+  "delivered_episode_count": 101,
+  "new_episodes": [
+    {
+      "seq": 147,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/147_karl-lagerfeld.TRANSPORT.v1.json",
+        "sha256": "9ed1cd375cdf143a86d3c0a4222c8bbac362234b758217ec5af46862c5736a76",
+        "bytes": 821767
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode147-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "c555bee4848ff91d086c5bfd8403d4db053df1f11837ba150e8af410cad05b11",
+        "bytes": 3790
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/147_karl-lagerfeld.mp4",
+        "sha256": "92ab4d2a32b31fcb6268961361b9230a2bac1f481f8faabe8c0f59d6265fbb69",
+        "bytes": 122360348
+      },
+      "historical_listening_packet_superseded_for_production_status": true
+    },
+    {
+      "seq": 187,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/187_heath-ledger.TRANSPORT.v1.json",
+        "sha256": "5b03f9d06b439a07cf3e0c3a06389e43b782f51e26a39df70d467afa50aff720",
+        "bytes": 828592
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode187-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "4cafac0fae5915ad29839ac9ba64f9133d26c8ea95ea0b57929d6bebfd3479bd",
+        "bytes": 3809
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/187_heath-ledger.mp4",
+        "sha256": "1c3a80ba071da949d8dab6b69ee8d5419a45b8637b6e5cf4258c34f672696101",
+        "bytes": 125593229
+      },
+      "historical_listening_packet_superseded_for_production_status": true
+    }
+  ],
+  "cumulative_new_sequences": [
+    135,
+    177,
+    147,
+    187
+  ],
+  "independent_media_review_reused": true,
+  "no_repeated_semantic_review": true,
+  "human_listening_claimed": false,
+  "posting_performed": false,
+  "remaining_review_ids": [
+    "credit-141-v1"
+  ],
+  "historical_packets_preserved": true
+}

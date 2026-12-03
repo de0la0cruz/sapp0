@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from archive import digest
-from catalog import edition, file_hash, load
+from catalog import edition, file_hash, load, podcast_video
 
 EXPORT=ROOT/'library/French YouTube Podcasts'
 FFMPEG=shutil.which('ffmpeg') or '/opt/homebrew/bin/ffmpeg'
@@ -77,9 +77,9 @@ def main():
             for job in concurrent.futures.as_completed(jobs):
                 try:job.result()
                 except Exception as exc:errors[str(jobs[job])]=str(exc)[:500]
-            receipts=list(EXPORT.glob('*/*.json'))
+            verified=sum(podcast_video(n,v) is not None for n in range(1,334) for v in ('female','male'))
             status=ROOT/'var/youtube-podcast.json';pending=status.with_suffix('.temp')
-            pending.write_text(json.dumps({'verified':len(receipts),'errors':errors,'updated':datetime.datetime.now(datetime.timezone.utc).isoformat()}));os.replace(pending,status)
-            if len(receipts)>=666 and not errors:return
+            pending.write_text(json.dumps({'verified':verified,'errors':errors,'updated':datetime.datetime.now(datetime.timezone.utc).isoformat()}));os.replace(pending,status)
+            if verified==666 and not errors:return
             time.sleep(20)
 if __name__=='__main__':main()

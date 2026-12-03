@@ -43,7 +43,11 @@ class Handler(BaseHTTPRequestHandler):
         if path=="/api/originals" or path.startswith("/originals/media/"):
             from originals import review_store_v2 as review_store
             try:
-                if path=="/api/originals":return self.json(review_store.snapshot())
+                if path=="/api/originals":
+                    queue=review_store.snapshot()
+                    delivered=table("VIDEOS")
+                    queue["items"]=[item for item in queue["items"] if item["seq"] not in delivered]
+                    return self.json(queue)
                 return self.stream(review_store.playback(path.rsplit("/",1)[-1]))
             except (ValueError,OSError,KeyError,StopIteration):return self.send_error(404)
         if path=="/api/status":return self.json(snapshot())
@@ -122,7 +126,10 @@ class Handler(BaseHTTPRequestHandler):
             if not 0<length<=16000:return self.send_error(413)
             data=json.loads(self.rfile.read(length))
             if self.path=="/api/originals/review":
-                from originals.review_store_v2 import record_decision
+                from originals.review_store_v2 import packet, record_decision
+                _, item=packet(data["review_id"])
+                if item["seq"] in table("VIDEOS"):
+                    return self.json({"error":"This episode is already delivered."},409)
                 receipt=record_decision(data)
                 return self.json(receipt,201)
             msg=data["text"].strip()

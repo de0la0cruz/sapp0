@@ -15,7 +15,7 @@ Double-click Sapp0 on the Desktop to open the private production library. Select
 | Private event register and redacted session archive | ~/Library/Application Support/Sapp0/private |
 | Reproducible blockchain runtime and source | [Runtime](Contents/Resources/runtime/README.md) |
 
-The local app stores the private production records. The public site contains the two approved French listening editions and their episode credits. Distribution into a service's catalog requires a separate confirmation from that service. Completed uploads and submissions are recorded separately from confirmed live links.
+The local app stores the private production records. The public listening site contains the two approved French editions, their episode credits and the verified original MP4s released for public download. Distribution into a service's catalog requires a separate confirmation from that service. Completed uploads and submissions are recorded separately from confirmed live links.
 
 ## Portability
 
