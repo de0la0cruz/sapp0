@@ -13,5 +13,6 @@
 - [Original narration capture inventory](Contents/Resources/library/Original%20narration%20captures/MANIFEST-37f6189fd770a99a.json) preserves 117 source recordings and their capture receipts, including three incomplete takes.
 - [December 3 research, goal addendum and production workbook](Contents/Resources/library/Operations%20References/2026-12-03/manifest.json) records the supplied files and their SHA-256 hashes. The workbook contains 666 planned French editions. Current playback and publication receipts appear in the [Studio dashboard](http://127.0.0.1:48133/).
 - The [operations dashboard](https://sapp0-operations.edgar-delacruz9.chatgpt.site/) displays its saved ledger and the time of its source snapshot.
+- [Sapp0 Operations on Studio](http://127.0.0.1:8765/) reads current media totals from the production app. Its [play card](Contents/Resources/library/Operations%20References/2026-12-03/Operations%20play%20card.v2.md) and [installation receipt](Contents/Resources/library/Operations%20References/2026-12-03/installation-receipt.v2.json) identify the installed revision.
 
 Private account identifiers, original file paths and redacted conversation records belong to the local operator archive. The public podcast host serves approved media, attribution and show metadata.
