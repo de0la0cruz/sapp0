@@ -60,10 +60,18 @@ generation. Different corrected takes are retained separately and held; only a
 typed independently accepted content receipt can select a corrected take. No UI
 success flag can approve content, rendering or publication.
 
-The 056 Eve take was linked from its actual Chrome evidence and validated local
-intake, not from the historical archive. Its pinned source diagnostic records
-the unresolved word/credit findings. Generation completed and playback observed
-do not mean full content acceptance.
+Before each Generate speech action, the operator verifies the actual voice ID,
+selected model and exact edition language. Where the ElevenLabs model exposes
+Language override, explicitly match it to English or French for that assignment;
+recheck after switching editions. If the model has no such control, verify the
+available voice/language settings and record the missing control in the web
+observation. An observed setting for a new pickup does not prove the settings of
+an older recording. Preserve unknown historical settings as unknown.
+
+Each Eve take is linked from its actual Chrome evidence and validated local
+intake. Pinned source diagnostics retain earlier word/credit findings separately
+from later corrections and acceptance. Generation completed and playback
+observed do not mean full content acceptance.
 
 After canonical delivery or a changed source inventory, run sync. After a new
 intake/review receipt, use Refresh saved intake receipts or the reconcile

@@ -60,6 +60,28 @@ def file_hash(path):
     stat=path.stat()
     return checked_hash(path,stat.st_size,stat.st_mtime_ns,stat.st_ctime_ns,stat.st_ino)
 
+def narration_identity(seq, audio_row, historical_voice):
+    """Project the indexed voice; expose a provider only from matching evidence."""
+    result={'voice':audio_row.get('voice') or historical_voice,
+            'historical_source_voice':historical_voice,'provider':None}
+    audio=media('AUDIO',audio_row.get('file'))
+    if not audio:return result
+    receipt=audio.with_name(audio.stem+'.NARRATION.verification.v1.json')
+    evidence=load(receipt,{})
+    try:
+        pin=evidence.get('audio_ref',{})
+        if (evidence.get('schema')=='sapp0-provider-narration-verification-v1'
+            and evidence.get('seq')==seq
+            and evidence.get('source_correspondence_from_independent_review') is True
+            and Path(pin['path']).name==audio.name and pin['bytes']==audio.stat().st_size
+            and pin['sha256']==audio_row['sha256']==file_hash(audio)
+            and all(evidence.get(k) for k in ('provider','route','voice_id','voice_name'))):
+            result.update(provider=evidence['provider'],voice_id=evidence['voice_id'],
+                          voice_name=evidence['voice_name'],narration_route=evidence['route'],
+                          narration_evidence=str(receipt))
+    except (OSError,KeyError,TypeError):pass
+    return result
+
 def edition(n, voice):
     home=HERE/'podcasts/episodes'/f'{n:03d}'
     script=load(home/'script.json',{})
@@ -111,6 +133,7 @@ def snapshot():
         v=video.get(i,{})
         ready=bool(media('VIDEOS',v.get('file')))
         job={"seq":i,"name":e['artist'],"language":e['language'],"video":ready,"voice":e['chatgpt_voice'],"file":v.get("file"),"essay":e['file'],"audio":audio.get(i,{}).get('file'),"editions":{},"posts":[]}
+        job.update(narration_identity(i,audio.get(i,{}),e['chatgpt_voice']))
         for gender in ('female','male'):
             job['editions'][gender]=bool(edition(i,gender))
             counts[gender]+=int(job['editions'][gender])

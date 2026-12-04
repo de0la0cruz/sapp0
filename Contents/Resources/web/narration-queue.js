@@ -12,6 +12,7 @@
  }
  async function run(actionName,item){try{await action(actionName,item)}catch(e){get('nq-message').textContent=e.message}}
  function rows(){
+  if(!data)return;
   const q=get('nq-search').value.trim().toLowerCase(),status=get('nq-status').value,use=get('nq-use').value;
   const language=get('nq-language').value,gender=get('nq-gender').value;
   const matches=data.items.filter(x=>(x.id+' '+x.name+' '+x.original_language+' '+x.stage).toLowerCase().includes(q)
@@ -20,12 +21,14 @@
   get('nq-rows').innerHTML=matches.map(x=>'<button class="row '+(x.id===selected?'selected':'')+'" data-id="'+esc(x.id)+'"><span><b>'+String(x.seq).padStart(3,'0')+' · '+esc(x.name)+'</b><small>'+esc(x.use)+' · '+esc(x.language)+' · '+esc(x.gender)+'</small></span><span class="tag '+(x.stage.startsWith('PRESERVED')?'ok':'')+'">'+esc(pretty(x.stage))+'</span></button>').join('')||'<p>No matching assignments.</p>';
  }
  function detail(){
+  if(!data)return;
   const x=data.items.find(x=>x.id===selected);if(!x){get('nq-detail').textContent='Select an assignment.';return}
   const evidence=x.evidence||{},audio=evidence.audio_ref||evidence.download_ref,narrator=x.narrator;
   get('nq-detail').innerHTML='<small>'+esc(x.id)+'</small><h2>'+esc(x.name)+'</h2><p class="tag">'+esc(pretty(x.stage))+'</p>'
    +'<p>'+esc(x.next_action)+'</p><dl><dt>Required voice</dt><dd>'+esc(x.language==='en'?'English':'French')+' · '+esc(x.gender)+'</dd>'
    +'<dt>Original source language</dt><dd>'+esc(x.original_language)+'</dd><dt>Assigned provider</dt><dd>ElevenLabs Creator · Chrome</dd>'
    +'<dt>Observed voice for this take</dt><dd>'+esc(evidence.voice_name||'Not selected for this assignment')+'</dd></dl>'
+   +'<p class="nq-preflight"><b>Before Generate speech:</b> confirm this edition’s voice ID and model, then set ElevenLabs Language override to '+esc(x.language==='en'?'English':'French')+'. If that model has no language override, the operator must verify the voice and language controls that are available and record that absence. Recheck after changing editions. This preflight does not establish the settings of an older recording.</p>'
    +(narrator?'<div class="card"><h3>'+esc(narrator.selection_basis==='SPECIFIC_NAMED_ASSIGNMENT'?'Specifically assigned narrator':narrator.selection_basis==='RECORDED_FOR_THIS_TAKE'?'Recorded narrator':'Matching catalog narrator')+'</h3><p>'+esc(narrator.voice_name)+'</p><code>'+esc(narrator.voice_id||'Voice ID still needs account verification')+'</code><p>'+esc(narrator.evidence||'Preserve this named selection; do not substitute a directory default.')+'</p><small>Confirm this voice in the account before a new generation. Catalog availability is separate from audio completion.</small></div>':'')
    +(x.archived_media_ref?'<p class="nq-preserved">Verified existing '+(x.use==='original'?'video':'audio')+' preserved. This row is not queued for re-synthesis. A catalog narrator above applies only to a separately authorized future edition; it does not change the preserved voice.</p>':'')
    +(x.hold_reasons.length?'<h3>Required review</h3><ul>'+x.hold_reasons.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul>':'')
