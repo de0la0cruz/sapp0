@@ -6,7 +6,14 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
 
 ROOT=Path(__file__).resolve().parent
-SOURCE=Path('/Users/edgardelacruz/Library/Mobile Documents/com~apple~CloudDocs/AGNG_SPARK_CAPSULES_0011241-0011250.txt')
+# sapp0-elevenlabs-host-hook-v1
+import os, sys
+_portable = Path.home()/'Library/Application Support/Sapp0/Narration Runtime/current'
+_desktop = Path.home()/'Desktop/Sapp0.app/Contents/Resources'
+_resources = Path(os.environ.get('SAPP0_RESOURCES', _desktop if (_desktop/'deploy/elevenlabs-hosts/spark_sources.py').is_file() else _portable))
+sys.path.insert(0,str(_resources/'deploy/elevenlabs-hosts'))
+from spark_sources import archived_entry, locate as locate_spark_source
+SOURCE=locate_spark_source(Path('/Users/edgardelacruz/Library/Mobile Documents/com~apple~CloudDocs/AGNG_SPARK_CAPSULES_0011241-0011250.txt'), '82abc02d02e280e67ea4057c66ebf2f13f43feb3698145085d13a9428785b8c9')
 STAGE=Path('/Users/edgardelacruz/Library/Mobile Documents/com~apple~CloudDocs/AGNG2/Future Posting/AGNG-SPARK-0011241-0011250-Attic-Shakespearean')
 ART=Path('/Users/edgardelacruz/Desktop/agng2/aphorism_videos/20261109_133401_a-door-then-welcome-to-t')
 FF='/opt/homebrew/bin/ffmpeg'; FP='/opt/homebrew/bin/ffprobe'
@@ -120,6 +127,7 @@ def audio_segment(item):
     return spark_audio(path,text,lang,SOURCE,SAMPLE,'spark-attic')
 
 def render(cid,entry,greek,source_hash,art_info):
+    archived_entry(STAGE)
     work=ROOT/cid;work.mkdir(exist_ok=True)
     target=STAGE/cid;target.mkdir(parents=True,exist_ok=True)
     name=f'AGNG_SPARK_{cid}_ATTIC_SHAKESPEAREAN'
@@ -202,6 +210,7 @@ def render(cid,entry,greek,source_hash,art_info):
     return verified
 
 def main():
+    archived_entry(STAGE)
     ap=argparse.ArgumentParser();ap.add_argument('--ids',nargs='*');args=ap.parse_args()
     STAGE.mkdir(parents=True,exist_ok=True);source_hash=sha(SOURCE)
     shutil.copy2(SOURCE,STAGE/SOURCE.name)

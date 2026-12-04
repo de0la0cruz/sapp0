@@ -12,7 +12,7 @@ RESOURCES = HERE.parents[1]
 EXTERNAL_CALLERS = (
     'catch.py', 'catch-server.py', 'catch-launch.command', 'spark-attic.py',
     'spark-spanish.py', 'spark-greek.py', 'spark-gaelic.py', 'narrated-art.py',
-    'weekly-chunks.py','weekly-slow.py','weekly-par.py',
+    'weekly-chunks.py','weekly-slow.py','weekly-par.py','spark-build-attic.py','spark-build-spanish.py',
 )
 RESOURCE_FILES = (
     'governance/narration-policy.v1.json', 'narration_policy.py', 'narration/intake.py',
@@ -41,6 +41,10 @@ def package(destination,platform='Darwin'):
     inputs.update({f'runtime/deploy/elevenlabs-hosts/callers/{name}': HERE / 'callers' / name
                    for name in callers})
     inputs.update({f'runtime/{name}': RESOURCES / name for name in resource_files})
+    if platform == 'Darwin':
+        inputs['runtime/deploy/elevenlabs-hosts/spark_sources.py'] = HERE/'spark_sources.py'
+        inputs['runtime/playback/observe_output.swift'] = RESOURCES/'playback/observe_output.swift'
+        inputs['runtime/playback/README.md'] = HERE/'darwin-playback.md'
     for name in ('README.md', 'install.py'):
         inputs[name] = HERE / name
     for name in ('README.md', 'examples/request.json', 'examples/web-observation.json',

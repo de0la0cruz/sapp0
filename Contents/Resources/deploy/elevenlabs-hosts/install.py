@@ -71,6 +71,8 @@ def run(package,expected,apply=False):
                          ('spark-attic','spark-attic-shakespeare-11241-11250/render_attic_shakespearean.py'),
                          ('spark-attic','spark-attic-shakespeare-11251-11253/renderer_core.py'),
                          ('spark-greek','spark-bilingual-11241-11250/render_bilingual.py'),
+                         ('spark-build-attic','spark-attic-shakespeare-11251-11253/build.py'),
+                         ('spark-build-spanish','spark-es-en-11254-11273/build.py'),
                          ('spark-spanish','spark-es-en-11254-11273/renderer.py')]:
             targets.append((kind,work/rel))
     weekly_roots = [HOME/'workspace/russian-ai-updates-ep1-tts/script']

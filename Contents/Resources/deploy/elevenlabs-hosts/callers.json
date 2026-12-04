@@ -16,20 +16,37 @@
     "original_sha256": "ffe473c994953d5e3297dfe5962b1444e5bf884f3528bdd41df1518f274161d1"
   },
   "spark-attic": {
-    "hook_sha256": "d80fb69d33ccdd5148f99f3459e78e16160ecb62a033d339ebceaabc5e6ba34f",
-    "original_sha256": "23e8d4a9f55c974f6ac0ab691f9a6a162473eba3768932c78760eea952de4617"
+    "hook_sha256": "fd7a59d8b6818561bbe334e93daabc4e48756adc50f72fb676d17e2439aa93f9",
+    "original_sha256": "23e8d4a9f55c974f6ac0ab691f9a6a162473eba3768932c78760eea952de4617",
+    "previous_hook_sha256": [
+      "d80fb69d33ccdd5148f99f3459e78e16160ecb62a033d339ebceaabc5e6ba34f"
+    ]
+  },
+  "spark-build-attic": {
+    "hook_sha256": "eb51e1ea781a5d7aa3fcb9ae3ad9d3dd745ef323b3827820fdff21c6db2469cb",
+    "original_sha256": "83b4c513b50e103bbb6369665be041c3c29d5dc596eea7853885f216740d3fe4"
+  },
+  "spark-build-spanish": {
+    "hook_sha256": "9849fb94674276b4240214c2d2ed22ec80570b2efd2d9807c1c3fde222a4fa57",
+    "original_sha256": "4048df26d399bbece5c944085c44c91e7c3fd4124faff9f07785931553b3f7e5"
   },
   "spark-gaelic": {
     "hook_sha256": "f88ff76117837796d21d08caa564601d24781066f2c739deb343d4705f6541e7",
     "original_sha256": "f019f9c9b6467dda45041b182a3f939726ff9385fffb4e1d19a9e37591e44c4e"
   },
   "spark-greek": {
-    "hook_sha256": "8e07b7cf7834ad694d3af9d0eddcd841de5c61aee412d1fd4e699f8d8ad3dfcd",
-    "original_sha256": "5d2f32a85f0df079c24f731650bb22967735b27d2c0fd3d3e6b962248d55a96d"
+    "hook_sha256": "91f6c62b171cf01032771921c63bbd8a85d7cef616a89320dcef323211c796b9",
+    "original_sha256": "5d2f32a85f0df079c24f731650bb22967735b27d2c0fd3d3e6b962248d55a96d",
+    "previous_hook_sha256": [
+      "8e07b7cf7834ad694d3af9d0eddcd841de5c61aee412d1fd4e699f8d8ad3dfcd"
+    ]
   },
   "spark-spanish": {
-    "hook_sha256": "98d2bb29ccbc9aa9a2e38187dbd033faf881afb828a8a964e1bfc9f8d6957a97",
-    "original_sha256": "9aa9b1c75652d19ffa6529d1603fda15fbb3b9cb4e320684cf7e7c790d0e4d1d"
+    "hook_sha256": "1fae8960044cfe46ba5adfe590a2cc4f635675c0fd9f66e8b1dea92e983678f5",
+    "original_sha256": "9aa9b1c75652d19ffa6529d1603fda15fbb3b9cb4e320684cf7e7c790d0e4d1d",
+    "previous_hook_sha256": [
+      "98d2bb29ccbc9aa9a2e38187dbd033faf881afb828a8a964e1bfc9f8d6957a97"
+    ]
   },
   "weekly-chunks": {
     "hook_sha256": "056c50a7bff55c0506beef525002d2141b0e6187c385cff41077c5b4989251ed",
