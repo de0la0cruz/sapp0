@@ -36,6 +36,7 @@ class IntakeTests(unittest.TestCase):
         self.planref = m.prepare(self.rp, self.home)
         self.plan = m.read_json(self.home / 'PLAN.json')
         self.web = dict(schema='sapp0-elevenlabs-web-observation-v1', provider='elevenlabs', route='chrome_ui', observed_at='2026-12-03T10:00:00Z', observer='synthetic fixture only', page_url='https://elevenlabs.io/app/speech-synthesis/text-to-speech', script_sha256=m.digest(self.script), voice_id='testVoiceId', voice_name='Test fixture', language='en', gender='female', plan_name='Creator', available_characters=131000, usage_unit='credits', generation_completed=True, download_clicked=True, downloaded_file_sha256=m.digest(self.audio), evidence_refs=[m.ref(self.ev)])
+        self.web['language_override'] = dict(status='SELECTED', language='en', evidence_refs=[m.ref(self.ev)])
         self.wp = self.js('web.json', self.web)
 
     def tearDown(self):
@@ -118,10 +119,28 @@ class IntakeTests(unittest.TestCase):
                 m.web_receipt(dict(self.web, language_override=changed), self.plan, m.digest(self.audio))
 
     def test_missing_historical_override_is_not_invented(self):
+        # Reproduce the actual pre-contract shape in this temporary fixture only.
+        self.plan.pop('web_language_selection_required')
+        p = self.home / 'PLAN.json'
+        p.write_text(json.dumps(self.plan))
+        Path(str(p) + '.sha256').write_text(m.digest(p) + '  PLAN.json\n')
+        self.planref = m.ref(p)
+        self.web.pop('language_override')
+        self.wp.write_text(json.dumps(self.web))
         self.imported()
         state = m.verify(self.home)
         self.assertEqual('HISTORICALLY_UNRECORDED', state['language_override_status'])
         self.assertIsNone(state['observed_language_override'])
+
+    def test_new_plan_requires_selection_or_recognized_auto(self):
+        self.assertIs(self.plan['web_language_selection_required'], True)
+        missing = {k: v for k, v in self.web.items() if k != 'language_override'}
+        with self.assertRaisesRegex(m.IntakeError, 'LANGUAGE_SELECTION_EVIDENCE_REQUIRED_BY_PLAN'):
+            m.web_receipt(missing, self.plan, m.digest(self.audio))
+        auto = dict(status='AUTO', language=None, evidence_refs=[m.ref(self.ev)], actual_language='en', actual_language_evidence_refs=[m.ref(self.ev)])
+        m.web_receipt(dict(self.web, language_override=auto), self.plan, m.digest(self.audio))
+        with self.assertRaisesRegex(m.IntakeError, 'RECOGNIZED_LANGUAGE_CONFLICT'):
+            m.web_receipt(dict(self.web, language_override=dict(auto, actual_language='fr')), self.plan, m.digest(self.audio))
 
     def test_import_not_approval_and_idempotence(self):
         first = self.imported()

@@ -24,6 +24,7 @@ class CompositionTests(unittest.TestCase):
         f = self.f
         proof = f.js('model-evidence.json', dict(synthetic=True, model='Fixture v1', download=m.ref(f.audio)))
         f.web['evidence_refs'] = [m.ref(proof)]
+        f.web['language_override']['evidence_refs'] = [m.ref(proof)]
         f.wp = f.js('model-web.json', f.web)
         imported = f.imported()
         self.parent = f.home

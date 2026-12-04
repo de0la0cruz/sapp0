@@ -1,0 +1,35 @@
+{
+  "schema": "sapp0-narration-validation-v1",
+  "scope": "Mandatory language-selection evidence for newly prepared plans; historical plans preserved",
+  "synthetic_tests": 32,
+  "failures": 0,
+  "test_log_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/LANGUAGE_CONTRACT.tests.v1.log",
+    "sha256": "58908405b11d32c2ff304b911a6c64ea1bb73d648e2f6b558818adb995f00351",
+    "bytes": 2511
+  },
+  "code_refs": [
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/intake.py",
+      "sha256": "991ff01d3e71eb2905a5168d587fd6df3f107400954ec90d299ee2951f83687b",
+      "bytes": 25283
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/test_intake.py",
+      "sha256": "bf872f2be625d1a0afcd428168689d1e3140d0ee6a39ec894febd8c8ca23cf3b",
+      "bytes": 14521
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/test_compose.py",
+      "sha256": "d3066f79661d95517b8b3e827363cc98324e8c72a2dd8373cb9e1a21b2d8abb9",
+      "bytes": 5075
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/README.md",
+      "sha256": "4cae5ca8cd871f2ae6cdba5363ae8f1522c0826d7e88756c6fc75458ab3da2a9",
+      "bytes": 14717
+    }
+  ],
+  "historical_receipts_modified": false,
+  "historical_056_stage": "READY_FOR_RENDER"
+}

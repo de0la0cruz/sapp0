@@ -185,7 +185,7 @@ def prepare(request_path, out):
     for name, key, cap in [('script.txt', 'script_ref', MAX_SCRIPT), ('source.txt', 'source_ref', MAX_SCRIPT), ('script-approval.json', 'script_approval_ref', MAX_JSON)]:
         copies[key] = copy_pin(r[key], out / name, cap)
     copies['policy_ref'] = copy_pin(pr, out / 'policy.json', MAX_JSON)
-    d = dict(schema=SCHEMA, stage='PLAN', created_at=now(), **ident, provider='elevenlabs', route='chrome_ui', language=r['language'], gender=r['gender'], voice_id=r['voice_id'], voice_name=r['voice_name'], required_plan=p['required_plan'], script_characters=len(script), input_refs={k: r[k] for k in ['script_ref', 'source_ref', 'script_approval_ref']}, **copies, policy_source_ref=pr, request_sha256=digest(request_path), credential_data_stored=False, source_text_changed=False, script_approval_semantics='PINNED_OPERATOR_APPROVAL_REQUIRES_INDEPENDENT_CONTENT_REVIEW', retrospectively_linked_web_action_allowed=True)
+    d = dict(schema=SCHEMA, stage='PLAN', created_at=now(), **ident, provider='elevenlabs', route='chrome_ui', language=r['language'], gender=r['gender'], voice_id=r['voice_id'], voice_name=r['voice_name'], required_plan=p['required_plan'], script_characters=len(script), input_refs={k: r[k] for k in ['script_ref', 'source_ref', 'script_approval_ref']}, **copies, policy_source_ref=pr, request_sha256=digest(request_path), credential_data_stored=False, source_text_changed=False, script_approval_semantics='PINNED_OPERATOR_APPROVAL_REQUIRES_INDEPENDENT_CONTENT_REVIEW', retrospectively_linked_web_action_allowed=True, web_language_selection_required=True)
     return put(out / 'PLAN.json', d)
 
 def load_plan(path, sha, require_current=False):
@@ -194,6 +194,8 @@ def load_plan(path, sha, require_current=False):
     d = sealed(path)
     need(d['schema'] == SCHEMA and d['stage'] == 'PLAN' and d['provider'] == 'elevenlabs' and d['route'] == 'chrome_ui', 'PLAN_SCHEMA')
     identity(d)
+    if 'web_language_selection_required' in d:
+        need(d['web_language_selection_required'] is True, 'PLAN_LANGUAGE_CONTRACT')
     for key in ['script_ref', 'source_ref', 'script_approval_ref', 'policy_ref']:
         pin(d[key], path.parent, MAX_JSON)
     stored = read_json(path.parent / d['policy_ref']['path'])
@@ -233,10 +235,12 @@ def web_receipt(d, plan, audio_sha, archived=None, home=None):
     if 'generation_id' in d:
         label(d['generation_id'])
     evidence(d['evidence_refs'], archived, home)
+    if plan.get('web_language_selection_required') is True:
+        need('language_override' in d, 'LANGUAGE_SELECTION_EVIDENCE_REQUIRED_BY_PLAN')
     if 'language_override' in d:
         override = d['language_override']
         keys(override, ['status', 'language', 'evidence_refs'], ['actual_language', 'actual_language_evidence_refs'])
-        need(override['status'] in ('SELECTED', 'UNAVAILABLE'), 'LANGUAGE_OVERRIDE_STATUS')
+        need(override['status'] in ('SELECTED', 'AUTO', 'UNAVAILABLE'), 'LANGUAGE_OVERRIDE_STATUS')
         def observed_refs(refs):
             need(isinstance(refs, list) and refs and all(r in d['evidence_refs'] for r in refs), 'LANGUAGE_OVERRIDE_EVIDENCE_NOT_ARCHIVED')
         observed_refs(override['evidence_refs'])

@@ -90,12 +90,12 @@ Run the focused predicates with `python3 -B -m unittest -v test_intake.IntakeTes
 
 ## Observed language override
 
-For a future web generation, explicitly inspect the editor's language override for that take. A shared editor can retain a previous job's setting. The optional `WEB.language_override` object records that contemporaneous observation:
+For a future web generation, explicitly inspect the editor's language override for that take. A shared editor can retain a previous job's setting. Newly prepared plans pin `web_language_selection_required: true`, so their web imports require `WEB.language_override`. Older plans without the flag remain readable without it. This object records the contemporaneous observation:
 
 ```json
 {"status":"SELECTED","language":"en","evidence_refs":[{"path":"/absolute/selection.json","sha256":"…","bytes":123}]}
 ```
 
-Its language must equal the assigned request (`en` or `fr`); an explicitly observed conflict is rejected. If that model has no override control, record `status: "UNAVAILABLE"`, `language: null`, the UI-absence evidence refs, plus `actual_language: "en"` (or `fr`) and `actual_language_evidence_refs` pointing to actual downloaded-audio recognition. All nested references must also appear in the main web `evidence_refs` list so their exact bytes are copied and portable. A selected override may also include actual-language recognition; any explicit recognition conflict is rejected. Transport checks the bound observation, while independent source review still evaluates the actual speech.
+Its language must equal the assigned request (`en` or `fr`); an explicitly observed conflict is rejected. If the UI explicitly uses automatic detection, record `status: "AUTO"`; if that model has no override control, use `status: "UNAVAILABLE"`. Both use `language: null`, the auto-mode or UI-absence evidence refs, plus `actual_language: "en"` (or `fr`) and `actual_language_evidence_refs` pointing to actual downloaded-audio recognition. All nested references must also appear in the main web `evidence_refs` list so their exact bytes are copied and portable. A selected override may also include actual-language recognition; any explicit recognition conflict is rejected. Transport checks the bound observation, while independent source review still evaluates the actual speech.
 
 Older web receipts without this object remain readable and report `language_override_status: HISTORICALLY_UNRECORDED`. No later UI observation is backdated into a previous take; the original receipt, independent recognition and playback evidence remain unchanged.
