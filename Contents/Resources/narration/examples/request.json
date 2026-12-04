@@ -1,0 +1,26 @@
+{
+  "schema": "sapp0-narration-request-v1",
+  "series": "gen333",
+  "work_id": "056",
+  "seq": 56,
+  "use": "original",
+  "language": "en",
+  "gender": "female",
+  "voice_id": "G4Wh6MqJNTzYtuAeMqv5",
+  "voice_name": "Eve - Narrative & Audiobooks",
+  "script_ref": {
+    "path": "/absolute/SPOKEN.expanded.txt",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "bytes": 1
+  },
+  "source_ref": {
+    "path": "/absolute/original-source.md",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "bytes": 1
+  },
+  "script_approval_ref": {
+    "path": "/absolute/TRANSCRIPT_READY.v1.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "bytes": 1
+  }
+}

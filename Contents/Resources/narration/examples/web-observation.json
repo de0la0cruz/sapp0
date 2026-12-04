@@ -1,0 +1,26 @@
+{
+  "schema": "sapp0-elevenlabs-web-observation-v1",
+  "provider": "elevenlabs",
+  "route": "chrome_ui",
+  "observed_at": "2026-12-04T00:00:00Z",
+  "observer": "REPLACE_WITH_ACTUAL_OBSERVER",
+  "page_url": "https://elevenlabs.io/app/speech-synthesis/text-to-speech",
+  "script_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "voice_id": "G4Wh6MqJNTzYtuAeMqv5",
+  "voice_name": "Eve - Narrative & Audiobooks",
+  "language": "en",
+  "gender": "female",
+  "plan_name": "Creator",
+  "available_characters": 0,
+  "usage_unit": "credits",
+  "generation_completed": true,
+  "download_clicked": true,
+  "downloaded_file_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "evidence_refs": [
+    {
+      "path": "/absolute/actual-sanitized-browser-evidence.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "bytes": 1
+    }
+  ]
+}

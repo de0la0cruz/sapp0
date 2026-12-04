@@ -1,0 +1,21 @@
+test_accept_without_playback_rejected (test_intake.IntakeTests) ... ok
+test_actual_playback_cannot_approve (test_intake.IntakeTests) ... ok
+test_bad_caption_ranges_and_timing (test_intake.IntakeTests) ... ok
+test_changed_source_ref_rejected (test_intake.IntakeTests) ... ok
+test_full_acceptance_and_portable_archive (test_intake.IntakeTests) ... ok
+test_full_decoder (test_intake.IntakeTests) ... ok
+test_import_not_approval_and_idempotence (test_intake.IntakeTests) ... ok
+test_instrumented_playback_does_not_claim_hearing (test_intake.IntakeTests) ... ok
+test_media_tamper_rejected (test_intake.IntakeTests) ... ok
+test_nonseries_identity (test_intake.IntakeTests) ... ok
+test_playback_audio_and_ranges (test_intake.IntakeTests) ... ok
+test_prepare_idempotent_conflict (test_intake.IntakeTests) ... ok
+test_quota_observation_required_no_account_fingerprint (test_intake.IntakeTests) ... ok
+test_symlink_and_sidecar_tamper (test_intake.IntakeTests) ... ok
+test_web_voice_and_secret_rejected (test_intake.IntakeTests) ... ok
+test_wrong_review_binding_rejected (test_intake.IntakeTests) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.342s
+
+OK

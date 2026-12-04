@@ -1,0 +1,64 @@
+# ElevenLabs Chrome narration intake
+
+This local pipeline never calls ElevenLabs, synthesizes audio, opens Chrome, stores credentials, purchases credits, or posts media. An owner-designated Chrome operator performs generation and download. The original web download is retained byte-for-byte. The current shared `../narration_policy.py` is authoritative for prospective provider selection.
+
+Use explicit assignments. There is no mapping from historical Arbor/Vale/Piper voices to an ElevenLabs ID. The same source can have independent original/podcast, English/French, female/male editions. An edition key is `(series, work_id, use, language, gender)`. A new attempt is a new directory. GEN333 requires `series: "gen333"`, `work_id: "056"`, `seq: 56`; nonseries namespaces such as `catch-the-sky` have no `seq`. Namespace support does not authorize a generation.
+
+## Commands
+
+Run using Python 3.10 or newer, with FFmpeg and FFprobe on PATH. Paths below are examples; replace them with actual pinned files.
+
+```sh
+python3 intake.py prepare --request REQUEST.json --out /absolute/new/attempt
+python3 intake.py ingest --plan /absolute/new/attempt/PLAN.json --plan-sha256 SHA --download /absolute/download.mp3 --download-sha256 SHA --web-receipt /absolute/WEB.json --web-receipt-sha256 SHA
+python3 intake.py record-playback --import-receipt /absolute/new/attempt/IMPORTED.json --import-sha256 SHA --observation /absolute/PLAYBACK.json --observation-sha256 SHA
+python3 intake.py accept --attempt /absolute/new/attempt --review /absolute/INDEPENDENT_REVIEW.json --review-sha256 SHA
+python3 intake.py verify --attempt /absolute/new/attempt
+python3 render.py --attempt /absolute/new/attempt --output /absolute/new/render --encoder libx264
+```
+
+Every command emits JSON, never source text or decoder output. Input references have exactly `path` (absolute), `sha256` (lowercase 64 hex), and `bytes` (integer). An exact repeated prepare/import/playback/accept returns the existing receipt; changed inputs conflict. Interrupted writes retain their durable stage claim and partial files. Use a new attempt that binds the same actual download; never regenerate automatically. Files and directories are private, create-once, nonsymlink, with a 5 GiB free-space floor. Receipt sidecars and every copied dependency are verified. Completed attempts verify after moving the bundle; historical external paths are descriptive provenance, not a substitute for the internally copied bytes.
+
+Preparing a local plan after an actual browser action is allowed. There is no invented requirement that local preparation precede the generation. Exact script, voice and download identities still must match.
+
+## Request and browser evidence
+
+See `examples/request.json`, `web-observation.json` and `playback-observation.json`. Their zero hashes are placeholders and do not pass verification.
+
+The request pins the original source, the exact approved spoken script, and its approval receipt. Preparation checks transport identity; it does not infer the semantic validity of an arbitrary approval document. Independent content review is required later.
+
+The browser observation must record the actually observed Creator plan, remaining usage, exact voice ID/name, language/gender selection, exact script hash, completed generation and clicked download. `available_characters` is the historical field name; `usage_unit: "credits"` records a credits display truthfully. Use the actual pre-generation observation, not an assumed account balance. Evidence references must point to sanitized local observations/screenshots; do not include passwords, emails, API keys, cookies, account fingerprints or payment information. The page URL must be an ElevenLabs HTTPS URL without tokens/query/fragment. No account fingerprint is required. Voice identity is an observed browser selection, not an acoustic inference.
+
+The importer performs a full audio decode, bounded finite-sample signal analysis and duration checks (maximum 30 minutes). The original download is unchanged; the resampled PCM hash exists only for analysis. A nonzero waveform does not establish script correspondence or actual playback.
+
+## Actual playback
+
+A playback observation binds the exact audio hash and explicitly measured played intervals. `observation_method` is either `DIRECT_LISTENING` or `INSTRUMENTED_OUTPUT_WITH_ASR`. Both require actual output evidence and `output_signal_observed: true`. Direct listening records `audible_audio_observed: true`; instrumented output records it as `false` and must bind the player/output-bus capture/recognition evidence. Seeing elapsed UI time alone does not establish audible output. The code does not claim someone listened to the full recording from a sampled observation.
+
+## Independent source and caption review
+
+`accept` consumes a separately authored `sapp0-independent-narration-review-v1` review with:
+
+- Identity: `series`, `work_id`, optional GEN333 `seq`, `use`, `reviewer`, timezone-bearing `reviewed_at`, `provider: "elevenlabs"`, `route: "chrome_ui"`.
+- Decision: `ACCEPT_SOURCE_BOUND_NARRATION`; exact `plan_sha256`, `source_sha256`, `script_sha256`, `audio_sha256`, `playback_sha256` (the intake's PLAYBACK.json).
+- Explicit reviewed predicates: `source_correspondence_complete`, `voice_selection_verified`, `all_script_sections_verified`, all true. These are the independent reviewer's conclusions, not importer inferences.
+- `evidence_refs`: actual local source/recognition/review proofs. `qualifications`: an array of `{script_range:[start,end], reason, evidence_index}`. Every exception is retained and must remain inside one caption cue; no silent generic homophone policy.
+- For video: `display_ref`, `caption_ref`, `render_spec_ref`, `caption_text_and_timing_verified: true`, `render_assets_verified: true`; French video also requires `english_display_ref`.
+
+Display files contain the exact approved unexpanded text. Caption JSON schema is `sapp0-reviewed-caption-alignment-v1`, with audio/script/display hashes, optional English display hash, actual `evidence_refs`, `timing_basis` (`ASR_WORD_TIMES_WITH_INDEPENDENT_REVIEW`, `FORCED_ALIGNMENT_WITH_INDEPENDENT_REVIEW`, or `MEASURED_PLAYBACK_WITH_INDEPENDENT_REVIEW`), and `cues`. Every caption timing evidence reference must also appear exactly in the independent review evidence list, whose bytes are verified and copied. Each cue has `start`, `end` in seconds plus half-open Unicode codepoint `script_range`, `display_range`, and French `english_range`. Every nonwhitespace character of each stream must appear exactly once in order. Cues must use measured audio timing, remain within audio, last 0.3–20 seconds, and contain at most 360 folded characters and 42 characters/second. No timestamps are invented by this importer or renderer.
+
+Render assets schema is `sapp0-reviewed-render-assets-v1`: `source_sha256`, `title`, `title_english`, exact `credit_line`, exact `no_endorsement_line`, `image_ref`, `image_approval_ref`, and `credit_display_range` covering exactly the credit + newline + disclaimer in the display text. The reviewer checks image permissions/source attribution and exact displayed text. The final eight-second credit card cannot hide a body cue.
+
+GEN333 original videos require both caption and image review before acceptance. Nonseries/audio-only users may omit them and receive `ACCEPTED_AUDIO`; this does not grant video rendering or publication. Other application policies still apply.
+
+## Verified state and integration
+
+`verify` returns identity/provider/voice/language/gender plus `stage`, `content_approved`, `render_ready` and `publication_ready` (always false here). Imported state adds absolute copied `audio_ref`, historical `original_download_ref`, `import_ref`, `web_observation_ref`, duration and media checks. Played state adds `playback_ref`, `playback_observation_ref`, actual intervals, observation method and whether listening was claimed. Accepted state adds `acceptance_ref`, `content_review_ref` and retained qualifications.
+
+Stages are `PLANNED`, `IMPORTED_AWAITING_PLAYBACK_AND_CONTENT_REVIEW`, `PLAYBACK_OBSERVED_AWAITING_CONTENT_REVIEW`, `ACCEPTED_AUDIO`, and `READY_FOR_RENDER`. Do not equate a downloaded, decoded or played recording with an accepted original. The app queue should key source edition independently from attempts and never auto-generate on polling.
+
+The macOS renderer uses the preserved, pinned AppKit text-overlay helper and Arial Unicode font, FFmpeg and FFprobe. Intake/review is portable stdlib Python; actual Windows validation and a Windows text renderer are separate requirements. A missing platform renderer fails closed. Render output is 1920×1080 H.264/AAC with aspect-preserved image, exact measured caption overlays/SRTs, a source credit card, full decode and tool/input pins. `MEDIA_RECEIPT.json` remains `ENCODED_AWAITING_INDEPENDENT_MEDIA_REVIEW`; a separate actual encoded-media review and canonical delivery are required. No new-provider receipt pretends to be a ChatGPT capture, and this module does not rewrite historical media/index rows.
+
+## Validation
+
+`python3 -B -m unittest -v test_intake.py` uses synthetic local fixtures only. It tests input/copy/hash mutation, create-once retries, namespaced identity, prohibited metadata, observed quota, voice/script binding, honest playback, independent review bindings, caption coverage/readability, and portable copied evidence. The separate synthetic end-to-end render exercises the same actual encoder and full decoder without authorizing any production source.

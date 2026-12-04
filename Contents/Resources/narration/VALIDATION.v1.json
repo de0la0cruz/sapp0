@@ -1,0 +1,71 @@
+{
+  "schema": "sapp0-elevenlabs-intake-validation-v1",
+  "result": "FOCUSED_TESTS_AND_SYNTHETIC_RENDER_PASSED",
+  "focused_tests": 16,
+  "failed": 0,
+  "code_refs": [
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/intake.py",
+      "sha256": "437fa1fe4beaa7b4232698175c5199b303fc837b87a81d64770bdf695af3f420",
+      "bytes": 23217
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/review.py",
+      "sha256": "9958f681273eec40bba7cc8f997dd2a492860270f8c009801805e6a90889b1fc",
+      "bytes": 11662
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/render.py",
+      "sha256": "1774fbe858941ddcf5f45b130ab8e2990849789ab86b864cb761b114a62c7214",
+      "bytes": 9699
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/render_overlay.swift",
+      "sha256": "9160b88606e5fbee84bb802233c0ea37ff283e9f467184c0ed25eb5477f05c99",
+      "bytes": 3446
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/render_overlay",
+      "sha256": "be4d81e296987a34a46bcb8956a6ee58aaf27cff29aff401852572f185127b4f",
+      "bytes": 130528
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/test_intake.py",
+      "sha256": "e7d20a1fcc42e63e72cc18c801530222388200c942e36e6ec1edf4d353f30752",
+      "bytes": 11085
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/README.md",
+      "sha256": "2eaec2687223300c444b61b4bce3d5fcb76745e3b1e27e65bede4a6b8ca18ca4",
+      "bytes": 9411
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/examples/request.json",
+      "sha256": "8ce3960f51404f9c182fc748c8607807e880ab6895ea255304c5b5f98c8acc88",
+      "bytes": 757
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/examples/web-observation.json",
+      "sha256": "dd95f584a8a8076d5b407c38137b6b55786ad3fbbbdf5c05509c8e26b6124eaa",
+      "bytes": 926
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/examples/playback-observation.json",
+      "sha256": "088bc1b2b3aa77a832b8de5fcf60d0856c6f0776ced3ce26db1302ad0e579023",
+      "bytes": 670
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/VALIDATION.tests.v1.log",
+      "sha256": "7ad18408ecac887f936d51f02bf732971aa3f26b10f6ce7a3192318dfb112da4",
+      "bytes": 1192
+    }
+  ],
+  "synthetic_media_receipt": {
+    "path": "/private/var/folders/46/qw9v9ry11wz7v4yhtvfsttq80000gn/T/tmpdwljhu2w/render/MEDIA_RECEIPT.json",
+    "sha256": "11baf53594d6d373248f3e15812bb97d48eb768288ebb67ce8ccc7d6942a3891",
+    "bytes": 3474
+  },
+  "production_narration_approved": false,
+  "independent_review_pending": true,
+  "actual_windows_execution_tested": false
+}

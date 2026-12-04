@@ -1,0 +1,23 @@
+{
+  "schema": "sapp0-actual-playback-observation-v1",
+  "audio_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "observer": "REPLACE_WITH_ACTUAL_OBSERVER",
+  "observed_at": "2026-12-04T00:00:00Z",
+  "player": "REPLACE_WITH_ACTUAL_PLAYER",
+  "played_intervals_seconds": [
+    [
+      0,
+      1
+    ]
+  ],
+  "observation_method": "INSTRUMENTED_OUTPUT_WITH_ASR",
+  "output_signal_observed": true,
+  "audible_audio_observed": false,
+  "evidence_refs": [
+    {
+      "path": "/absolute/actual-output-capture-and-recognition.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "bytes": 1
+    }
+  ]
+}

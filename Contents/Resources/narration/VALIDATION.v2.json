@@ -1,0 +1,77 @@
+{
+  "schema": "sapp0-elevenlabs-intake-validation-v1",
+  "result": "FOCUSED_TESTS_AND_SYNTHETIC_RENDER_PASSED",
+  "focused_tests": 17,
+  "failed": 0,
+  "code_refs": [
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/intake.py",
+      "sha256": "437fa1fe4beaa7b4232698175c5199b303fc837b87a81d64770bdf695af3f420",
+      "bytes": 23217
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/review.py",
+      "sha256": "d806d6a74096e8cd2081dc0b05ecde5c7f8d7197572ebe9c8b4107b716ec769c",
+      "bytes": 11978
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/render.py",
+      "sha256": "1774fbe858941ddcf5f45b130ab8e2990849789ab86b864cb761b114a62c7214",
+      "bytes": 9699
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/render_overlay.swift",
+      "sha256": "9160b88606e5fbee84bb802233c0ea37ff283e9f467184c0ed25eb5477f05c99",
+      "bytes": 3446
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/render_overlay",
+      "sha256": "be4d81e296987a34a46bcb8956a6ee58aaf27cff29aff401852572f185127b4f",
+      "bytes": 130528
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/test_intake.py",
+      "sha256": "ae415096c79e1fb9f4204396f9fa6efe6480f6129a4d9d285d67885af04595e0",
+      "bytes": 11588
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/README.md",
+      "sha256": "f04f4c8532207db3b2a59575eabeeae29e046a9574198b5219244179e9870362",
+      "bytes": 9554
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/examples/request.json",
+      "sha256": "8ce3960f51404f9c182fc748c8607807e880ab6895ea255304c5b5f98c8acc88",
+      "bytes": 757
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/examples/web-observation.json",
+      "sha256": "dd95f584a8a8076d5b407c38137b6b55786ad3fbbbdf5c05509c8e26b6124eaa",
+      "bytes": 926
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/examples/playback-observation.json",
+      "sha256": "088bc1b2b3aa77a832b8de5fcf60d0856c6f0776ced3ce26db1302ad0e579023",
+      "bytes": 670
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/VALIDATION.tests.v2.log",
+      "sha256": "06bfe02b55fbb21a2adbed2e95f81a226ff81da1902d4740141e7eb57828b972",
+      "bytes": 1274
+    }
+  ],
+  "synthetic_media_receipt": {
+    "path": "/private/var/folders/46/qw9v9ry11wz7v4yhtvfsttq80000gn/T/tmpdwljhu2w/render/MEDIA_RECEIPT.json",
+    "sha256": "11baf53594d6d373248f3e15812bb97d48eb768288ebb67ce8ccc7d6942a3891",
+    "bytes": 3474
+  },
+  "production_narration_approved": false,
+  "independent_review_pending": false,
+  "actual_windows_execution_tested": false,
+  "delta": "Every timing evidence reference must exactly belong to the pinned independent review evidence list; changed/missing timing refs rejected.",
+  "prior_validation_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/VALIDATION.v1.json",
+    "sha256": "032ad328b75dd9be049611a3fe0440bb3bf33a9fe281aacdf6682ff1c9139939",
+    "bytes": 2968
+  }
+}
