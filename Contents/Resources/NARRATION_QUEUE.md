@@ -14,9 +14,13 @@ from these 999 assignments and their completion counts.
 
 Original-video gender is the source record's explicit narration_voice. English
 and French originals retain their language. Other-language originals point to
-the canonical English companion and remain held for spoken-script preparation
-and fresh English alignment. No historical subtitle timing is reused. A source
-that changed since its frozen review remains held. Historical voice names are
+the exact canonical English companion already pinned by the readiness approval.
+They can advance to preparation and generation; fresh measured English and
+original-language caption alignment is a downstream requirement before final
+video delivery, not a generation gate. No historical subtitle timing is reused.
+The approved corrected-source revisions in readiness v4 take precedence over
+older essay-index copies. A source whose approved origin actually changed since
+its frozen review remains held. Historical voice names are
 provenance only; they never become guessed ElevenLabs IDs.
 
 The queue reads `governance/narrators.v1.json` for the owner-verified en/fr,

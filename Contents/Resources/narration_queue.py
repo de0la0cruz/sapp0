@@ -63,16 +63,22 @@ def source_rows():
     videos=catalog.table('VIDEOS');essays=catalog.table('ESSAYS');rows=[];verified_archive=0
     for entry in entries:
         seq=entry['seq'];receipt_path=source(entry['receipt']);ready=json.loads(receipt_path.read_text());rec=ready['record']
-        assert ready['seq']==seq and rec['narration_voice'] in ('male','female')
+        assert ready['seq']==seq and ready['result']=='READY_FOR_NARRATION' and rec['narration_voice'] in ('male','female')
         essay=source(rec['transcript']);text=essay.read_text();artist=json.loads(re.search(r'^artist: (".*")$',text,re.M)[1])
         language={'English':'en','French':'fr'}.get(rec['language'],'en')
         switched=rec['language'] not in ('English','French')
         script=source(ready['spoken_english' if switched else 'spoken_original'])
-        current=catalog.media('ESSAYS',essays.get(seq,{}).get('file'))
-        source_changed=bool(current and catalog.file_hash(current)!=rec['transcript']['sha256'])
+        assert catalog.file_hash(script)==rec['english_spoken_sha256' if switched else 'spoken_sha256'] and script.read_text().strip()
+        # The readiness ledger explicitly supersedes older essay-index copies
+        # for corrected images/credits. Compare its approved origin, not that
+        # older index, before treating a source as changed.
+        current=Path(rec['transcript']['path'])
+        source_changed=current.is_file() and catalog.file_hash(current)!=rec['transcript']['sha256']
+        indexed=catalog.media('ESSAYS',essays.get(seq,{}).get('file'))
+        legacy_index_differs=bool(indexed and catalog.file_hash(indexed)!=rec['transcript']['sha256'])
         base=dict(seq=seq,name=artist,series='gen333',work_id=f'{seq:03}',original_language=rec['language'],
             provider='elevenlabs',route='chrome_ui',required_plan='Creator',source_ref=ref(essay),
-            source_approval_ref=ref(receipt_path),legacy_voice=rec['chatgpt_voice'])
+            source_approval_ref=ref(receipt_path),approved_source_origin_ref=rec['transcript'],legacy_voice=rec['chatgpt_voice'])
         archive=None
         if seq in videos:
             v=videos[seq];p=catalog.media('VIDEOS',v['file'])
@@ -80,10 +86,14 @@ def source_rows():
                 archive=ref(p);verified_archive+=1
         holds=[]
         if source_changed:holds.append('Current source differs from frozen approval; select and review the current source.')
-        if switched:holds.append('Canonical English edition required; approve its spoken preparation and create new English caption alignment. Original-language timing is not reusable.')
+        downstream=['Fresh measured caption alignment follows generation; historical timing is not reusable.']
+        if switched:downstream.append('Align the original-language display text and the approved English companion to the new English audio before bilingual final render.')
         original=dict(base,id=key(seq,'original',language,rec['narration_voice']),use='original',language=language,
             gender=rec['narration_voice'],script_ref=ref(script),script_basis='canonical English companion' if switched else 'canonical original spoken stream',
-            english_edition_required=switched,new_alignment_required=True,source_changed=source_changed,
+            english_edition_required=switched,new_alignment_required=not bool(archive),source_changed=source_changed,
+            generation_source_eligible=not source_changed,source_approval_scope='Frozen readiness approves this exact source and spoken stream; it does not approve new audio.',
+            legacy_index_source_differs=legacy_index_differs,alignment_status='PRESERVED_WITH_MEDIA' if archive else 'PENDING_NEW_AUDIO',bilingual_alignment_pending=not bool(archive) and rec['language']!='English',
+            display_source_language=rec['language'],english_companion_ref=ref(source(ready['spoken_english'])),downstream_requirements=downstream,
             archived_media_ref=archive,hold_reasons=holds,
             baseline_stage='PRESERVED_ARCHIVE' if archive else 'HELD_SOURCE_OR_ALIGNMENT_REVIEW' if holds else 'READY_FOR_OPERATOR_PREPARATION')
         rows.append(original)
@@ -98,13 +108,17 @@ def source_rows():
             rows.append(dict(base,id=key(seq,'podcast','fr',gender),use='podcast',language='fr',gender=gender,
                 script_ref=ref(fr) if valid else None,script_basis=meta.get('mode','French preparation required'),
                 script_metadata_ref=ref(folder/'script.json') if (folder/'script.json').is_file() else None,
-                english_edition_required=False,new_alignment_required=True,source_changed=False,
+                english_edition_required=False,new_alignment_required=not bool(audio),source_changed=False,
+                generation_source_eligible=valid and reviewed,alignment_status='PRESERVED_WITH_MEDIA' if audio else 'PENDING_NEW_AUDIO',bilingual_alignment_pending=False,downstream_requirements=[],
                 archived_media_ref=ref(audio) if audio else None,hold_reasons=held,
                 baseline_stage=('PRESERVED_ARCHIVE' if reviewed else 'PRESERVED_AWAITING_CONTENT_REVIEW') if audio else
                     'HELD_SOURCE_OR_ALIGNMENT_REVIEW' if held else 'READY_FOR_OPERATOR_PREPARATION'))
     return rows,dict(source_records=333,assignment_count=len(rows),verified_archive_videos=verified_archive,
         verified_archive_french_editions=sum(bool(r['archived_media_ref'])for r in rows if r['use']=='podcast'),
-        source_index_ref=ref(index),checked_at=now())
+        source_index_ref=ref(index),checked_at=now(),
+        approved_english_companion_assignments=sum(r['use']=='original' and r['english_edition_required'] for r in rows),
+        source_gated_pending_originals=sum(r['use']=='original' and not r['archived_media_ref'] and bool(r['hold_reasons']) for r in rows),
+        downstream_alignment_is_not_generation_gate=True)
 
 def sync(db=DB):
     load_policy();rows,meta=source_rows()
@@ -138,6 +152,8 @@ def snapshot(db=DB):
         for r in c.execute('SELECT a.*,p.stage,p.token,p.evidence,p.updated FROM assignments a LEFT JOIN progress p USING(id) ORDER BY a.id'):
             d=json.loads(r['data']);d.update(basis=r['basis'],stage=r['stage'] or d['baseline_stage'],updated=r['updated'],reservation_token=r['token'])
             d['evidence']=json.loads(r['evidence']) if r['evidence'] else None
+            if d['evidence'] and d['evidence'].get('audio_ref') and not d['archived_media_ref']:
+                d['alignment_status']='RENDER_READINESS_REPORTED_BY_INTAKE' if d['evidence'].get('render_ready') else 'PENDING_MEASURED_ALIGNMENT'
             d['narrator']=narrator_for(d,directory)
             d['attempts']=[json.loads(x[0]) for x in c.execute('SELECT verification FROM attempts WHERE id=? ORDER BY path',(d['id'],))]
             d['diagnostics']=[json.loads(x[0]) for x in c.execute('SELECT reference FROM diagnostics WHERE id=?',(d['id'],))]
@@ -149,10 +165,13 @@ def snapshot(db=DB):
                 'Resolve the listed source and fresh-alignment requirements before generation.')
             items.append(d)
     active=[r['id']for r in items if r['stage'] in ('PLANNED','RESERVED_FOR_PREPARATION','ATTEMPT_REQUIRES_RECONCILIATION')]
-    eligible=next((r for r in items if r['can_reserve']),None) if not active else None
+    candidate=next((r for r in items if r['can_reserve']),None)
+    eligible=candidate if not active else None
+    if active:
+        for r in items:r['can_reserve']=False
     return dict(schema='sapp0-elevenlabs-queue-v1',policy=policy,policy_ref=ref(R/'governance/narration-policy.v1.json'),
         source_check=json.loads(meta[0]) if meta else {},counts=dict(collections.Counter(r['stage']for r in items)),
-        items=items,next_eligible=eligible,active_reservations=active,sequential_podcast=sequential(),
+        items=items,next_eligible=eligible,next_preparation_candidate=candidate,active_reservations=active,sequential_podcast=sequential(),
         narrator_directory=directory,
         generation_automatic=False,rerun_policy='Existing archived or attempted editions cannot be automatically regenerated. Resolve evidence before any separately authorized retry.')
 
@@ -214,7 +233,7 @@ def link_web(item,web_path,db=DB):
 
 def guard_progress(prior,verified):
     ranks={'RESERVED_FOR_PREPARATION':1,'PLANNED':2,'ATTEMPT_REQUIRES_RECONCILIATION':3,
-        'DOWNLOADED_AWAITING_REVIEW':4,'IMPORTED_AWAITING_PLAYBACK_AND_CONTENT_REVIEW':4,
+        'DOWNLOADED_AWAITING_REVIEW':4,'IMPORTED_AWAITING_PLAYBACK_AND_CONTENT_REVIEW':4,'DERIVED_AWAITING_PLAYBACK_AND_CONTENT_REVIEW':4,
         'PLAYBACK_OBSERVED_AWAITING_CONTENT_REVIEW':5,'ACCEPTED_AUDIO':6,'READY_FOR_RENDER':7}
     if prior and ranks.get(prior['stage'],99)>ranks.get(verified['stage'],0):
         raise ValueError('A lower-stage receipt cannot resolve or reset an existing attempt.')
@@ -239,6 +258,8 @@ def link_intake(item,attempt,db=DB):
         if prior_attempt:guard_progress(json.loads(prior_attempt[0]),verified)
         c.execute('INSERT OR REPLACE INTO attempts VALUES(?,?,?,?)',(attempt_path,item,json.dumps(verified),now()))
         prior=c.execute('SELECT * FROM progress WHERE id=?',(item,)).fetchone()
+        if prior and prior['stage']=='ATTEMPT_REQUIRES_RECONCILIATION' and verified['stage']=='PLANNED':
+            return dict(id=item,stage=prior['stage'],reason='Prepared plan retained; generation has been attempted and awaits its actual download receipt.')
         old=json.loads(prior['evidence'] or '{}') if prior else {}
         oldaudio=old.get('audio_ref',old.get('download_ref',{})).get('sha256')
         changed_audio=oldaudio and oldaudio!=verified.get('audio_ref',{}).get('sha256')
