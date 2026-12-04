@@ -230,7 +230,15 @@ def approved_audio(home):
         asset=status['audio_ref'];path=(at/asset['path']).resolve()
         if path.parent!=at or reference(path)['sha256']!=asset['sha256']:
             raise ValueError('Approved audio checksum mismatch')
-        out.append((path,{'provider':'elevenlabs','route':'chrome_ui','language':row['language'],
+        if status.get('provenance_kind') == 'DERIVED_EXACT_PCM':
+            if not status.get('parent_downloads') or status.get('original_web_download_claimed') is not False:
+                raise ValueError('Incomplete source recording provenance')
+            origin = {'kind':'DERIVED_EXACT_PCM','parent_downloads':status['parent_downloads'],
+                      'composition_ref':status['derived_provenance_ref'],'original_web_download_claimed':False}
+        else:
+            origin = {'kind':'ORIGINAL_WEB_DOWNLOAD','download_ref':status['original_download_ref'],
+                      'web_observation_ref':status['web_observation_ref']}
+        out.append((path,{'provider':'elevenlabs','route':'chrome_ui','language':row['language'],'origin':origin,
             'gender':choice['gender'],'voice_id':choice['voice_id'],'voice_name':choice['voice_name'],
             'work_id':row['work_id'],'attempt':str(at),'script_sha256':row['script_sha256'],'audio_sha256':asset['sha256'],
             'acceptance_ref':status['acceptance_ref'],'content_review_ref':status['content_review_ref'],

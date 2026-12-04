@@ -22,7 +22,7 @@ class FleetTests(unittest.TestCase):
             workspace = Path(temp).resolve()
             release, sha = package(workspace/'release', 'Linux')
             manifest = json.loads((release/'MANIFEST.json').read_text())
-            self.assertEqual(manifest['executables'], [])
+            self.assertEqual(manifest['executables'], ['runtime/bin/agng-narration'])
             self.assertFalse(any('render_overlay' in name or name.endswith('/render.py') for name in manifest['files']))
             base = workspace/'home/.local/share/sapp0/narration'
             (workspace/'home').mkdir()

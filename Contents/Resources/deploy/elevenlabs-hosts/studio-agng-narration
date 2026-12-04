@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+case "$(uname -s)" in
+  Darwin) installed="$HOME/Library/Application Support/Sapp0/Narration Runtime/current" ;;
+  Linux) installed="${XDG_DATA_HOME:-$HOME/.local/share}/sapp0/narration/current" ;;
+  *) echo "The Studio narration runtime supports macOS and Linux." >&2; exit 1 ;;
+esac
+
+for root in "${SAPP0_RESOURCES:-$installed}" "$HOME/Desktop/Sapp0.app/Contents/Resources"; do
+  adapter="$root/deploy/elevenlabs-hosts/host_voice.py"
+  if [ -f "$adapter" ]; then
+    exec "${SAPP0_INTAKE_PYTHON:-python3}" "$adapter" "$@"
+  fi
+done
+
+echo "Install the matching ElevenLabs Narration release from AGNG2/Handoff in iCloud Drive." >&2
+exit 1

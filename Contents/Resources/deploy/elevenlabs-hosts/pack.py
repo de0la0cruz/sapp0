@@ -16,10 +16,11 @@ EXTERNAL_CALLERS = (
 )
 RESOURCE_FILES = (
     'governance/narration-policy.v1.json', 'governance/narrators.v1.json', 'narration_policy.py', 'narration/intake.py',
-    'narration/review.py', 'narration/render.py', 'narration/render_overlay.swift',
+    'narration/review.py', 'narration/compose.py', 'narration/render.py', 'narration/render_overlay.swift',
     'narration/render_overlay',
 )
-EXECUTABLES = ['runtime/narration/render_overlay']
+EXECUTABLES = ['runtime/bin/agng-narration','runtime/narration/render_overlay']
+STUDIO_CLI_SHA = 'f4268318a015334f8d9cc995ae155354660796c3c03da28c90119cc74f88e36d'
 
 
 def digest(path):
@@ -33,7 +34,11 @@ def package(destination,platform='Darwin'):
         raise ValueError('Unsupported package platform')
     callers = EXTERNAL_CALLERS if platform == 'Darwin' else tuple(n for n in EXTERNAL_CALLERS if n.startswith('weekly-'))
     resource_files = RESOURCE_FILES if platform == 'Darwin' else tuple(n for n in RESOURCE_FILES if not n.startswith('narration/render'))
-    executables = EXECUTABLES if platform == 'Darwin' else []
+    executables = EXECUTABLES if platform == 'Darwin' else ['runtime/bin/agng-narration']
+    studio_cli = HERE/'studio-agng-narration'
+    if digest(studio_cli) != STUDIO_CLI_SHA:
+        raise ValueError('Shared Studio CLI differs from its approved upstream commit')
+    inputs['runtime/bin/agng-narration'] = studio_cli
     manifest = json.loads((HERE/'callers.json').read_text())
     for name in callers:
         if digest(HERE/'callers'/name) != manifest[Path(name).stem]['hook_sha256']:
@@ -43,8 +48,9 @@ def package(destination,platform='Darwin'):
     inputs.update({f'runtime/{name}': RESOURCES / name for name in resource_files})
     if platform == 'Darwin':
         inputs['runtime/deploy/elevenlabs-hosts/spark_sources.py'] = HERE/'spark_sources.py'
-        inputs['runtime/playback/observe_output.swift'] = RESOURCES/'playback/observe_output.swift'
-        inputs['runtime/playback/README.md'] = HERE/'darwin-playback.md'
+        for name in ('observe_output.swift','compare_output.py','register_asr.py','README.md'):
+            inputs['runtime/playback/'+name] = RESOURCES/'playback'/name
+        inputs['runtime/playback/QUICKSTART.md'] = HERE/'darwin-playback.md'
     for name in ('README.md', 'install.py'):
         inputs[name] = HERE / name
     for name in ('README.md', 'examples/request.json', 'examples/web-observation.json',

@@ -75,3 +75,7 @@ python3 "$R/deploy/elevenlabs-hosts/host_voice.py" prepare \
 ```
 
 An explicitly named voice in the assignment takes precedence. Pass its ID and exact display name to `prepare`. A repeat request preserves the edition's saved choice. Confirm that ElevenLabs displays the selected voice before generating and record its ID in the provider evidence.
+
+The optional `bin/agng-narration` command exposes the same `stage`, `prepare`, `voice` and `verify` functions on both platforms. Run `"$R/bin/agng-narration" --help` or copy that single launcher into the `bin` directory of another shared Studio checkout. The launcher finds the current local runtime on its host.
+
+When source review admits a composition assembled from original ElevenLabs recordings, the phrase manifest identifies the exact native composition and the parent downloads. Each unedited original keeps its own download and Chrome observation. For local macOS playback, the complete source, comparison and ASR registration commands are in `playback/README.md`.

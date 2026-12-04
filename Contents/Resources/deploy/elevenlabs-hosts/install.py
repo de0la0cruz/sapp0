@@ -22,7 +22,9 @@ def run(package,expected,apply=False):
     if release.get('schema') != 'sapp0-elevenlabs-fleet-v2':
         raise ValueError('Unsupported release manifest')
     executables = set(release['executables'])
-    allowed_executables = {'runtime/narration/render_overlay'} if SYSTEM == 'Darwin' else set()
+    allowed_executables = {'runtime/bin/agng-narration'}
+    if SYSTEM == 'Darwin':
+        allowed_executables.add('runtime/narration/render_overlay')
     if executables != allowed_executables or not executables <= release['files'].keys():
         raise ValueError('Unexpected executable file declarations')
     for rel,sha in release['files'].items():

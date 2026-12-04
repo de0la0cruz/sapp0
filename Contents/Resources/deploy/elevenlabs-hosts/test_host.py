@@ -88,7 +88,7 @@ class TestExternalRoute(unittest.TestCase):
                          playback_observed=True,series='catch-the-sky',use='original',work_id=item['work_id'],
                          language='fr',gender='female',voice_id='testonly',voice_name='Test fixture',
                          provider='elevenlabs',route='chrome_ui',audio_ref=host.reference(target),
-                         acceptance_ref=fixture_ref,content_review_ref=fixture_ref,
+                         original_download_ref=fixture_ref,web_observation_ref=fixture_ref,acceptance_ref=fixture_ref,content_review_ref=fixture_ref,
                          playback_observation_ref=fixture_ref,qualifications=[])
             with patch.object(host,'command',return_value=state):
                 catch_speech.render(run,lambda x:x)
@@ -101,6 +101,11 @@ class TestExternalRoute(unittest.TestCase):
                 for key, value in [('stage','PLANNED'),('playback_observed',False),('content_approved',False)]:
                     with patch.object(host,'command',return_value=dict(state,**{key:value})):
                         with self.assertRaises(host.NarrationPending): host.approved_audio(home)
+                derived=dict(state,provenance_kind='DERIVED_EXACT_PCM',parent_downloads=[fixture_ref],derived_provenance_ref=fixture_ref,original_web_download_claimed=False)
+                with patch.object(host,'command',return_value=derived):
+                    _,metadata=host.approved_audio(home)[0]
+                    self.assertEqual(metadata['origin']['kind'],'DERIVED_EXACT_PCM')
+                    self.assertIs(metadata['origin']['original_web_download_claimed'],False)
                 with patch.object(host,'command',return_value=dict(state,voice_id='different')):
                     with self.assertRaises(ValueError):host.approved_audio(home)
 if __name__=='__main__':unittest.main()
