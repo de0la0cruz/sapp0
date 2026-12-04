@@ -1,0 +1,37 @@
+{
+  "schema": "sapp0-elevenlabs-narrator-directory-v1",
+  "observed_on": "2026-12-03",
+  "provider": "ElevenLabs",
+  "catalog_url": "https://elevenlabs.io/app/voice-library",
+  "usage": "Use the edition's assigned language and gender. A specifically assigned narrator takes precedence over these catalog choices. Confirm the selected voice in the account at generation time.",
+  "voices": [
+    {
+      "language": "en",
+      "gender": "female",
+      "voice_name": "Eve - Narrative & Audiobooks",
+      "voice_id": "G4Wh6MqJNTzYtuAeMqv5",
+      "evidence": "The Studio Chrome editor generated GEN333 original 056 with this selection. Voice ID copied from the editor. Both native downloads are retained in the episode intake."
+    },
+    {
+      "language": "en",
+      "gender": "male",
+      "voice_name": "Alden - Warm English Audiobook",
+      "voice_id": "s87qk6FXMZ7DioZFB0a8",
+      "evidence": "The ElevenLabs voice library identified an English male audiobook narrator. Studio Chrome copied the ID from Alden's catalog entry. Catalog verification only."
+    },
+    {
+      "language": "fr",
+      "gender": "female",
+      "voice_name": "Marie - Warm, Expressive and Captivating",
+      "voice_id": "sANWqF1bCMzR6eyZbCGw",
+      "evidence": "The ElevenLabs voice library identified a French female narrator for audiobooks. Studio Chrome copied the ID from Marie's catalog entry. Catalog verification only."
+    },
+    {
+      "language": "fr",
+      "gender": "male",
+      "voice_name": "Hugo - Deep French Storyteller",
+      "voice_id": "6DEjyaHWnTHsvXM5Byys",
+      "evidence": "The separate sequential French podcast recorded this selection for episode 001. Its local native MP3 matched the publication manifest's SHA-256 eb4abf6197a2ffda4f0a30ad0dc08a21b0f4a94e5652c9dcb23199adb4babf08."
+    }
+  ]
+}
