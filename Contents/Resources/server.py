@@ -13,7 +13,7 @@ import urllib.request
 import webbrowser
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, parse_qs
 from catalog import LIB, HERE, FILES, load, media, snapshot, table, edition, podcast_video, file_hash
 
 class Handler(BaseHTTPRequestHandler):
@@ -36,6 +36,18 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError,ConnectionResetError):pass
     def route(self):
         path=urlsplit(self.path).path
+        if path=="/api/narration-queue":
+            import narration_queue
+            return self.json(narration_queue.snapshot())
+        if path=="/api/narration-script":
+            import narration_queue
+            item=parse_qs(urlsplit(self.path).query).get('id',[''])[0]
+            row=next((r for r in narration_queue.snapshot()['items'] if r['id']==item),None)
+            if not row or not row['script_ref']:return self.send_error(404)
+            try:return self.send_bytes(narration_queue.pin(row['script_ref']).read_bytes(),'text/plain; charset=utf-8')
+            except (OSError,AssertionError):return self.send_error(409,'Source changed')
+        if path=="/sop.md":return self.send_bytes((HERE/'governance/SOP.md').read_bytes(),'text/plain; charset=utf-8')
+        if path=="/narration-policy.json":return self.send_bytes((HERE/'governance/narration-policy.v1.json').read_bytes(),'application/json')
         if path in ("/originals","/originals/","/originals/app.js","/originals/style.css"):
             name=path.rsplit("/",1)[-1];name=name if name in ("app.js","style.css") else "index.html"
             f=HERE/'originals'/name
@@ -69,7 +81,7 @@ class Handler(BaseHTTPRequestHandler):
                         rec=next((r for r in e["distribution"] if r["edition"]==voice and r["platform"]==platform),{})
                         w.writerow([e["seq"],e["name"],voice,platform,rec.get("state","awaiting distribution" if e["editions"][voice] else "awaiting production"),rec.get("url","")])
             return self.send_bytes(out.getvalue().encode("utf-8-sig"),"text/csv; charset=utf-8")
-        if path in ("/","/style.css","/app.js"):
+        if path in ("/","/style.css","/app.js","/narration-queue.js"):
             f=HERE/"web"/(path.lstrip("/") or "index.html")
             return self.send_bytes(f.read_bytes(),mimetypes.guess_type(f.name)[0] or "text/plain")
         if path=="/register.md":
@@ -124,11 +136,22 @@ class Handler(BaseHTTPRequestHandler):
                 self.wfile.write(chunk);remaining-=len(chunk)
     def do_POST(self):
         if not self.local_host() or self.headers.get("Origin")!="http://"+self.headers.get("Host","") or self.headers.get_content_type()!="application/json":return self.send_error(403)
-        if self.path not in ("/api/intake","/api/originals/review"):return self.send_error(404)
+        if self.path not in ("/api/intake","/api/originals/review","/api/narration-queue/action"):return self.send_error(404)
         try:
             length=int(self.headers.get("Content-Length","0"))
             if not 0<length<=16000:return self.send_error(413)
             data=json.loads(self.rfile.read(length))
+            if self.path=="/api/narration-queue/action":
+                import narration_queue as nq
+                try:
+                    action=data['action']
+                    if action=='reserve':result=nq.reserve(data['id'],data['basis'])
+                    elif action=='release':result=nq.release_reservation(data['id'],data['token'])
+                    elif action=='mark-attempt':result=nq.mark_attempt(data['id'],data['token'])
+                    elif action=='reconcile':result=nq.reconcile_intakes()
+                    else:return self.send_error(400)
+                    return self.json(result)
+                except (ValueError,AssertionError) as exc:return self.json({'error':str(exc)},409)
             if self.path=="/api/originals/review":
                 from originals.review_store_v2 import packet, record_decision
                 _, item=packet(data["review_id"])

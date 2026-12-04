@@ -1,0 +1,61 @@
+# ElevenLabs work register
+
+Open `http://127.0.0.1:48133/?view=narration`. Search by episode or name and filter
+by edition, en/fr language, assigned gender, or progress. The current SOP and
+provider policy are linked in the interface. The library also displays the
+future-provider notice.
+
+The queue contains all 333 hash-bound readiness records and three saved edition
+assignments per source: one original-video assignment, plus the established
+female and male French podcast assignments. Existing verified archive media is
+preserved. Its presence does not authorize a paid retrospective re-generation.
+The separate sequential French podcast is displayed separately and excluded
+from these 999 assignments and their completion counts.
+
+Original-video gender is the source record's explicit narration_voice. English
+and French originals retain their language. Other-language originals point to
+the canonical English companion and remain held for spoken-script preparation
+and fresh English alignment. No historical subtitle timing is reused. A source
+that changed since its frozen review remains held. Historical voice names are
+provenance only; they never become guessed ElevenLabs IDs.
+
+`var/narration-queue.sqlite3` stores assignments, progress, distinct provider
+attempts, diagnostic references and append-only action history. Source refreshes
+preserve reservations and attempts. Same-row reservation repeats are idempotent;
+only one preparation or unresolved attempt holds the operator slot. A stale
+assignment, held source, or preserved archive cannot be reserved. An unused
+preparation can be released; an attempted generation cannot. The queue has no
+browser or network generation function.
+
+Commands run from Contents/Resources:
+
+```sh
+python3 -B narration_queue.py sync
+python3 -B narration_queue.py reconcile
+python3 -B narration_queue.py status
+python3 -B narration_queue.py reserve --id ITEM_ID --basis CURRENT_BASIS
+python3 -B narration_queue.py mark-attempt --id ITEM_ID --token RESERVATION_TOKEN
+python3 -B narration_queue.py link-intake --id ITEM_ID --path ABSOLUTE_ATTEMPT_FOLDER
+python3 -B narration_queue.py diagnostic --id ITEM_ID --path SOURCE_DIAGNOSTIC_JSON
+```
+
+Reserve is only a preparation action. Prepare a real source-bound plan through
+`narration/intake.py`, reconcile it, and record the generation attempt immediately
+before the designated operator clicks Generate speech. A crash then leaves a
+durable unresolved attempt; it is never automatically retried. Reconcile uses
+the independent intake verifier over `var/narration-intake/gen333`, retaining
+download, playback and acceptance distinctions. A plan cannot reset an attempted
+generation. Different corrected takes are retained separately and held; only a
+typed independently accepted content receipt can select a corrected take. No UI
+success flag can approve content, rendering or publication.
+
+The 056 Eve take was linked from its actual Chrome evidence and validated local
+intake, not from the historical archive. Its pinned source diagnostic records
+the unresolved word/credit findings. Generation completed and playback observed
+do not mean full content acceptance.
+
+After canonical delivery or a changed source inventory, run sync. After a new
+intake/review receipt, use Refresh saved intake receipts or the reconcile
+command. Existing social publication and archive workers are separate and
+unchanged. The SQLite database is included in the existing private iCloud mirror
+through its SQLite online-backup path; local copying is not confirmed upload.
