@@ -288,9 +288,9 @@ def main():
 
 This folder is private. It contains the playable app, original video library, generated podcast editions, redacted operator history and governance, model assets, and a Git bundle of existing committed refs. It contains no Cosmos signing keys. Do not publish or share this folder as a public website.
 
-Copy Sapp0.app out of iCloud before running production workers on a second host. On this Studio, open its macOS app launcher. The included Windows run.exe needs Python 3.9 or newer. Dashboard playback uses the bundled media; podcast generation additionally needs a compatible Apple Silicon Mac, Python 3.11, uv, ffmpeg/ffprobe and Ollama. The package is not a self-contained operating-system image.
+Copy Sapp0.app out of iCloud before running production workers on a second host. On this Studio, open its macOS app launcher. The included Windows run.exe needs Python 3.9 or newer. Dashboard playback uses the bundled media. All future video and podcast narration requires ElevenLabs Creator through the owner-designated Chrome operator, with the assigned English/French language and female/male voice. The old local podcast generator and login supervisor are disabled; read Contents/Resources/runtime/NARRATION.md and the current policy before initiating new narration. The package is not a self-contained operating-system image.
 
-Restore Runtime/podcast-runtime/upmc to ~/Library/Application Support/Sapp0/podcast-runtime/upmc. Restore Runtime/ollama/models to ~/Library/Application Support/agng2 Studio/ollama/models, preserving its manifests and blobs. The three included models are gemma4:12b, qwen3.5:latest and llama3.2:3b. Rebuild the Python environment using Sapp0.app/Contents/Resources/podcasts/setup.py; virtual environments with host-absolute links are deliberately not copied. The installer may need internet access for Python packages. No paid cloud AI credential is required for these local models.
+Restore Runtime/podcast-runtime/upmc to ~/Library/Application Support/Sapp0/podcast-runtime/upmc. Restore Runtime/ollama/models to ~/Library/Application Support/agng2 Studio/ollama/models, preserving its manifests and blobs. The three included models are gemma4:12b, qwen3.5:latest and llama3.2:3b. These retained local models describe historical production and optional text analysis; they are not a fallback for future narration. Host-absolute Python virtual environments are deliberately not copied. The old podcasts/setup.py refuses new legacy setup under the current owner policy. Verify ElevenLabs account, Creator entitlement, selected voice and usage through Chrome; do not restore or store credentials in this archive and do not incur unapproved charges.
 
 Private/history and Private/governance are snapshots of the selected redacted private directories. The governance database uses SQLite online backup. Restore these only to the owner's private Sapp0 application-support directory. A new machine creates a new Cosmos validator identity; the old signing key and full Cosmos state are intentionally absent.
 
@@ -319,8 +319,9 @@ MIRROR-RECEIPT.json distinguishes local copying from iCloud upload. OS-reported 
                    'cloud': cloud, 'git_bundle': bundle, 'originals_modified': False,
                    'private_keys_copied': False, 'external_upload_api_called': False,
                    'runtime': {'bundled_ledger_binaries': True, 'voice_assets': True, 'ollama_models': list(MODEL_NAMES),
-                               'host_prerequisites': ['Python 3.9+ for dashboard; Python 3.11 environment for podcasts', 'uv', 'ffmpeg/ffprobe', 'Ollama'],
-                               'python_virtual_environments': 'Rebuild with pinned podcasts/setup.py; host-absolute virtualenv links are not portable.'}}
+                               'host_prerequisites': ['Python 3.9+ for dashboard', 'ffmpeg/ffprobe for media review', 'Chrome with verified ElevenLabs Creator entitlement for future narration'],
+                               'narration_policy': 'ElevenLabs Creator through Chrome only for future narration; historical media and models preserved.',
+                               'python_virtual_environments': 'Host-absolute virtualenv links are not portable; legacy podcasts/setup.py is blocked by the owner provider policy.'}}
         atomic_json(destination/'MIRROR-RECEIPT.json', receipt)
         atomic_json(STATE, receipt)
         print(json.dumps(receipt), flush=True)
