@@ -1,0 +1,55 @@
+{
+  "schema": "sapp0-narration-validation-v1",
+  "scope": "Derived native composition and create-only original transport",
+  "synthetic_tests": 28,
+  "failures": 0,
+  "test_log_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/DERIVED_DELIVERY.tests.v1.log",
+    "sha256": "e4c6583667074766b0bd4f8570f1dbe026f517d330bfd9a10145e94c65858830",
+    "bytes": 2168
+  },
+  "code_refs": [
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/intake.py",
+      "sha256": "aaa33908320da735c17ff90e80f209de719e3db8082cced16fc5d3f5a7f2f65d",
+      "bytes": 23531
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/review.py",
+      "sha256": "23150cd14f7feecc6e0acc61544410d23e94f6e1d5c9da15cf7fc5e6d376cf63",
+      "bytes": 12094
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/compose.py",
+      "sha256": "b5a55aa18280e274574c2a6c1b67308d424ac0bce5bcf4007df2f7f4359f2aba",
+      "bytes": 13176
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/register.py",
+      "sha256": "e9f138a69f50637f825cdad968dd811a0b3b80144d5ba248d35c4cb0a4512469",
+      "bytes": 15192
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/test_intake.py",
+      "sha256": "ae415096c79e1fb9f4204396f9fa6efe6480f6129a4d9d285d67885af04595e0",
+      "bytes": 11588
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/test_compose.py",
+      "sha256": "0b499edb11e8615f99b1a782deca4334432159117bc9907da8b41df05fdce514",
+      "bytes": 5006
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/test_register.py",
+      "sha256": "825d3a3f2e04edef58d12459e2910d7c06a8fe7396ecd12eb316cf306e960acb",
+      "bytes": 7508
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/README.md",
+      "sha256": "0b56e92e460939f4c3f6ac6af13aeefdd868c0d28bc47d5b1a4300a45f78770e",
+      "bytes": 13128
+    }
+  ],
+  "production_receipts_modified": false,
+  "publication_performed": false
+}

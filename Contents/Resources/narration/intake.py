@@ -367,7 +367,7 @@ def validate_playback(o, imp, archived=None, home=None):
 
 def playback(import_path, import_sha, observation_path, observation_sha):
     imp = local(import_path)
-    need(imp.name == 'IMPORTED.json' and digest(imp) == import_sha, 'IMPORT_PIN')
+    need(imp.name in ('IMPORTED.json', 'DERIVED.json') and digest(imp) == import_sha, 'IMPORT_PIN')
     home, d = imp.parent, sealed(imp)
     verify(home)
     need(digest(observation_path) == observation_sha, 'PLAYBACK_PIN')
@@ -388,7 +388,14 @@ def verify(home):
     _, p = load_plan(plan, digest(plan))
     result = dict(**identity(p), provider=p['provider'], route=p['route'], voice_id=p['voice_id'], voice_name=p['voice_name'], gender=p['gender'], language=p['language'], stage='PLANNED', content_approved=False, render_ready=False, publication_ready=False, plan_ref=ref(plan))
     imp = home / 'IMPORTED.json'
-    if imp.exists():
+    derived = home / 'DERIVED.json'
+    need(not (imp.exists() and derived.exists()), 'AMBIGUOUS_MEDIA_PROVENANCE')
+    if derived.exists():
+        from compose import verify_derived
+        d, derived_state = verify_derived(home, p)
+        result.update(derived_state)
+        imp = derived
+    elif imp.exists():
         d = sealed(imp)
         need(d['schema'] == SCHEMA and d['stage'] == 'IMPORTED_AWAITING_PLAYBACK_AND_CONTENT_REVIEW' and d['plan_ref'] == ref(plan, home), 'IMPORT_PLAN_BINDING')
         audio = pin(d['audio_ref'], home)

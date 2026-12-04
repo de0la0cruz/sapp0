@@ -152,12 +152,12 @@ def accept(attempt, review_path, review_sha):
         if 'caption' in files:
             cr = archive_evidence(files['caption']['evidence_refs'], home, 'caption-evidence')
         rr = copy_pin(ref(review_path), home / 'CONTENT_REVIEW.json', MAX_JSON)
-        return put(target, dict(schema=SCHEMA, stage='READY_FOR_RENDER' if ready else 'ACCEPTED_AUDIO', created_at=now(), plan_ref=ref(home / 'PLAN.json', home), import_ref=ref(home / 'IMPORTED.json', home), playback_ref=ref(home / 'PLAYBACK.json', home), review_ref=rr, files=copies, evidence_refs=er, caption_evidence_refs=cr, content_approved=True, render_ready=ready, publication_ready=False, qualifications=r['qualifications'], assessment_basis='INDEPENDENT_REFERENCED_REVIEW_NOT_IMPORTER_INFERENCE'))
+        return put(target, dict(schema=SCHEMA, stage='READY_FOR_RENDER' if ready else 'ACCEPTED_AUDIO', created_at=now(), plan_ref=ref(home / 'PLAN.json', home), import_ref=ref(home / ('DERIVED.json' if (home / 'DERIVED.json').exists() else 'IMPORTED.json'), home), playback_ref=ref(home / 'PLAYBACK.json', home), review_ref=rr, files=copies, evidence_refs=er, caption_evidence_refs=cr, content_approved=True, render_ready=ready, publication_ready=False, qualifications=r['qualifications'], assessment_basis='INDEPENDENT_REFERENCED_REVIEW_NOT_IMPORTER_INFERENCE'))
 
 
 def verify_acceptance(home, state):
     a = sealed(home / 'ACCEPTED.json')
-    need(a['schema'] == SCHEMA and a['plan_ref'] == ref(home / 'PLAN.json', home) and a['import_ref'] == ref(home / 'IMPORTED.json', home) and a['playback_ref'] == ref(home / 'PLAYBACK.json', home), 'ACCEPTANCE_CHAIN')
+    need(a['schema'] == SCHEMA and a['plan_ref'] == ref(home / 'PLAN.json', home) and a['import_ref'] == ref(home / ('DERIVED.json' if (home / 'DERIVED.json').exists() else 'IMPORTED.json'), home) and a['playback_ref'] == ref(home / 'PLAYBACK.json', home), 'ACCEPTANCE_CHAIN')
     p = sealed(home / 'PLAN.json')
     r = read_json(pin(a['review_ref'], home, MAX_JSON))
     files = load_files(r, home, p, a['files'])

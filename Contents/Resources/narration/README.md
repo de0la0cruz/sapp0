@@ -62,3 +62,28 @@ The macOS renderer uses the preserved, pinned AppKit text-overlay helper and Ari
 ## Validation
 
 `python3 -B -m unittest -v test_intake.py` uses synthetic local fixtures only. It tests input/copy/hash mutation, create-once retries, namespaced identity, prohibited metadata, observed quota, voice/script binding, honest playback, independent review bindings, caption coverage/readability, and portable copied evidence. The separate synthetic end-to-end render exercises the same actual encoder and full decoder without authorizing any production source.
+
+## Derived native compositions
+
+When independently authorized, a new attempt can combine exact native PCM bands from separately proven ElevenLabs web downloads. Prepare its exact approved script normally, then run:
+
+```sh
+python3 compose.py --plan /absolute/derived/PLAN.json --plan-sha256 SHA --composition /absolute/COMPOSITION.json --composition-sha256 SHA
+python3 intake.py record-playback --import-receipt /absolute/derived/DERIVED.json --import-sha256 SHA --observation /absolute/PLAYBACK.json --observation-sha256 SHA
+```
+
+The `sapp0-native-provider-composition-v1` map pins the script and candidate audio, each parent's original import and web/model evidence, native and output frame intervals, script intervals, sample rate/channels, and measured join diagnostics. Only the same source/edition/observed voice with identical native audio format is allowed. Every output float sample is independently decoded and compared against the selected parent intervals. Resampling, gain changes, crossfades, synthetic silence and a claim that the composite is an original download are rejected. Separate model labels must match the actual archived web download evidence. The caller's source-range map and acoustic suitability still require independent review; exact PCM identity alone does not approve the content or joins.
+
+The attempt includes portable copies of both parent import bundles. `verify` returns `provenance_kind: DERIVED_EXACT_PCM`, `import_ref` pointing to `DERIVED.json`, the derived `audio_ref`, and `parent_downloads` containing actual model labels, parent imports, web observations and original downloads. It deliberately omits a top-level `original_download_ref`. The stage is `DERIVED_AWAITING_PLAYBACK_AND_CONTENT_REVIEW` until actual playback and independent content/caption acceptance. Existing callers should use the returned `audio_ref`, not infer a filename from the original download.
+
+## Canonical original delivery
+
+`register.py` supports only accepted GEN333 originals. It requires a separate `sapp0-independent-encoded-media-review-v1` report with decision `CHECKED_NO_FINDINGS`, exact identity/media/video/caption refs, explicit full-decode/caption/frame checks and pinned evidence. It never performs or grants publication.
+
+```sh
+python3 register.py --attempt /absolute/attempt --render-receipt /absolute/render/MEDIA_RECEIPT.json --render-sha256 SHA --review /absolute/INDEPENDENT_ENCODED_MEDIA_REVIEW.json --review-sha256 SHA --canonical-root /absolute/GEN_333.v1 --originals-root /absolute/Sapp0.app/Contents/Resources/originals
+```
+
+The single writer takes an exclusive claim, verifies prior index sidecars and sequence sets, stages private copies, and exposes new files without overwriting existing destinations. Successor AUDIO/VIDEOS indexes preserve all prior rows; audio extensions are retained and the actual provider/voice replaces no historical source metadata. Narration, assembly and transport receipts use new provider schemas, retaining actual source, script, playback, independent review and derived parent provenance. All delivered bytes and sidecars are rechecked. A failed delivery retains its claim and partial evidence for explicit recovery; it does not blindly retry or discard files. A delivered private MP4 is distinct from a verified public URL or posted item.
+
+Run the focused predicates with `python3 -B -m unittest -v test_intake.IntakeTests test_compose.CompositionTests test_register.TransportTests`. Fixtures are local and synthetic; production source approval comes only from the separately pinned reviews.
