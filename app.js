@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id), escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const e=escapeHtml, pad=i=>String(i).padStart(3,'0');
 let state,sel=1,tab='Library',detailKey='',lastSeen='';
-const tabs=['Library','Publishing','Rate limits','Accounts','Posting desk','Backlog','Task desk'];
+const tabs=['Library','Narration queue','Publishing','Rate limits','Accounts','Posting desk','Backlog','Task desk'];
 const urlLink=(url,label)=>{try{return new URL(url).protocol==='https:'?'<a rel="noreferrer" target="_blank" href="'+e(url)+'">'+e(label)+'</a>':e(label)}catch{return e(label)}};
 function choose(name){tab=name;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.textContent===name));$('browse').hidden=name!=='Library';$('other').hidden=name==='Library';if(state)renderOther(true)}
 for(const name of tabs){let b=document.createElement('button');b.textContent=name;b.onclick=()=>choose(name);$('tabs').append(b)}
@@ -15,6 +15,7 @@ $('search').oninput=()=>rows();$('filter').onchange=()=>rows();$('rows').onclick
 function detail(){const x=state.episodes.find(y=>y.seq===sel);if(!x)return;const key=JSON.stringify(x);if(key===detailKey)return;detailKey=key;const base='/media/'+pad(sel)+'/';
  $('detail').innerHTML='<small>Episode '+pad(sel)+' · '+e(x.language)+' · '+e(x.voice)+'</small><h2>'+e(x.name)+'</h2>'+(x.video?'<video controls preload="metadata" src="'+base+'video"></video>':'<p class="item">Video awaiting verified delivery.</p>')+'<a href="'+base+'essay" target="_blank">Read transcript</a><h3>French podcasts</h3>'+['female','male'].map(v=>'<div class="item">'+(v==='female'?'Female':'Male')+' voice '+(x.editions[v]?'<audio controls preload="none" src="'+base+v+'"></audio>':'<span class="tag">Pending</span>')+'</div>').join('')+Object.keys(x.podcastVideos||{}).filter(v=>x.podcastVideos[v]).map(v=>'<div class="dest"><span>French podcast video · '+e(v)+'</span><a target="_blank" href="'+base+v+'-film">Play MP4</a></div>').join('')+'<h3>Video destinations</h3>'+x.posts.map(p=>'<div class="dest"><span>'+e(p.platform)+'</span><span>'+urlLink(p.url||p.planner_url,p.state)+'</span></div>').join('');}
 function renderOther(forced=false){if(tab==='Library')return;const o=$('other');if(tab==='Task desk'&&!forced&&o.querySelector('textarea'))return;
+ if(tab==='Narration queue'){if(forced||!o.querySelector('#narration-workspace'))window.renderNarrationQueue(o);return}
  if(tab==='Accounts')o.innerHTML='<h2>Accounts</h2><div class="cards">'+state.accounts.map(a=>'<div class="card"><h3>'+e(a.platform)+'</h3>'+e(a.account)+'<p>'+e(a.login||'')+'</p><p>'+e(a.route_status||'')+'</p><small>'+e(a.scope)+'</small></div>').join('')+'</div>';
  if(tab==='Posting desk' && (forced||!o.querySelector('#manualpost'))){
   o.innerHTML='<h2>Posting desk</h2><div id="manualpost"></div>';
@@ -55,4 +56,4 @@ async function refresh(){try{let r=await fetch('/api/status');if(!r.ok)throw Err
  $('pulse').textContent='● Live · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
  if(sig===lastSeen)return;lastSeen=sig;const c=state.counts;
  $('stats').innerHTML=[[c.videos||0,'Verified videos / '+state.total],[(c.female||0)+(c.male||0),'French editions / '+(2*state.total)],[state.total-(c.videos||0),'Videos pending'],[c.live||0,'Recorded live video posts']].map(([n,s])=>'<div class="metric"><b>'+n+'</b><span>'+s+'</span></div>').join('');rows();detail();renderOther()}catch{$('pulse').textContent='Disconnected · reconnecting'} }
-choose('Library');refresh();setInterval(refresh,8000);
+choose(new URLSearchParams(location.search).get('view')==='narration'?'Narration queue':'Library');refresh();setInterval(refresh,8000);
