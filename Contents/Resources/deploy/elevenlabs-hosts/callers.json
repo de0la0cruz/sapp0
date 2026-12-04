@@ -1,0 +1,46 @@
+{
+  "catch": {
+    "hook_sha256": "732aae0959f88b0448b4299cb038a05a7b91cbf2310bcad5d9406fcc51a50e13",
+    "original_sha256": "f012260ac95d7c61888df1c06ac331639103c1d938759989b82bf9615de7de20"
+  },
+  "catch-launch": {
+    "hook_sha256": "0bfb1d56c04bd29f86ccfd4a19d1e47c6b7674fbab8161c0327ac7c57a5eeba5",
+    "original_sha256": "e4aa630b94100897562f5386bc9f1529beb8b10a7f3bd26d04a4ee18598560ed"
+  },
+  "catch-server": {
+    "hook_sha256": "9a10121cf81d5d865dfb7e30c04db6aca481ccf7fe83736fe6293bbb930daa04",
+    "original_sha256": "6e5fd93bc7f6331ac46659409356c8a3a2a958aa6fe19f2532ac9b52724985e5"
+  },
+  "narrated-art": {
+    "hook_sha256": "ce6f94e421c67c895019dd3cdd5ebbf5d64fc7dd3e91334b4c3d5616a780d013",
+    "original_sha256": "ffe473c994953d5e3297dfe5962b1444e5bf884f3528bdd41df1518f274161d1"
+  },
+  "spark-attic": {
+    "hook_sha256": "d80fb69d33ccdd5148f99f3459e78e16160ecb62a033d339ebceaabc5e6ba34f",
+    "original_sha256": "23e8d4a9f55c974f6ac0ab691f9a6a162473eba3768932c78760eea952de4617"
+  },
+  "spark-gaelic": {
+    "hook_sha256": "f88ff76117837796d21d08caa564601d24781066f2c739deb343d4705f6541e7",
+    "original_sha256": "f019f9c9b6467dda45041b182a3f939726ff9385fffb4e1d19a9e37591e44c4e"
+  },
+  "spark-greek": {
+    "hook_sha256": "8e07b7cf7834ad694d3af9d0eddcd841de5c61aee412d1fd4e699f8d8ad3dfcd",
+    "original_sha256": "5d2f32a85f0df079c24f731650bb22967735b27d2c0fd3d3e6b962248d55a96d"
+  },
+  "spark-spanish": {
+    "hook_sha256": "98d2bb29ccbc9aa9a2e38187dbd033faf881afb828a8a964e1bfc9f8d6957a97",
+    "original_sha256": "9aa9b1c75652d19ffa6529d1603fda15fbb3b9cb4e320684cf7e7c790d0e4d1d"
+  },
+  "weekly-chunks": {
+    "hook_sha256": "056c50a7bff55c0506beef525002d2141b0e6187c385cff41077c5b4989251ed",
+    "original_sha256": "49e4cb6c32da060a4726b7309ab712b28e344fbb7ec39322d90efed0bfd5538f"
+  },
+  "weekly-par": {
+    "hook_sha256": "719c6e08ade2edbba7772e216d1234af6f4bca797f0f9b26a5c41875664f18d2",
+    "original_sha256": "6dcce759670d3e9e1dbd7f1e8781dc73c609805ce1272474964ca23b1afac17a"
+  },
+  "weekly-slow": {
+    "hook_sha256": "035b28181d527d07ba490cd8c8294ae4eabdda254b1c752e80b10440fb7e3121",
+    "original_sha256": "b11c0300dd2d6689f8e81b3ee2342a21480d6ad2b740a0ac8efdad4192c12a05"
+  }
+}
