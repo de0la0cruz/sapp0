@@ -23,12 +23,18 @@ func observe(_ source: URL, _ destination: URL) throws {
     engine.attach(player)
     engine.connect(player, to: engine.mainMixerNode, format: input.processingFormat)
     let mixer = engine.mainMixerNode
+    // The default device can negotiate a different rate when the engine starts.
+    engine.prepare()
+    try engine.start()
+    defer { engine.stop() }
     let busFormat = mixer.outputFormat(forBus: 0)
     guard busFormat.sampleRate > 0, busFormat.channelCount > 0 else {
         throw Failure("The system audio output is unavailable")
     }
+    var fileSettings = busFormat.settings
+    fileSettings[AVLinearPCMIsNonInterleaved] = false
     let output = try AVAudioFile(forWriting: destination.appendingPathComponent("player-output.caf"),
-                                 settings: busFormat.settings)
+                                 settings: fileSettings)
     let finished = DispatchSemaphore(value: 0)
     let lock = NSLock()
     var frames: Int64 = 0
@@ -37,6 +43,11 @@ func observe(_ source: URL, _ destination: URL) throws {
         lock.lock()
         defer { lock.unlock() }
         guard writeFailure == nil else { return }
+        guard buffer.format.sampleRate == busFormat.sampleRate,
+              buffer.format.channelCount == busFormat.channelCount else {
+            writeFailure = Failure("The active output format changed during playback")
+            return
+        }
         do {
             try output.write(from: buffer)
             frames += Int64(buffer.frameLength)
@@ -51,7 +62,6 @@ func observe(_ source: URL, _ destination: URL) throws {
     player.scheduleFile(input, at: nil, completionCallbackType: .dataPlayedBack) { _ in
         finished.signal()
     }
-    try engine.start()
     player.play()
     guard finished.wait(timeout: .now() + seconds + 15) == .success else {
         throw Failure("The system output did not report playback completion")
