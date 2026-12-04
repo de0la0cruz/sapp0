@@ -21,14 +21,15 @@
  }
  function detail(){
   const x=data.items.find(x=>x.id===selected);if(!x){get('nq-detail').textContent='Select an assignment.';return}
-  const evidence=x.evidence||{},audio=evidence.audio_ref||evidence.download_ref;
+  const evidence=x.evidence||{},audio=evidence.audio_ref||evidence.download_ref,narrator=x.narrator;
   get('nq-detail').innerHTML='<small>'+esc(x.id)+'</small><h2>'+esc(x.name)+'</h2><p class="tag">'+esc(pretty(x.stage))+'</p>'
    +'<p>'+esc(x.next_action)+'</p><dl><dt>Required voice</dt><dd>'+esc(x.language==='en'?'English':'French')+' · '+esc(x.gender)+'</dd>'
    +'<dt>Original source language</dt><dd>'+esc(x.original_language)+'</dd><dt>Assigned provider</dt><dd>ElevenLabs Creator · Chrome</dd>'
    +'<dt>Observed voice for this take</dt><dd>'+esc(evidence.voice_name||'Not selected for this assignment')+'</dd></dl>'
-   +(x.archived_media_ref?'<p class="nq-preserved">Verified existing '+(x.use==='original'?'video':'audio')+' preserved. This row is not queued for re-synthesis.</p>':'')
+   +(narrator?'<div class="card"><h3>'+esc(narrator.selection_basis==='SPECIFIC_NAMED_ASSIGNMENT'?'Specifically assigned narrator':narrator.selection_basis==='RECORDED_FOR_THIS_TAKE'?'Recorded narrator':'Matching catalog narrator')+'</h3><p>'+esc(narrator.voice_name)+'</p><code>'+esc(narrator.voice_id||'Voice ID still needs account verification')+'</code><p>'+esc(narrator.evidence||'Preserve this named selection; do not substitute a directory default.')+'</p><small>Confirm this voice in the account before a new generation. Catalog availability is separate from audio completion.</small></div>':'')
+   +(x.archived_media_ref?'<p class="nq-preserved">Verified existing '+(x.use==='original'?'video':'audio')+' preserved. This row is not queued for re-synthesis. A catalog narrator above applies only to a separately authorized future edition; it does not change the preserved voice.</p>':'')
    +(x.hold_reasons.length?'<h3>Required review</h3><ul>'+x.hold_reasons.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul>':'')
-   +(x.diagnostics?.length?'<h3>Recorded content findings</h3>'+x.diagnostics.map(d=>'<ul>'+d.holds.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul><small>Evidence '+esc(d.reference.sha256)+'</small>').join(''):'')
+   +(x.diagnostics?.length?'<h3>Findings on preserved takes</h3>'+x.diagnostics.map(d=>'<p>Applies to audio '+esc((d.audio_sha256||'see receipt').slice(0,20))+'…</p><ul>'+d.holds.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul><small>Evidence '+esc(d.reference.sha256)+'</small>').join(''):'')
    +(!x.archived_media_ref?'<p>New audio requires fresh measured caption alignment before video release.</p>':'')
    +(audio?'<p><b>Downloaded audio evidence</b><br><code>'+esc(audio.sha256)+'</code><br>Content approved: '+(evidence.content_approved===true?'yes':'no')+' · Render ready: '+(evidence.render_ready===true?'yes':'no')+'</p>':'')
    +(x.attempts?.length?'<h3>Preserved provider takes · '+x.attempts.length+'</h3>'+x.attempts.map(a=>'<p>'+esc(a.voice_name)+' · '+esc(pretty(a.stage))+'<br><small>'+esc(a.audio_ref?.sha256||a.plan_ref.sha256)+'</small></p>').join(''):'')
@@ -39,6 +40,8 @@
    add('Load script',async()=>{try{const r=await fetch('/api/narration-script?id='+encodeURIComponent(x.id));if(!r.ok)throw Error('Source could not be verified');get('nq-script').textContent=await r.text();get('nq-script').parentElement.open=true}catch(e){get('nq-message').textContent=e.message}});
    add('Copy script path',()=>navigator.clipboard.writeText(x.script_ref.path).then(()=>get('nq-message').textContent='Copied pinned script path.'));
   }
+  if(narrator?.voice_id)add('Copy narrator ID',()=>navigator.clipboard.writeText(narrator.voice_id).then(()=>get('nq-message').textContent='Copied '+narrator.voice_name+' voice ID.'));
+  if(narrator?.catalog_url){const a=document.createElement('a');a.href=narrator.catalog_url;a.target='_blank';a.rel='noreferrer';a.textContent='Open voice catalog';get('nq-actions').append(a)}
   if(x.can_reserve)add('Reserve preparation',()=>run('reserve',x));
   if(x.stage==='RESERVED_FOR_PREPARATION')add('Release unused reservation',()=>run('release',x));
   if(x.stage==='PLANNED'&&x.reservation_token)add('Record attempt before Generate speech',()=>run('mark-attempt',x));
