@@ -19,6 +19,7 @@ import tempfile
 RESOURCES = Path(os.environ.get('SAPP0_RESOURCES', Path(__file__).resolve().parents[2])).resolve()
 INTAKE = RESOURCES/'narration/intake.py'
 POLICY = RESOURCES/'governance/narration-policy.v1.json'
+DIRECTORY = RESOURCES/'governance/narrators.v1.json'
 STATE = (Path.home()/'Library/Application Support/Sapp0' if sys.platform == 'darwin'
          else Path(os.environ.get('XDG_STATE_HOME', Path.home()/'.local/state'))/'sapp0')
 QUEUE = Path(os.environ.get('SAPP0_EXTERNAL_NARRATION', STATE/'External Narration'))
@@ -70,6 +71,40 @@ def existing_policy():
     if (p.get('provider'),p.get('route'),p.get('required_plan'),p.get('legacy_generation_allowed'))!=('elevenlabs','chrome_ui','Creator',False):
         raise ValueError(f'Unsupported narration policy at {POLICY}')
     return p
+
+
+def catalog_voice(language, gender):
+    directory = load(DIRECTORY)
+    if directory.get('schema') != 'sapp0-elevenlabs-narrator-directory-v1' or directory.get('provider') != 'ElevenLabs':
+        raise ValueError('Invalid narrator directory')
+    rows = directory.get('voices', [])
+    assignments = {(row['language'],row['gender']) for row in rows}
+    if len(rows) != 4 or assignments != {(lang,sex) for lang in LANGS for sex in ('female','male')}:
+        raise ValueError('The narrator directory must have exactly one entry per supported assignment')
+    row = next((r for r in rows if (r['language'],r['gender']) == (language,gender)),None)
+    if row is None or not re.fullmatch(r'[A-Za-z0-9_-]{1,128}',row['voice_id']) or not row['voice_name'].strip():
+        raise ValueError('Unrecognized or incomplete narrator assignment')
+    return dict(row, directory=reference(DIRECTORY), observed_on=directory['observed_on'])
+
+
+def choose_voice(home, gender, supplied_id, supplied_name, use_catalog):
+    if supplied_id is not None or supplied_name is not None:
+        if not supplied_id or not supplied_name:
+            raise ValueError('Supply both the assigned voice ID and the exact display name')
+        return supplied_id, supplied_name
+    if not use_catalog:
+        raise ValueError('Supply the named assignment, or --catalog for the verified language/gender choice')
+    existing = home/'SELECTION.json'
+    if existing.is_file():
+        selection = load(existing)
+        if selection['gender'] != gender:
+            raise ValueError('Existing edition has a different assigned gender')
+        return selection['voice_id'], selection['voice_name']
+    languages = {row['language'] for row in load(home/'REQUEST.json')['phrases']}
+    if len(languages) != 1:
+        raise ValueError('A catalog voice requires one assigned language in this edition')
+    row = catalog_voice(languages.pop(), gender)
+    return row['voice_id'], row['voice_name']
 
 
 def enqueue(series,source,texts,languages,edition=None,use='original'):
@@ -213,13 +248,21 @@ def main():
     stage.add_argument('--series', default='spark-editions')
     stage.add_argument('--edition', help='Independent named edition, for example french-female or french-male')
     stage.add_argument('--language', choices=sorted(LANGS), required=True)
+    v = commands.add_parser('voice', help='Show the observed catalog entry for an assignment')
+    v.add_argument('--language',choices=sorted(LANGS),required=True)
+    v.add_argument('--gender',choices=['female','male'],required=True)
     p = commands.add_parser('prepare')
-    for arg in ['request', 'gender', 'voice-id', 'voice-name', 'approval']:
+    p.add_argument('--catalog', action='store_true', help='Resolve the verified catalog choice unless an explicit assignment exists')
+    p.add_argument('--voice-id')
+    p.add_argument('--voice-name')
+    for arg in ['request', 'gender', 'approval']:
         p.add_argument('--' + arg, required=True)
     v = commands.add_parser('verify')
     v.add_argument('--request', required=True)
     args = cli.parse_args()
-    if args.command == 'stage':
+    if args.command == 'voice':
+        result = catalog_voice(args.language,args.gender)
+    elif args.command == 'stage':
         # Decode bytes without universal newline translation. The exact staged script
         # remains reusable across the canonical import and later source review.
         text = args.script.read_bytes().decode('utf-8')
@@ -230,7 +273,8 @@ def main():
         if request.name != 'REQUEST.json' or not request.is_file():
             cli.error('Supply the staged REQUEST.json')
         if args.command == 'prepare':
-            result = prepare(request.parent, args.gender, args.voice_id, args.voice_name, args.approval)
+            voice_id, voice_name = choose_voice(request.parent,args.gender,args.voice_id,args.voice_name,args.catalog)
+            result = prepare(request.parent,args.gender,voice_id,voice_name,args.approval)
         else:
             result = [record for _, record in approved_audio(request.parent)]
     print(json.dumps(result, ensure_ascii=False))

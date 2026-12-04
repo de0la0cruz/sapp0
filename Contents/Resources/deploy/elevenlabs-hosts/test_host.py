@@ -29,6 +29,24 @@ class TestExternalRoute(unittest.TestCase):
             with self.assertRaises(ValueError):host.enqueue('gen333',source,words,['en'])
             with self.assertRaises(ValueError):host.immutable(home/'source.txt',b'changed')
             with self.assertRaises(ValueError):host.prepare(home,'female','another','Another test selection',approval)
+    def test_catalog_and_preassigned_voice_precedence(self):
+        directory = host.load(host.DIRECTORY)
+        for row in directory['voices']:
+            found=host.catalog_voice(row['language'],row['gender'])
+            self.assertEqual((found['voice_id'],found['voice_name']),(row['voice_id'],row['voice_name']))
+        with tempfile.TemporaryDirectory() as tmp, patch.object(host,'QUEUE',Path(tmp)/'queue'):
+            original=Path(tmp)/'source.txt'
+            original.write_text('Texte.')
+            home=host.enqueue('weekly-ai-podcast',original,['Texte.'],['fr'],edition='fr-female',use='podcast')
+            selected=host.catalog_voice('fr','female')
+            self.assertEqual(host.choose_voice(home,'female',None,None,True),(selected['voice_id'],selected['voice_name']))
+            special=('private-test-assignment','Named assignment fixture')
+            self.assertEqual(host.choose_voice(home,'female',*special,True),special)
+            approval=Path(tmp)/'approval.json';approval.write_text('{"fixture":true}')
+            host.prepare(home,'female',*special,approval)
+            self.assertEqual(host.choose_voice(home,'female',None,None,True),special)
+            with self.assertRaises(ValueError):host.choose_voice(home,'male',None,None,True)
+
     def test_separate_editions_and_exact_utf8(self):
         with tempfile.TemporaryDirectory() as temp:
             tmp = Path(temp)

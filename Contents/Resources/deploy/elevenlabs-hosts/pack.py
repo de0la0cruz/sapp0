@@ -15,7 +15,7 @@ EXTERNAL_CALLERS = (
     'weekly-chunks.py','weekly-slow.py','weekly-par.py','spark-build-attic.py','spark-build-spanish.py',
 )
 RESOURCE_FILES = (
-    'governance/narration-policy.v1.json', 'narration_policy.py', 'narration/intake.py',
+    'governance/narration-policy.v1.json', 'governance/narrators.v1.json', 'narration_policy.py', 'narration/intake.py',
     'narration/review.py', 'narration/render.py', 'narration/render_overlay.swift',
     'narration/render_overlay',
 )

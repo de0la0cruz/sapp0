@@ -62,3 +62,16 @@ python3 script/tts_slow.py --language en --edition english-female
 Install from the **Linux** release using `bash install-linux.sh`. The portable runtime is placed in `${XDG_DATA_HOME:-$HOME/.local/share}/sapp0/narration/current`. Its queue uses `${XDG_STATE_HOME:-$HOME/.local/state}/sapp0/External Narration`. This release supports script preparation, import, playback evidence, source review, and the Weekly AI Updates callers if their recognized source is present. Use the Apple Silicon release for the AppKit title and caption renderer. `ffmpeg` and `ffprobe` are required for audio verification. Chrome remains on the designated Studio operator's host.
 
 The A0001 doorway art generator also uses the Catch the Sky intake. Its new video, source, voice and audio receipts go under a versioned `elevenlabs-…` directory beside the historical A0001 package.
+
+## Narrator selection
+
+The portable runtime includes the Studio's verified English and French directory in `governance/narrators.v1.json`. To look up a catalog entry, provide its assigned language and gender.
+
+```sh
+python3 "$R/deploy/elevenlabs-hosts/host_voice.py" voice --language fr --gender female
+python3 "$R/deploy/elevenlabs-hosts/host_voice.py" prepare \
+  --request "/path/to/REQUEST.json" --gender female --catalog \
+  --approval "/path/to/actual-script-approval.json"
+```
+
+An explicitly named voice in the assignment takes precedence. Pass its ID and exact display name to `prepare`. A repeat request preserves the edition's saved choice. Confirm that ElevenLabs displays the selected voice before generating and record its ID in the provider evidence.
