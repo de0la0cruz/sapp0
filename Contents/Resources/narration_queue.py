@@ -37,7 +37,7 @@ def narrator_for(item,directory):
     if named:
         chosen=dict(named) if isinstance(named,dict) else {'voice_name':named}
         return dict(chosen,selection_basis='SPECIFIC_NAMED_ASSIGNMENT',requires_account_confirmation=True)
-    observed=item.get('evidence') or {}
+    observed=item.get('canonical_narration') or item.get('evidence') or {}
     if observed.get('voice_name'):
         return dict(voice_name=observed['voice_name'],voice_id=observed.get('voice_id'),selection_basis='RECORDED_FOR_THIS_TAKE',requires_account_confirmation=True)
     if directory:
@@ -60,7 +60,7 @@ def event(c,item,action,data):c.execute('INSERT INTO events(id,action,data,at) V
 def source_rows():
     index=BUNDLED/'READINESS_001_333.v4.json';assert catalog.file_hash(index)==INDEX_SHA
     entries=json.loads(index.read_text())['records'];assert {x['seq']for x in entries}==set(range(1,334)) and len(entries)==333
-    videos=catalog.table('VIDEOS');essays=catalog.table('ESSAYS');rows=[];verified_archive=0
+    videos=catalog.table('VIDEOS');audios=catalog.table('AUDIO');essays=catalog.table('ESSAYS');rows=[];verified_archive=0
     for entry in entries:
         seq=entry['seq'];receipt_path=source(entry['receipt']);ready=json.loads(receipt_path.read_text());rec=ready['record']
         assert ready['seq']==seq and ready['result']=='READY_FOR_NARRATION' and rec['narration_voice'] in ('male','female')
@@ -84,6 +84,13 @@ def source_rows():
             v=videos[seq];p=catalog.media('VIDEOS',v['file'])
             if p and p.stat().st_size==int(v['bytes']) and catalog.file_hash(p)==v['sha256']:
                 archive=ref(p);verified_archive+=1
+        archived_audio=None;canonical_narration=None
+        if archive and seq in audios:
+            ar=audios[seq];ap=catalog.media('AUDIO',ar['file'])
+            if ap and catalog.file_hash(ap)==ar['sha256']:
+                archived_audio=ref(ap)
+                identity=catalog.narration_identity(seq,ar,rec['chatgpt_voice'])
+                if identity.get('provider'):canonical_narration=identity
         holds=[]
         if source_changed:holds.append('Current source differs from frozen approval; select and review the current source.')
         downstream=['Fresh measured caption alignment follows generation; historical timing is not reusable.']
@@ -94,7 +101,7 @@ def source_rows():
             generation_source_eligible=not source_changed,source_approval_scope='Frozen readiness approves this exact source and spoken stream; it does not approve new audio.',
             legacy_index_source_differs=legacy_index_differs,alignment_status='PRESERVED_WITH_MEDIA' if archive else 'PENDING_NEW_AUDIO',bilingual_alignment_pending=not bool(archive) and rec['language']!='English',
             display_source_language=rec['language'],english_companion_ref=ref(source(ready['spoken_english'])),downstream_requirements=downstream,
-            archived_media_ref=archive,hold_reasons=holds,
+            archived_media_ref=archive,archived_audio_ref=archived_audio,canonical_narration=canonical_narration,hold_reasons=holds,
             baseline_stage='PRESERVED_ARCHIVE' if archive else 'HELD_SOURCE_OR_ALIGNMENT_REVIEW' if holds else 'READY_FOR_OPERATOR_PREPARATION')
         rows.append(original)
         folder=R/'podcasts/episodes'/f'{seq:03}';meta=catalog.load(folder/'script.json',{})
@@ -116,6 +123,7 @@ def source_rows():
     return rows,dict(source_records=333,assignment_count=len(rows),verified_archive_videos=verified_archive,
         verified_archive_french_editions=sum(bool(r['archived_media_ref'])for r in rows if r['use']=='podcast'),
         source_index_ref=ref(index),checked_at=now(),
+        canonical_video_index_ref=ref(catalog.latest_data('VIDEOS','INDEX.v*.tsv')),
         approved_english_companion_assignments=sum(r['use']=='original' and r['english_edition_required'] for r in rows),
         source_gated_pending_originals=sum(r['use']=='original' and not r['archived_media_ref'] and bool(r['hold_reasons']) for r in rows),
         downstream_alignment_is_not_generation_gate=True)
@@ -127,6 +135,9 @@ def sync(db=DB):
         for row in rows:
             data=json.dumps(row,ensure_ascii=False,sort_keys=True);basis=hashlib.sha256(data.encode()).hexdigest()
             c.execute('INSERT INTO assignments VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data,basis=excluded.basis',(row['id'],data,basis))
+            if row.get('archived_media_ref'):
+                c.execute('UPDATE progress SET stage=?,token=NULL,updated=? WHERE id=? AND stage!=?',
+                          (row['baseline_stage'],now(),row['id'],row['baseline_stage']))
         c.execute('INSERT OR REPLACE INTO meta VALUES(?,?)',('source_check',json.dumps(meta)))
         event(c,'all','SOURCE_SYNC',meta)
     return meta
@@ -143,9 +154,25 @@ def sequential():
     return dict(series='separate sequential French podcast',manifest_ref=ref(SEQUENTIAL),takes=takes,
         included_in_gen333_counts=False,policy='Distinct edition; does not replace a verified archived French edition.')
 
+def project_archive(d):
+    """An admitted canonical delivery outranks any preserved parent-attempt state."""
+    if not d.get('archived_media_ref'):return d
+    d['prior_attempt_progress_stage']=d['stage'];d['stage']=d['baseline_stage'];d['reservation_token']=None
+    expected=(d.get('archived_audio_ref') or {}).get('sha256')
+    candidates=[d.get('evidence') or {},*d.get('attempts',[])]
+    accepted=next((x for x in candidates if expected and x.get('content_approved') is True
+        and x.get('audio_ref',{}).get('sha256')==expected and x.get('acceptance_ref') and x.get('content_review_ref')),None)
+    d['evidence']=accepted
+    return d
+
 def snapshot(db=DB):
     policy=load_policy()
     directory=narrator_directory()
+    with connect(db) as c:
+        previous=c.execute('SELECT value FROM meta WHERE key=?',('source_check',)).fetchone()
+    current=catalog.latest_data('VIDEOS','INDEX.v*.tsv')
+    if current and (not previous or json.loads(previous[0]).get('canonical_video_index_ref')!=ref(current)):
+        sync(db)
     with connect(db) as c:
         meta=c.execute('SELECT value FROM meta WHERE key=?',('source_check',)).fetchone()
         items=[]
@@ -154,8 +181,9 @@ def snapshot(db=DB):
             d['evidence']=json.loads(r['evidence']) if r['evidence'] else None
             if d['evidence'] and d['evidence'].get('audio_ref') and not d['archived_media_ref']:
                 d['alignment_status']='RENDER_READINESS_REPORTED_BY_INTAKE' if d['evidence'].get('render_ready') else 'PENDING_MEASURED_ALIGNMENT'
-            d['narrator']=narrator_for(d,directory)
             d['attempts']=[json.loads(x[0]) for x in c.execute('SELECT verification FROM attempts WHERE id=? ORDER BY path',(d['id'],))]
+            project_archive(d)
+            d['narrator']=narrator_for(d,directory)
             d['diagnostics']=[json.loads(x[0]) for x in c.execute('SELECT reference FROM diagnostics WHERE id=?',(d['id'],))]
             d['can_reserve']=d['stage']=='READY_FOR_OPERATOR_PREPARATION'
             d['next_action']=('Preserve existing media; no paid re-synthesis queued.' if d['stage'].startswith('PRESERVED') else
@@ -250,7 +278,7 @@ def link_intake(item,attempt,db=DB):
     assert item==key(verified['seq'],verified['use'],verified['language'],verified['gender'])
     with connect(db) as c:
         c.execute('BEGIN IMMEDIATE');row=c.execute('SELECT data FROM assignments WHERE id=?',(item,)).fetchone();assert row
-        assignment=json.loads(row[0]);assert not assignment['archived_media_ref'], 'Preserved media requires a separately authorized replacement edition'
+        assignment=json.loads(row[0])
         plan=json.loads(pin(verified['plan_ref']).read_text())
         assert plan['input_refs']['source_ref']['sha256']==assignment['source_ref']['sha256'], 'Intake source differs from assignment'
         attempt_path=str(Path(attempt).resolve())
@@ -258,6 +286,14 @@ def link_intake(item,attempt,db=DB):
         if prior_attempt:guard_progress(json.loads(prior_attempt[0]),verified)
         c.execute('INSERT OR REPLACE INTO attempts VALUES(?,?,?,?)',(attempt_path,item,json.dumps(verified),now()))
         prior=c.execute('SELECT * FROM progress WHERE id=?',(item,)).fetchone()
+        if assignment.get('archived_media_ref'):
+            expected=(assignment.get('archived_audio_ref') or {}).get('sha256')
+            if (expected and verified.get('content_approved') is True
+                and verified.get('audio_ref',{}).get('sha256')==expected
+                and verified.get('acceptance_ref') and verified.get('content_review_ref')):
+                c.execute('INSERT OR REPLACE INTO progress VALUES(?,?,?,?,?)',(item,assignment['baseline_stage'],None,json.dumps(verified),now()))
+            return dict(id=item,stage=assignment['baseline_stage'],additional_attempt_retained=True,
+                        canonical_media_preserved=True)
         if prior and prior['stage']=='ATTEMPT_REQUIRES_RECONCILIATION' and verified['stage']=='PLANNED':
             return dict(id=item,stage=prior['stage'],reason='Prepared plan retained; generation has been attempted and awaits its actual download receipt.')
         old=json.loads(prior['evidence'] or '{}') if prior else {}

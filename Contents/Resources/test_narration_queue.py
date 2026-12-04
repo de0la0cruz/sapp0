@@ -47,6 +47,17 @@ class QueueGuards(unittest.TestCase):
   self.assertEqual(q.narrator_for(row,directory)['voice_id'],'observed')
   row['assigned_narrator']={'voice_name':'Specifically assigned without known ID'}
   selected=q.narrator_for(row,directory);self.assertEqual(selected['selection_basis'],'SPECIFIC_NAMED_ASSIGNMENT');self.assertNotIn('voice_id',selected)
+ def test_canonical_delivery_outranks_rejected_parent_without_erasing_it(self):
+  old={'audio_ref':{'sha256':'rejected'},'content_approved':False}
+  accepted={'audio_ref':{'sha256':'canonical'},'content_approved':True,'acceptance_ref':{'sha256':'accepted'},'content_review_ref':{'sha256':'review'}}
+  row={'archived_media_ref':{'sha256':'video'},'archived_audio_ref':{'sha256':'canonical'},
+       'baseline_stage':'PRESERVED_ARCHIVE','stage':'CORRECTION_TAKE_REQUIRES_REVIEW',
+       'reservation_token':'old-token','evidence':old,'attempts':[old,accepted]}
+  q.project_archive(row)
+  self.assertEqual(row['stage'],'PRESERVED_ARCHIVE');self.assertIsNone(row['reservation_token'])
+  self.assertEqual(row['evidence'],accepted);self.assertEqual(row['attempts'],[old,accepted])
+  row['evidence']=old;row['attempts']=[old];q.project_archive(row)
+  self.assertIsNone(row['evidence']);self.assertEqual(row['stage'],'PRESERVED_ARCHIVE')
  def test_distinct_corrected_take_preserves_old_evidence_until_review(self):
   item=q.key(56,'original','en','female');plan=Path(self.t.name)/'PLAN.json'
   plan.write_text(json.dumps({'input_refs':{'source_ref':{'sha256':'source'},'script_approval_ref':{'sha256':'approval'}}}))
