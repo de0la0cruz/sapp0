@@ -39,6 +39,14 @@ class QueueGuards(unittest.TestCase):
   with patch.object(q,'source_rows',return_value=([{'id':'one','baseline_stage':'READY_FOR_OPERATOR_PREPARATION','changed':True}],{})):
    q.sync(self.db)
   with q.connect(self.db)as c:self.assertEqual(c.execute("SELECT stage,token FROM progress WHERE id='one'").fetchone()[:],('ATTEMPT_REQUIRES_RECONCILIATION',a['reservation_token']))
+ def test_named_and_recorded_voices_precede_catalog_default(self):
+  directory={'voices':[{'language':'en','gender':'female','voice_name':'Default','voice_id':'default'}],'reference':{},'catalog_url':'https://elevenlabs.io/app/voice-library'}
+  row={'language':'en','gender':'female'}
+  self.assertEqual(q.narrator_for(row,directory)['voice_id'],'default')
+  row['evidence']={'voice_name':'Observed','voice_id':'observed'}
+  self.assertEqual(q.narrator_for(row,directory)['voice_id'],'observed')
+  row['assigned_narrator']={'voice_name':'Specifically assigned without known ID'}
+  selected=q.narrator_for(row,directory);self.assertEqual(selected['selection_basis'],'SPECIFIC_NAMED_ASSIGNMENT');self.assertNotIn('voice_id',selected)
  def test_distinct_corrected_take_preserves_old_evidence_until_review(self):
   item=q.key(56,'original','en','female');plan=Path(self.t.name)/'PLAN.json'
   plan.write_text(json.dumps({'input_refs':{'source_ref':{'sha256':'source'},'script_approval_ref':{'sha256':'approval'}}}))

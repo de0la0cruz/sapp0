@@ -22,6 +22,29 @@ def source(r):
     assert catalog.file_hash(p)==r['sha256'] and p.stat().st_size==r['bytes']
     return p
 def key(seq,use,language,gender):return f'gen333-{seq:03}-{use}-{language}-{gender}'
+def narrator_directory():
+    p=R/'governance/narrators.v1.json'
+    if not p.is_file():return None
+    d=json.loads(p.read_text());assert d['schema']=='sapp0-elevenlabs-narrator-directory-v1' and d['provider']=='ElevenLabs'
+    assert d['catalog_url']=='https://elevenlabs.io/app/voice-library'
+    pairs=set()
+    for v in d['voices']:
+        pair=(v['language'],v['gender']);assert pair not in pairs and pair[0] in ('en','fr') and pair[1] in ('female','male')
+        assert v['voice_name'].strip() and re.fullmatch(r'[A-Za-z0-9_-]{1,128}',v['voice_id']);pairs.add(pair)
+    return dict(d,reference=ref(p))
+def narrator_for(item,directory):
+    named=item.get('assigned_narrator') or item.get('assigned_voice')
+    if named:
+        chosen=dict(named) if isinstance(named,dict) else {'voice_name':named}
+        return dict(chosen,selection_basis='SPECIFIC_NAMED_ASSIGNMENT',requires_account_confirmation=True)
+    observed=item.get('evidence') or {}
+    if observed.get('voice_name'):
+        return dict(voice_name=observed['voice_name'],voice_id=observed.get('voice_id'),selection_basis='RECORDED_FOR_THIS_TAKE',requires_account_confirmation=True)
+    if directory:
+        chosen=next((v for v in directory['voices'] if (v['language'],v['gender'])==(item['language'],item['gender'])),None)
+        if chosen:return dict(chosen,selection_basis='MATCHED_CATALOG_CHOICE',directory_ref=directory['reference'],catalog_url=directory['catalog_url'],
+            audio_generated_for_this_assignment=False,requires_account_confirmation=True)
+    return None
 def connect(db=DB):
     Path(db).parent.mkdir(parents=True,exist_ok=True)
     c=sqlite3.connect(db,timeout=20);c.row_factory=sqlite3.Row
@@ -108,12 +131,14 @@ def sequential():
 
 def snapshot(db=DB):
     policy=load_policy()
+    directory=narrator_directory()
     with connect(db) as c:
         meta=c.execute('SELECT value FROM meta WHERE key=?',('source_check',)).fetchone()
         items=[]
         for r in c.execute('SELECT a.*,p.stage,p.token,p.evidence,p.updated FROM assignments a LEFT JOIN progress p USING(id) ORDER BY a.id'):
             d=json.loads(r['data']);d.update(basis=r['basis'],stage=r['stage'] or d['baseline_stage'],updated=r['updated'],reservation_token=r['token'])
             d['evidence']=json.loads(r['evidence']) if r['evidence'] else None
+            d['narrator']=narrator_for(d,directory)
             d['attempts']=[json.loads(x[0]) for x in c.execute('SELECT verification FROM attempts WHERE id=? ORDER BY path',(d['id'],))]
             d['diagnostics']=[json.loads(x[0]) for x in c.execute('SELECT reference FROM diagnostics WHERE id=?',(d['id'],))]
             d['can_reserve']=d['stage']=='READY_FOR_OPERATOR_PREPARATION'
@@ -128,6 +153,7 @@ def snapshot(db=DB):
     return dict(schema='sapp0-elevenlabs-queue-v1',policy=policy,policy_ref=ref(R/'governance/narration-policy.v1.json'),
         source_check=json.loads(meta[0]) if meta else {},counts=dict(collections.Counter(r['stage']for r in items)),
         items=items,next_eligible=eligible,active_reservations=active,sequential_podcast=sequential(),
+        narrator_directory=directory,
         generation_automatic=False,rerun_policy='Existing archived or attempted editions cannot be automatically regenerated. Resolve evidence before any separately authorized retry.')
 
 def reserve(item,basis,db=DB):
@@ -251,7 +277,7 @@ def attach_diagnostic(item,path,db=DB):
         row=c.execute('SELECT data FROM assignments WHERE id=?',(item,)).fetchone();assert row and json.loads(row[0])['seq']==d['seq']
         p=c.execute('SELECT evidence FROM progress WHERE id=?',(item,)).fetchone();assert p
         ev=json.loads(p[0]);assert d['download_ref']['sha256']==ev.get('audio_ref',ev.get('download_ref',{}))['sha256']
-        pin(d['download_ref']);note=dict(reference=r,holds=d.get('holds',[]),semantic_acceptance=d.get('semantic_acceptance',False))
+        pin(d['download_ref']);note=dict(reference=r,audio_sha256=d['download_ref']['sha256'],holds=d.get('holds',[]),semantic_acceptance=d.get('semantic_acceptance',False))
         c.execute('INSERT OR REPLACE INTO diagnostics VALUES(?,?,?)',(item,str(Path(path).resolve()),json.dumps(note)))
     return note
 

@@ -19,6 +19,13 @@ and fresh English alignment. No historical subtitle timing is reused. A source
 that changed since its frozen review remains held. Historical voice names are
 provenance only; they never become guessed ElevenLabs IDs.
 
+The queue reads `governance/narrators.v1.json` for the owner-verified en/fr,
+female/male catalog choices and offers the matching ID to copy. An explicitly
+named assignment takes precedence, including when its ID is not yet known;
+the recorded voice of an existing take also precedes a generic catalog choice.
+The interface distinguishes catalog verification from an actual generated take.
+It never substitutes a new directory voice into preserved audio.
+
 `var/narration-queue.sqlite3` stores assignments, progress, distinct provider
 attempts, diagnostic references and append-only action history. Source refreshes
 preserve reservations and attempts. Same-row reservation repeats are idempotent;
