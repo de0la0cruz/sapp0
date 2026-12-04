@@ -29,7 +29,20 @@ def srt_time(t):
     return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'
 
 
-def make_events(spec, cues, seconds, language):
+def caption_tracks(display_language):
+    return [('en', 'original')] if display_language == 'en' else [(display_language, 'original'), ('en', 'english'), ('bilingual', 'bilingual')]
+
+
+def parallel_credit(spec, cues, files):
+    start = spec['credit_display_range'][0]
+    first = next((c for c in cues if c['display_range'][0] == start), None)
+    need(first is not None and files.get('english'), 'PARALLEL_CREDIT_BOUNDARY_UNMAPPED')
+    text = files['english'][first['english_range'][0]:cues[-1]['english_range'][1]].strip()
+    original = spec['credit_line'] + '\n' + spec['no_endorsement_line']
+    return None if ' '.join(text.split()) == ' '.join(original.split()) else text
+
+
+def make_events(spec, cues, seconds, language, english_credit=None):
     end_card = seconds - 8
     need(end_card > 0, 'AUDIO_TOO_SHORT_FOR_CREDIT')
     bounds = sorted({0, seconds, min(5, seconds), end_card, *[v for c in cues for v in (c['start'], min(c['end'], seconds))]})
@@ -46,7 +59,10 @@ def make_events(spec, cues, seconds, language):
         if middle < end_card and cue:
             blocks.append(dict(text=cue['original'] if language == 'en' else cue['bilingual'], x=70, y=770, width=1780, height=250, font_size=36))
         if middle >= end_card:
-            blocks.append(dict(text=spec['credit_line'] + '\n' + spec['no_endorsement_line'], x=70, y=825, width=1780, height=215, font_size=28))
+            card = spec['credit_line'] + '\n' + spec['no_endorsement_line']
+            if english_credit:
+                card += '\n' + english_credit
+            blocks.append(dict(text=card, x=70, y=825, width=1780, height=215, font_size=28))
         result.append(dict(start=a, end=b, blocks=blocks))
     return result
 
@@ -64,6 +80,7 @@ def render(attempt, output, encoder='libx264'):
     content = json.loads(pin(review['review_ref'], home, MAX_JSON).read_text('utf-8'))
     files = load_files(content, home, p, accepted['files'])
     cues = captions(files['caption'], p, state['audio_ref'], state['duration_seconds'], files)
+    display_language = files['caption'].get('display_language', p['language'])
     spec, seconds = files['render_spec'], state['duration_seconds']
     renderer, source = HERE / 'render_overlay', HERE / 'render_overlay.swift'
     need(digest(renderer) == OVERLAY_BINARY_SHA and digest(source) == OVERLAY_SOURCE_SHA, 'RENDERER_PIN')
@@ -82,12 +99,13 @@ def render(attempt, output, encoder='libx264'):
     copy_pin(files['image_ref'], picture, 32 * 1024**2)
     put(out / 'CUES.json', {'schema': 'sapp0-render-cues-v1', 'cues': cues})
     subtitle_paths = []
-    fields = [('en', 'original')] if p['language'] == 'en' else [('fr', 'original'), ('en', 'english'), ('bilingual', 'bilingual')]
+    fields = caption_tracks(display_language)
     for language, field in fields:
         path = out / (language + '.srt')
         write(path, ''.join(f'{i}\n{srt_time(c["start"])} --> {srt_time(c["end"])}\n{c[field]}\n\n' for i, c in enumerate(cues, 1)))
         subtitle_paths.append(path)
-    events = make_events(spec, cues, seconds, p['language'])
+    english_credit = parallel_credit(spec, cues, files) if display_language != p['language'] and display_language != 'en' else None
+    events = make_events(spec, cues, seconds, display_language, english_credit)
     timeline, cache, measurements = [], {}, []
     for event in events:
         encoded = json.dumps({'blocks': event['blocks']}, sort_keys=True, ensure_ascii=False)
@@ -103,7 +121,7 @@ def render(attempt, output, encoder='libx264'):
         timeline.append(f"file 'overlays/{cache[key]}'\nduration {event['end']-event['start']:.9f}\n")
     timeline.append(f"file 'overlays/{cache[key]}'\n")
     write(out / 'overlay.ffconcat', 'ffconcat version 1.0\n' + ''.join(timeline))
-    put(out / 'RENDER_PLAN.json', dict(schema='sapp0-reviewed-provider-render-v1', acceptance_ref=state['acceptance_ref'], provider='elevenlabs', route='chrome_ui', voice_id=p['voice_id'], voice_name=p['voice_name'], language=p['language'], gender=p['gender'], resolution=[1920, 1080], fps=24, events=events, measurements=measurements, source_audio_modified=False))
+    put(out / 'RENDER_PLAN.json', dict(schema='sapp0-reviewed-provider-render-v1', acceptance_ref=state['acceptance_ref'], provider='elevenlabs', route='chrome_ui', voice_id=p['voice_id'], voice_name=p['voice_name'], language=p['language'], display_language=display_language, caption_languages=[x[0] for x in fields], gender=p['gender'], resolution=[1920, 1080], fps=24, events=events, measurements=measurements, source_audio_modified=False))
     target = out / 'video.mp4'
     argv = [ffmpeg, '-hide_banner', '-nostdin', '-n', '-v', 'error', '-loop', '1', '-framerate', '24', '-i', picture.name, '-i', audio.name, '-f', 'concat', '-safe', '0', '-i', 'overlay.ffconcat', '-filter_complex', '[0:v]scale=1920:1080:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1[base];[2:v]fps=24,format=rgba[caption];[base][caption]overlay=0:0:shortest=0:eof_action=repeat,format=yuv420p[v]', '-map', '[v]', '-map', '1:a:0', '-c:v', encoder]
     argv += ['-preset', 'veryfast', '-tune', 'stillimage', '-crf', '20', '-threads', '2'] if encoder == 'libx264' else ['-b:v', '3500k']
@@ -129,6 +147,8 @@ def render(attempt, output, encoder='libx264'):
     receipt = dict(schema='sapp0-elevenlabs-render-receipt-v1', created_at=now(), **{k: state[k] for k in ['series', 'work_id', 'use', 'provider', 'route', 'voice_id', 'voice_name', 'language', 'gender']}, stage='ENCODED_AWAITING_INDEPENDENT_MEDIA_REVIEW', acceptance_ref=state['acceptance_ref'], source_audio_ref=original_audio, video_ref=ref(target, out), audio_ref=ref(audio, out), captions=[ref(x, out) for x in subtitle_paths], cue_ref=ref(out / 'CUES.json', out), render_plan_ref=ref(out / 'RENDER_PLAN.json', out), tools=snapshots, duration_seconds=float(media['format']['duration']), full_decode_verified=True, independent_encoded_media_reviewed=False, publication_ready=False, source_audio_modified=False, qualifications=state['qualifications'])
     if 'seq' in state:
         receipt['seq'] = state['seq']
+    receipt['display_language'] = display_language
+    receipt['caption_languages'] = [x[0] for x in fields]
     return put(out / 'MEDIA_RECEIPT.json', receipt)
 
 

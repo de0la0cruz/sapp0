@@ -1,0 +1,44 @@
+{
+  "schema": "sapp0-narration-validation-v1",
+  "scope": "Explicit parallel original-language and English display on English-spoken editions",
+  "focused_tests": 4,
+  "full_existing_predicates_also_passed": 32,
+  "failures": 0,
+  "actual_synthetic_bilingual_encode_full_decode": true,
+  "test_log_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/PARALLEL_CAPTIONS.tests.v2.log",
+    "sha256": "8ed179872ac25e65b9140a9f3147a7d021dfcd4836357fb3a75ce039b9998ae3",
+    "bytes": 505
+  },
+  "code_refs": [
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/review.py",
+      "sha256": "90f44d1ccab26db34fb2516b562fb37041a0a35cbc4085604481eb5c2c5c7323",
+      "bytes": 13449
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/render.py",
+      "sha256": "00a54fecfb14cb8bbe26d6424bb0d20f3d28bb814cb96f74cc963cf05c0506f4",
+      "bytes": 10834
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/test_parallel_captions.py",
+      "sha256": "f73a8847f3bc43e4fa04fb4d26eb022c85422e2cbfc3ccc983fa9ae0359d6027",
+      "bytes": 5540
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/README.md",
+      "sha256": "3c393bd85b2d13aa6d2adc0b88cf900ae7d41d2d7ee655cbc6c4fc2be488c128",
+      "bytes": 16781
+    }
+  ],
+  "prior_056_render_events_reproduced_exactly": true,
+  "prior_056_render_plan_ref": {
+    "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/work/elevenlabs-056-native-review-20261203/render.v1/RENDER_PLAN.json",
+    "sha256": "96660fbdd0d6c5dfb7d28aa33b415b32ddc501054f8164bd46d18c26f77c5ba4",
+    "bytes": 51325
+  },
+  "historical_receipts_modified": false,
+  "generation_requires_preexisting_timing": false,
+  "windows_renderer_claimed": false
+}

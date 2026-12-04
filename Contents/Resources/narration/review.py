@@ -1,6 +1,7 @@
 """Bind an independent source/caption review; importing audio is never approval."""
 from pathlib import Path
 import math
+import re
 from intake import (SCHEMA, MAX_JSON, MAX_SCRIPT, need, keys, label, timestamp, identity,
                     pin, ref, digest, read_json, sealed, put, copy_pin, archive_evidence,
                     evidence, claim, now, load_plan)
@@ -17,15 +18,23 @@ def ranges(text, spans, code):
 
 
 def captions(d, plan, audio, duration, sources):
-    keys(d, ['schema', 'audio_sha256', 'script_sha256', 'display_sha256', 'timing_basis', 'evidence_refs', 'cues'], ['english_display_sha256'])
+    keys(d, ['schema', 'audio_sha256', 'script_sha256', 'display_sha256', 'timing_basis', 'evidence_refs', 'cues'], ['english_display_sha256', 'display_language'])
     need(d['schema'] == 'sapp0-reviewed-caption-alignment-v1', 'CAPTION_SCHEMA')
     need(d['audio_sha256'] == audio['sha256'] and d['script_sha256'] == plan['script_ref']['sha256'], 'CAPTION_AUDIO_SCRIPT')
     need(d['display_sha256'] == sources['display_ref']['sha256'], 'CAPTION_DISPLAY_PIN')
     script, display = sources['script'], sources['display']
     english = sources.get('english')
+    language = d.get('display_language', plan['language'])
+    need(isinstance(language, str) and re.fullmatch(r'[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*', language), 'DISPLAY_LANGUAGE')
     need(d['timing_basis'] in ('ASR_WORD_TIMES_WITH_INDEPENDENT_REVIEW', 'FORCED_ALIGNMENT_WITH_INDEPENDENT_REVIEW', 'MEASURED_PLAYBACK_WITH_INDEPENDENT_REVIEW'), 'CAPTION_TIMING_BASIS')
     if plan['language'] == 'fr':
         need(english and d.get('english_display_sha256') == sources['english_display_ref']['sha256'], 'FRENCH_ENGLISH_CAPTIONS_REQUIRED')
+    if language != 'en':
+        need(english and 'english_display_ref' in sources, 'PARALLEL_ENGLISH_DISPLAY_REQUIRED')
+    if english is not None:
+        need(english and d.get('english_display_sha256') == sources['english_display_ref']['sha256'], 'ENGLISH_DISPLAY_PIN')
+    else:
+        need('english_display_sha256' not in d, 'ENGLISH_DISPLAY_FILE_REQUIRED')
     cues = d['cues']
     need(isinstance(cues, list) and 1 <= len(cues) <= 3000, 'CAPTION_COUNT')
     last = 0
@@ -54,7 +63,7 @@ def captions(d, plan, audio, duration, sources):
 
 def validate(review, plan, state, files, archived_evidence=None, home=None):
     required = ['schema', 'series', 'work_id', 'use', 'reviewer', 'reviewed_at', 'decision', 'provider', 'route', 'plan_sha256', 'source_sha256', 'script_sha256', 'audio_sha256', 'playback_sha256', 'source_correspondence_complete', 'voice_selection_verified', 'all_script_sections_verified', 'qualifications', 'evidence_refs']
-    optional = ['seq', 'caption_ref', 'display_ref', 'english_display_ref', 'render_spec_ref', 'caption_text_and_timing_verified', 'render_assets_verified']
+    optional = ['seq', 'caption_ref', 'display_ref', 'english_display_ref', 'render_spec_ref', 'caption_text_and_timing_verified', 'render_assets_verified', 'display_language']
     keys(review, required, optional)
     need(review['schema'] == 'sapp0-independent-narration-review-v1' and review['decision'] == 'ACCEPT_SOURCE_BOUND_NARRATION', 'INDEPENDENT_REVIEW_REQUIRED')
     need(identity(review) == identity(plan), 'REVIEW_IDENTITY')
@@ -79,6 +88,9 @@ def validate(review, plan, state, files, archived_evidence=None, home=None):
         need(ready, 'ORIGINAL_REQUIRES_CAPTIONS_AND_IMAGE_REVIEW')
     if 'caption_ref' in review:
         need(review.get('caption_text_and_timing_verified') is True and 'display_ref' in review, 'CAPTION_REVIEW_INCOMPLETE')
+        need(review.get('display_language', plan['language']) == files['caption'].get('display_language', plan['language']), 'DISPLAY_LANGUAGE_REVIEW_BINDING')
+        if 'display_language' in files['caption']:
+            need('display_language' in review, 'EXPLICIT_DISPLAY_LANGUAGE_REVIEW_REQUIRED')
         timing_refs = files['caption'].get('evidence_refs')
         need(isinstance(timing_refs, list) and 1 <= len(timing_refs) <= 20 and all(r in review['evidence_refs'] for r in timing_refs), 'TIMING_EVIDENCE_NOT_IN_REVIEW')
         # Reviewer evidence has already been pinned above (or its exact portable copy).
@@ -101,6 +113,9 @@ def validate(review, plan, state, files, archived_evidence=None, home=None):
         need(files['display'][a:b] == spec['credit_line'] + '\n' + spec['no_endorsement_line'], 'EXACT_CREDIT_REQUIRED')
         body = [c for c in data if c['display_range'][0] < a]
         need(body and all(c['end'] <= state['duration_seconds'] - 8 for c in body), 'END_CARD_WOULD_HIDE_BODY')
+        if files['caption'].get('display_language', plan['language']) != plan['language']:
+            # The translated card must start at an actual paired cue boundary.
+            need(any(c['display_range'][0] == a for c in data), 'PARALLEL_CREDIT_BOUNDARY_UNMAPPED')
     return ready
 
 
@@ -166,4 +181,8 @@ def verify_acceptance(home, state):
         evidence(files['caption']['evidence_refs'], a['caption_evidence_refs'], home)
     need(a['content_approved'] is True and a['render_ready'] is ready and a['publication_ready'] is False and a['qualifications'] == r['qualifications'], 'ACCEPTANCE_FLAGS')
     need(a['stage'] == ('READY_FOR_RENDER' if ready else 'ACCEPTED_AUDIO'), 'ACCEPTANCE_STAGE')
-    return dict(stage=a['stage'], content_approved=True, render_ready=ready, publication_ready=False, acceptance_ref=ref(home / 'ACCEPTED.json'), content_review_ref=ref(home / a['review_ref']['path']), qualifications=r['qualifications'])
+    result = dict(stage=a['stage'], content_approved=True, render_ready=ready, publication_ready=False, acceptance_ref=ref(home / 'ACCEPTED.json'), content_review_ref=ref(home / a['review_ref']['path']), qualifications=r['qualifications'])
+    if 'display_language' in r:
+        result['display_language'] = r['display_language']
+        result['parallel_english_captions'] = r['display_language'] != 'en'
+    return result
