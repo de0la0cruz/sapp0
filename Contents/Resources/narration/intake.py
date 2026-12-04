@@ -216,7 +216,7 @@ def evidence(refs, archived=None, home=None):
             pin(new, home, 32 * 1024**2)
 
 def web_receipt(d, plan, audio_sha, archived=None, home=None):
-    keys(d, ['schema', 'provider', 'route', 'observed_at', 'observer', 'page_url', 'script_sha256', 'voice_id', 'voice_name', 'language', 'gender', 'plan_name', 'available_characters', 'generation_completed', 'download_clicked', 'downloaded_file_sha256', 'evidence_refs'], ['generation_id', 'usage_unit'])
+    keys(d, ['schema', 'provider', 'route', 'observed_at', 'observer', 'page_url', 'script_sha256', 'voice_id', 'voice_name', 'language', 'gender', 'plan_name', 'available_characters', 'generation_completed', 'download_clicked', 'downloaded_file_sha256', 'evidence_refs'], ['generation_id', 'usage_unit', 'language_override'])
     need(d['schema'] == 'sapp0-elevenlabs-web-observation-v1', 'WEB_SCHEMA')
     need(d['provider'] == 'elevenlabs' and d['route'] == 'chrome_ui', 'WEB_PROVIDER')
     parsed = urlparse(d['page_url'])
@@ -233,6 +233,21 @@ def web_receipt(d, plan, audio_sha, archived=None, home=None):
     if 'generation_id' in d:
         label(d['generation_id'])
     evidence(d['evidence_refs'], archived, home)
+    if 'language_override' in d:
+        override = d['language_override']
+        keys(override, ['status', 'language', 'evidence_refs'], ['actual_language', 'actual_language_evidence_refs'])
+        need(override['status'] in ('SELECTED', 'UNAVAILABLE'), 'LANGUAGE_OVERRIDE_STATUS')
+        def observed_refs(refs):
+            need(isinstance(refs, list) and refs and all(r in d['evidence_refs'] for r in refs), 'LANGUAGE_OVERRIDE_EVIDENCE_NOT_ARCHIVED')
+        observed_refs(override['evidence_refs'])
+        if override['status'] == 'SELECTED':
+            need(override['language'] == plan['language'], 'LANGUAGE_OVERRIDE_CONFLICT')
+        else:
+            need(override['language'] is None, 'UNAVAILABLE_OVERRIDE_CANNOT_ASSERT_SELECTION')
+            need('actual_language' in override and 'actual_language_evidence_refs' in override, 'ACTUAL_LANGUAGE_RECOGNITION_REQUIRED')
+        if 'actual_language' in override or 'actual_language_evidence_refs' in override:
+            need(override.get('actual_language') == plan['language'], 'RECOGNIZED_LANGUAGE_CONFLICT')
+            observed_refs(override.get('actual_language_evidence_refs'))
 
 def tool(name):
     p = shutil.which(name)
@@ -405,7 +420,7 @@ def verify(home):
         qc = d['media_checks']
         need(qc['full_decode_verified'] is True and 0 < qc['duration_seconds'] <= 1800 and qc['analysis_nonzero_frames'] > 0, 'DECODE_RECEIPT')
         need(d['content_approved'] is False and d['render_ready'] is False and d['publication_ready'] is False, 'IMPORT_CANNOT_SELF_APPROVE')
-        result.update(stage=d['stage'], audio_ref=ref(audio), original_download_ref=d['download_origin_ref'], import_ref=ref(imp), web_observation_ref=ref(home / d['web_observation_ref']['path']), media_checks=qc, duration_seconds=qc['duration_seconds'])
+        result.update(stage=d['stage'], audio_ref=ref(audio), original_download_ref=d['download_origin_ref'], import_ref=ref(imp), web_observation_ref=ref(home / d['web_observation_ref']['path']), media_checks=qc, duration_seconds=qc['duration_seconds'], language_override_status=wr.get('language_override', {}).get('status', 'HISTORICALLY_UNRECORDED'), observed_language_override=wr.get('language_override', {}).get('language'), actual_language_observed=wr.get('language_override', {}).get('actual_language'))
     play = home / 'PLAYBACK.json'
     if play.exists():
         pd = sealed(play)

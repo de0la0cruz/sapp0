@@ -103,6 +103,26 @@ class IntakeTests(unittest.TestCase):
         with self.assertRaisesRegex(m.IntakeError, 'OBSERVED_QUOTA_REQUIRED'):
             m.web_receipt(dict(self.web, available_characters=None), self.plan, m.digest(self.audio))
 
+    def test_language_override_selection_conflict_and_evidence(self):
+        override = dict(status='SELECTED', language='en', evidence_refs=[m.ref(self.ev)])
+        m.web_receipt(dict(self.web, language_override=override), self.plan, m.digest(self.audio))
+        for changed in (dict(override, language='fr'), dict(override, evidence_refs=[]), dict(override, evidence_refs=[dict(m.ref(self.ev), sha256='0' * 64)])):
+            with self.assertRaises(m.IntakeError):
+                m.web_receipt(dict(self.web, language_override=changed), self.plan, m.digest(self.audio))
+
+    def test_unavailable_override_requires_recognized_language(self):
+        override = dict(status='UNAVAILABLE', language=None, evidence_refs=[m.ref(self.ev)], actual_language='en', actual_language_evidence_refs=[m.ref(self.ev)])
+        m.web_receipt(dict(self.web, language_override=override), self.plan, m.digest(self.audio))
+        for changed in (dict(override, language='en'), dict(override, actual_language='fr'), dict(override, actual_language_evidence_refs=[]), {k: v for k, v in override.items() if not k.startswith('actual_')}):
+            with self.assertRaises(m.IntakeError):
+                m.web_receipt(dict(self.web, language_override=changed), self.plan, m.digest(self.audio))
+
+    def test_missing_historical_override_is_not_invented(self):
+        self.imported()
+        state = m.verify(self.home)
+        self.assertEqual('HISTORICALLY_UNRECORDED', state['language_override_status'])
+        self.assertIsNone(state['observed_language_override'])
+
     def test_import_not_approval_and_idempotence(self):
         first = self.imported()
         self.assertEqual(first, self.imported())

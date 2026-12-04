@@ -1,0 +1,30 @@
+{
+  "schema": "sapp0-narration-validation-v1",
+  "scope": "Optional contemporaneous editor language override and actual language evidence",
+  "synthetic_tests": 31,
+  "failures": 0,
+  "test_log_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/LANGUAGE_OBSERVATION.tests.v1.log",
+    "sha256": "71f5256b41930042c29710ed3318e34a7134755609d69d57ceb21e02bb717d6f",
+    "bytes": 2426
+  },
+  "code_refs": [
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/intake.py",
+      "sha256": "06e62555ce410287081e344d56f75d5938c5f95368f070ab626d0659d17a328a",
+      "bytes": 24958
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/test_intake.py",
+      "sha256": "43b2bd14cc516ab1020f9203c2af41f0102a87d0e9123f8b783e1ba7bf2d0267",
+      "bytes": 13143
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/README.md",
+      "sha256": "c737ae42384fd9f13512484b5f859644b8a2d1f4ca292fb585870938e15525ef",
+      "bytes": 14482
+    }
+  ],
+  "historical_receipts_modified": false,
+  "historical_056_stage": "READY_FOR_RENDER"
+}

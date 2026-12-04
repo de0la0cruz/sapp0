@@ -87,3 +87,15 @@ python3 register.py --attempt /absolute/attempt --render-receipt /absolute/rende
 The single writer takes an exclusive claim, verifies prior index sidecars and sequence sets, stages private copies, and exposes new files without overwriting existing destinations. Successor AUDIO/VIDEOS indexes preserve all prior rows; audio extensions are retained and the actual provider/voice replaces no historical source metadata. Narration, assembly and transport receipts use new provider schemas, retaining actual source, script, playback, independent review and derived parent provenance. All delivered bytes and sidecars are rechecked. A failed delivery retains its claim and partial evidence for explicit recovery; it does not blindly retry or discard files. A delivered private MP4 is distinct from a verified public URL or posted item.
 
 Run the focused predicates with `python3 -B -m unittest -v test_intake.IntakeTests test_compose.CompositionTests test_register.TransportTests`. Fixtures are local and synthetic; production source approval comes only from the separately pinned reviews.
+
+## Observed language override
+
+For a future web generation, explicitly inspect the editor's language override for that take. A shared editor can retain a previous job's setting. The optional `WEB.language_override` object records that contemporaneous observation:
+
+```json
+{"status":"SELECTED","language":"en","evidence_refs":[{"path":"/absolute/selection.json","sha256":"…","bytes":123}]}
+```
+
+Its language must equal the assigned request (`en` or `fr`); an explicitly observed conflict is rejected. If that model has no override control, record `status: "UNAVAILABLE"`, `language: null`, the UI-absence evidence refs, plus `actual_language: "en"` (or `fr`) and `actual_language_evidence_refs` pointing to actual downloaded-audio recognition. All nested references must also appear in the main web `evidence_refs` list so their exact bytes are copied and portable. A selected override may also include actual-language recognition; any explicit recognition conflict is rejected. Transport checks the bound observation, while independent source review still evaluates the actual speech.
+
+Older web receipts without this object remain readable and report `language_override_status: HISTORICALLY_UNRECORDED`. No later UI observation is backdated into a previous take; the original receipt, independent recognition and playback evidence remain unchanged.
