@@ -3,7 +3,7 @@
 ## Production
 
 1. Resolve the approved source transcript and its hash for the episode number. Preserve originals and associate revisions with a new version.
-2. Use the established odd/even voice for the original video. Track the French script and each of the two French voices separately.
+2. All future video and podcast narration uses ElevenLabs Creator through Chrome, with the explicitly assigned female or male voice and English or French language. Verify the signed-in account, Creator entitlement, remaining usage and exact voice ID/name before generation. No silent provider fallback, persisted credentials, unapproved purchase or overage is allowed. Existing recordings, failed takes, receipts and scheduled posts remain intact with their actual historical provider labels. One designated operator owns Chrome. If voice assignment, access or quota is unresolved, hold that generation rather than switching providers. Record the original downloaded file hash and the visible generation/download evidence for provider-aware intake.
 3. Review translations, quotations, pronunciations, captions, credit and source references. Check the complete media file with a decoder and listen to the production output before declaring an editorial review complete.
 4. Record final path, runtime, SHA-256 and review evidence per deliverable. Verify export playback through a player. Store failed attempts with their actual result.
 

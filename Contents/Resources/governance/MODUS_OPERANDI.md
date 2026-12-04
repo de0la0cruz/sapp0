@@ -1,6 +1,8 @@
 # Modus operandi
 
-Keep the GEN_333.v1 collection first. Preserve the existing accepted sequence numbers, source identities, approved narration and editorial review. New language and voice editions attach to the original episode ID.
+Keep the GEN_333.v1 collection first. Preserve the existing accepted sequence numbers, source identities, approved narration and editorial review.
+
+All future video and podcast narration uses ElevenLabs Creator through Chrome, with the explicitly assigned female or male voice and English or French language. Verify the signed-in account, Creator entitlement, remaining usage and exact voice ID/name before generation. No silent provider fallback, persisted credentials, unapproved purchase or overage is allowed. Existing recordings, failed takes, receipts and scheduled posts remain intact with their actual historical provider labels. Arbor, Vale and Piper Jessica/Pierre are historical labels only. The versioned rule is `narration-policy.v1.json`; new narration intake is separate from historical playback and publication. The latest provider instruction does not revoke already scheduled jobs. New language and voice editions attach to the original episode ID.
 
 Generation and release can make progress in parallel where their accounts, devices and files are independent. One operator owns a shared browser uploader at a time. Confirm current account identity before an external write. Check each account and episode for an existing receipt on resume.
 

@@ -1,0 +1,31 @@
+{
+  "schema": "sapp0-narration-policy-v1",
+  "policy_id": "owner-elevenlabs-creator-20261203",
+  "version": 1,
+  "recorded_at": "2026-12-04T00:42:51Z",
+  "source": "Latest direct owner instruction, 3 December 2026 America/Detroit",
+  "scope": "All future video and podcast narration",
+  "provider": "elevenlabs",
+  "route": "chrome_ui",
+  "required_plan": "Creator",
+  "languages": ["en", "fr"],
+  "genders": ["female", "male"],
+  "assignment_rule": "Use the explicitly assigned language and gender; bind the observed ElevenLabs voice ID and name. Never infer a new voice ID from an old voice label.",
+  "account_voice_and_entitlement_status": "requires_current_browser_evidence",
+  "silent_fallback": false,
+  "legacy_generation_allowed": false,
+  "credentials_persisted": false,
+  "automatic_purchase_or_overage": false,
+  "existing_media_preserved": true,
+  "existing_scheduled_jobs_preserved": true,
+  "historical_providers": ["ChatGPT Arbor", "ChatGPT Vale", "Piper UPMC Jessica", "Piper UPMC Pierre"],
+  "operator_requirements": [
+    "One owner-designated Chrome operator; coordinate the browser before generation.",
+    "Observe the correct signed-in account, Creator entitlement, selected voice and remaining usage before generating.",
+    "Stop for unresolved entitlement, voice assignment, sign-in or quota; never switch provider silently.",
+    "Do not persist API keys, passwords, session tokens or payment details in app, history, logs, receipts, Git or iCloud.",
+    "No unapproved purchase, upgrade, overage or charge.",
+    "Preserve source, prompt, voice and generation/download evidence plus original audio SHA-256 for intake review.",
+    "Existing accepted media, historical labels and scheduled publication jobs retain their actual provenance."
+  ]
+}

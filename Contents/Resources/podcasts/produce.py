@@ -11,10 +11,13 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import wave
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent))
+from narration_policy import NarrationPolicyError, require_generation_provider
 RUNTIME = Path.home() / "Library/Application Support/Sapp0/podcast-runtime"
 BASE = Path.home() / "Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET"
 BUNDLED = ROOT / "sources"
@@ -182,6 +185,7 @@ def prepare_script(row, dest):
 
 
 def get_voice():
+    require_generation_provider('piper', 'local')
     global voice
     if voice is None:
         import onnxruntime
@@ -200,7 +204,6 @@ def get_voice():
 
 
 def render(seq, label, metadata, text, dest):
-    from piper import SynthesisConfig
     name, speaker, edition = EDITION[label]
     receipt = dest / f"{label}.json"
     output = dest / f"{label}.mp3"
@@ -210,6 +213,8 @@ def render(seq, label, metadata, text, dest):
                 and old["model_sha256"] == MODEL_HASH):
             return old
         raise ValueError(f"Conflict with previously rendered {output}")
+    require_generation_provider('piper', 'local')
+    from piper import SynthesisConfig
     last_words = text.split()
     synth = get_voice()
     config = SynthesisConfig(speaker_id=speaker, length_scale=1.0, noise_scale=0.5, noise_w_scale=0.333)
@@ -268,6 +273,7 @@ def render(seq, label, metadata, text, dest):
 
 
 def produce(row):
+    require_generation_provider('piper', 'local')
     dest = EPISODES / f"{row['seq']:03}"
     dest.mkdir(exist_ok=True, parents=True)
     meta, text = prepare_script(row, dest)
@@ -312,6 +318,7 @@ def snapshot(rows, errors, active, running):
 
 
 def run(jobs, only):
+    require_generation_provider('piper', 'local')
     marker=ROOT/".worker.lock"
     with marker.open("rb" if marker.exists() else "a+") as lock:
         try:
@@ -359,4 +366,8 @@ if __name__ == "__main__":
     parser.add_argument("--jobs",type=int,default=4,choices=range(1,9))
     parser.add_argument("--only",type=int,nargs="+",choices=range(1,334),metavar="NNN")
     args=parser.parse_args()
-    raise SystemExit(run(args.jobs,args.only))
+    try:
+        raise SystemExit(run(args.jobs,args.only))
+    except NarrationPolicyError as exc:
+        print(json.dumps({'state': 'HELD_BY_OWNER_PROVIDER_POLICY', 'reason': str(exc)}), flush=True)
+        raise SystemExit(2)

@@ -1,6 +1,6 @@
 # Memory
 
-The original assignment remains the 333 numbered transcripts and their verified narrated films. Arbor was approved for odd original sequences and Vale for even original sequences. Each French female or male podcast is a separate edition associated with one original sequence.
+The original assignment remains the 333 numbered transcripts and their verified narrated films. Arbor on odd original sequences and Vale on even original sequences were the historical assignment; the owner superseded them for all future generation on 3 December 2026. All future video and podcast narration uses ElevenLabs Creator through Chrome, with the explicitly assigned female or male voice and English or French language. Verify the signed-in account, Creator entitlement, remaining usage and exact voice ID/name before generation. No silent provider fallback, persisted credentials, unapproved purchase or overage is allowed. Existing recordings, failed takes, receipts and scheduled posts remain intact with their actual historical provider labels. Each French female or male podcast is a separate edition associated with one original sequence.
 
 The 333 series precedes the backlog. Anima and other already prepared videos have a separate inventory. Rhizome 101–500 belongs to its assigned lane. The private playing-God engine does not establish the identity of a public Plain God artifact.
 

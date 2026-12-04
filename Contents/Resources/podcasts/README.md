@@ -2,23 +2,13 @@
 
 Each of the 333 essays gets a French-language female and male edition of the same complete script. The 39 source essays written in French retain the original body exactly. The remaining 294 use the verified English readings as their translation sources.
 
-## Run on the Studio Mac
+## Current generation policy — 3 December 2026
 
-Run the following in Terminal to resume. Completed editions retain their original audio and receipts. The worker checks the source manifest, model hashes and speaker mapping. A lock enforces one producer.
+All future video and podcast narration uses ElevenLabs Creator through Chrome, with the explicitly assigned female or male voice and English or French language. Verify the signed-in account, Creator entitlement, remaining usage and exact voice ID/name before generation. No silent provider fallback, persisted credentials, unapproved purchase or overage is allowed. Existing recordings, failed takes, receipts and scheduled posts remain intact with their actual historical provider labels.
 
-```sh
-"$HOME/Desktop/Sapp0.app/Contents/Resources/podcasts/run.command" --jobs 5
-```
+Use the owner-designated Chrome operator and the provider-aware intake in `../narration/`. A policy file is not proof of a paid plan or available credits; those require current account evidence. Do not map historical Arbor, Vale, Jessica or Pierre labels to an ElevenLabs voice automatically.
 
-The installed login job, `com.edgar.sapp0.french-podcasts`, monitors the single-worker lock. It resumes unfinished production at login and retries recoverable failures. Its logs are in `~/Library/Logs/Sapp0/`. To inspect it, run `launchctl print "gui/$(id -u)/com.edgar.sapp0.french-podcasts"`.
-
-To set up a fresh local runtime on a compatible Mac with Python, uv, ffmpeg and Ollama installed, run the installer first.
-
-```sh
-python3 "$HOME/Desktop/Sapp0.app/Contents/Resources/podcasts/setup.py"
-```
-
-The supervisor runs its two local Ollama backends on loopback ports 11652 and 11653, sharing the existing model files on disk. The live status file resolves into writable macOS application state; dereference it when exporting a snapshot. The runtime uses macOS and Apple Silicon on this host. Its dependencies and two open voice profiles live in `~/Library/Application Support/Sapp0/podcast-runtime/`. The bundle includes each frozen receipt, original essay and both spoken streams in `sources/`, content-addressed by SHA-256. An intact bundle can render when the original volume is offline. To rebuild this archive from the Studio originals, run `python3 pack_sources.py` in the podcasts folder. Original series video production has its own requirements and pipeline.
+The former `run.command`, `produce.py`, `supervise.py` and `setup.py` routes are blocked for new local Piper generation. The `com.edgar.sapp0.french-podcasts` login job is disabled on this host. Do not re-enable it as an ElevenLabs workflow. Existing scripts, MP3s, model files, historical receipts and listening/audit commands remain available. The historical process below describes the provenance of those retained files, not the provider for future work.
 
 ## Listen
 

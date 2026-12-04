@@ -9,6 +9,8 @@ from inference import services
 from pathlib import Path
 
 root=Path(__file__).resolve().parent
+sys.path.insert(0, str(root.parent))
+from narration_policy import NarrationPolicyError, require_generation_provider
 def progress():
     try:return json.loads((root/'status.json').read_bytes())
     except (OSError, ValueError):return {}
@@ -21,6 +23,11 @@ def active():
     return False
 
 def main():
+    try:
+        require_generation_provider('piper', 'local')
+    except NarrationPolicyError as exc:
+        print(json.dumps({'state': 'HELD_BY_OWNER_PROVIDER_POLICY', 'reason': str(exc)}), flush=True)
+        return 0
     marker=Path.home()/'Library/Application Support/Sapp0/podcast-runtime/supervisor.lock'
     print('Starting the podcast login supervisor.',flush=True)
     with marker.open('a+') as lock:

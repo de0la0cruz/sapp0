@@ -5,6 +5,11 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from narration_policy import require_generation_provider
+require_generation_provider('piper', 'local')
 
 runtime=Path.home() / "Library/Application Support/Sapp0/podcast-runtime"
 voice=runtime/"upmc"
