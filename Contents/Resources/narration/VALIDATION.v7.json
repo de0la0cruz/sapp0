@@ -1,0 +1,39 @@
+{
+  "schema": "sapp0-narration-validation-v1",
+  "scope": "Exact canonical source resolution from portable source copy",
+  "focused_tests": 7,
+  "failures": 0,
+  "test_log_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/REGISTER_V2.tests.v1.log",
+    "sha256": "52fa78070d20f27e7e1f9a366554a16298f29c5a5f06d6400bf74f9c2151b8b8",
+    "bytes": 734
+  },
+  "code_refs": [
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/register_v2.py",
+      "sha256": "69f2d6964ecb10bdb6432a432b25818b49755990b9b1b4fbd746787cd0ba7020",
+      "bytes": 16202
+    },
+    {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/test_register_v2.py",
+      "sha256": "48b098e2887941904d82813b8732963c1f23972ca0205da6d674f67db35e34a9",
+      "bytes": 9090
+    }
+  ],
+  "preserved_original_writer_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/register.py",
+    "sha256": "e9f138a69f50637f825cdad968dd811a0b3b80144d5ba248d35c4cb0a4512469",
+    "bytes": 15192
+  },
+  "actual_064_exact_canonical_source_ref": {
+    "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/ESSAYS/064_morrissey.v2.md",
+    "sha256": "073a711b28dad5f33a4e23a8f1ef8dedf1232a0c3041f80129cac20ccce7db0d",
+    "bytes": 7440
+  },
+  "actual_064_plan_unchanged_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/var/narration-intake/gen333/064/original/en-female/derived-20261204-v1/PLAN.json",
+    "sha256": "84fe9cda322a6c2f14702eff8eaba5d0808d167817828b08d187fa8cfd88f98f",
+    "bytes": 2478
+  },
+  "production_registration_performed": false
+}
