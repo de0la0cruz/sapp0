@@ -54,7 +54,7 @@
   get('nq-provider').textContent='Required for future narration: ElevenLabs Creator through Chrome. Language and gender are saved per assignment. Existing recordings keep their historical provenance.';
   const next=data.next_eligible;
   get('nq-next').textContent=next?'Next eligible preparation: '+String(next.seq).padStart(3,'0')+' · '+next.name+' · '+next.language+' / '+next.gender:'No new preparation eligible while a reservation or unresolved attempt holds the operator slot.';
-  get('nq-next').onclick=()=>{if(next){selected=next.id;detail();rows()}};
+  get('nq-next').onclick=()=>{if(next){selected=next.id;get('nq-message').textContent='';detail();rows()}};
   const current=get('nq-status').value;
   get('nq-status').innerHTML='<option value="">All progress states</option>'+Object.entries(data.counts).map(([s,n])=>'<option value="'+esc(s)+'">'+esc(pretty(s))+' ('+n+')</option>').join('');get('nq-status').value=current;
   get('nq-counts').textContent=Object.entries(data.counts).map(([s,n])=>n+' '+pretty(s)).join(' · ');
@@ -73,7 +73,7 @@
    +'<div class="workspace"><div id="nq-rows"></div><aside id="nq-detail"></aside></div><p id="nq-sequential"></p></div>';
   ['nq-search','nq-use','nq-language','nq-gender','nq-status'].forEach(id=>get(id).oninput=()=>rows());
   get('nq-reconcile').onclick=()=>run('reconcile');
-  get('nq-rows').onclick=ev=>{const b=ev.target.closest('button[data-id]');if(b){selected=b.dataset.id;detail();rows()}};
+  get('nq-rows').onclick=ev=>{const b=ev.target.closest('button[data-id]');if(b){selected=b.dataset.id;get('nq-message').textContent='';detail();rows()}};
   try{await refresh()}catch(e){get('nq-message').textContent=e.message}
   timer=setInterval(()=>{if(!get('narration-workspace'))return clearInterval(timer);refresh().catch(()=>{})},20000);
  };
