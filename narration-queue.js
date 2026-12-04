@@ -29,8 +29,8 @@
    +(narrator?'<div class="card"><h3>'+esc(narrator.selection_basis==='SPECIFIC_NAMED_ASSIGNMENT'?'Specifically assigned narrator':narrator.selection_basis==='RECORDED_FOR_THIS_TAKE'?'Recorded narrator':'Matching catalog narrator')+'</h3><p>'+esc(narrator.voice_name)+'</p><code>'+esc(narrator.voice_id||'Voice ID still needs account verification')+'</code><p>'+esc(narrator.evidence||'Preserve this named selection; do not substitute a directory default.')+'</p><small>Confirm this voice in the account before a new generation. Catalog availability is separate from audio completion.</small></div>':'')
    +(x.archived_media_ref?'<p class="nq-preserved">Verified existing '+(x.use==='original'?'video':'audio')+' preserved. This row is not queued for re-synthesis. A catalog narrator above applies only to a separately authorized future edition; it does not change the preserved voice.</p>':'')
    +(x.hold_reasons.length?'<h3>Required review</h3><ul>'+x.hold_reasons.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul>':'')
+   +(!x.archived_media_ref&&x.downstream_requirements?.length?'<h3>After generation</h3><ul>'+x.downstream_requirements.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul><p>Approved source preparation can proceed now. These caption requirements apply before final video delivery.</p>':'')
    +(x.diagnostics?.length?'<h3>Findings on preserved takes</h3>'+x.diagnostics.map(d=>'<p>Applies to audio '+esc((d.audio_sha256||'see receipt').slice(0,20))+'…</p><ul>'+d.holds.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul><small>Evidence '+esc(d.reference.sha256)+'</small>').join(''):'')
-   +(!x.archived_media_ref?'<p>New audio requires fresh measured caption alignment before video release.</p>':'')
    +(audio?'<p><b>Downloaded audio evidence</b><br><code>'+esc(audio.sha256)+'</code><br>Content approved: '+(evidence.content_approved===true?'yes':'no')+' · Render ready: '+(evidence.render_ready===true?'yes':'no')+'</p>':'')
    +(x.attempts?.length?'<h3>Preserved provider takes · '+x.attempts.length+'</h3>'+x.attempts.map(a=>'<p>'+esc(a.voice_name)+' · '+esc(pretty(a.stage))+'<br><small>'+esc(a.audio_ref?.sha256||a.plan_ref.sha256)+'</small></p>').join(''):'')
    +'<div class="manual-actions" id="nq-actions"></div><details><summary>Source and receipt paths</summary><pre>'+esc(JSON.stringify({source:x.source_ref,script:x.script_ref,approval:x.source_approval_ref,archive:x.archived_media_ref,evidence:x.evidence,attempts:x.attempts,diagnostics:x.diagnostics},null,2))+'</pre></details>'
@@ -52,8 +52,8 @@
   const m=data.source_check;
   get('nq-summary').textContent=m.source_records+' sources · '+m.assignment_count+' saved edition assignments · '+m.verified_archive_videos+' preserved archive videos · '+m.verified_archive_french_editions+' preserved French audio editions';
   get('nq-provider').textContent='Required for future narration: ElevenLabs Creator through Chrome. Language and gender are saved per assignment. Existing recordings keep their historical provenance.';
-  const next=data.next_eligible;
-  get('nq-next').textContent=next?'Next eligible preparation: '+String(next.seq).padStart(3,'0')+' · '+next.name+' · '+next.language+' / '+next.gender:'No new preparation eligible while a reservation or unresolved attempt holds the operator slot.';
+  const next=data.next_eligible||data.next_preparation_candidate;
+  get('nq-next').textContent=next?(data.next_eligible?'Next eligible preparation: ':'Next queued preparation: ')+String(next.seq).padStart(3,'0')+' · '+next.name+' · '+next.language+' / '+next.gender+(data.active_reservations.length?' · waiting for the active operator slot':''):'No new preparation eligible while a reservation or unresolved attempt holds the operator slot.';
   get('nq-next').onclick=()=>{if(next){selected=next.id;get('nq-message').textContent='';detail();rows()}};
   const current=get('nq-status').value;
   get('nq-status').innerHTML='<option value="">All progress states</option>'+Object.entries(data.counts).map(([s,n])=>'<option value="'+esc(s)+'">'+esc(pretty(s))+' ('+n+')</option>').join('');get('nq-status').value=current;
