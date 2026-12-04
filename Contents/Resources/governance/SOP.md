@@ -7,6 +7,12 @@
 3. Review translations, quotations, pronunciations, captions, credit and source references. Check the complete media file with a decoder and listen to the production output before declaring an editorial review complete.
 4. Record final path, runtime, SHA-256 and review evidence per deliverable. Verify export playback through a player. Store failed attempts with their actual result.
 
+ElevenLabs can retain the language from a previous Chrome session. Before each
+generation, set **Language override** to the assigned English or French edition
+and record the displayed value with the voice and model. When a model offers
+automatic detection only, record that state and verify the language from the
+downloaded speech. Preserve earlier recordings with the settings actually observed.
+
 ## Publication
 
 1. Locate the intended account and accepted media edition. Identify the account owner of the active uploader.
