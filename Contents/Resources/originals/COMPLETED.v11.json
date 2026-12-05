@@ -1,0 +1,74 @@
+{
+  "schema": "sapp0-original-delivery-completion-v3",
+  "at": "2026-12-03T21:11:13.977600+00:00",
+  "result": "CHECKED_DELIVERED",
+  "supersedes_completion_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/COMPLETED.v10.json",
+    "sha256": "05f1780bed94b2fb59c2e8058657acc3f8deb60b82f0b3f3cd806f213a1c036f",
+    "bytes": 2764
+  },
+  "checks": [
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY328_MECHANICAL_CHECK.v1.json",
+      "sha256": "6ce04e38fb9f86f633eb338ec6ec3c5fdca5ea8633a7bc51a2faa0df7b0e6808",
+      "bytes": 916766
+    }
+  ],
+  "latest_indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v150.tsv",
+      "sha256": "6f2c9a435c295f5668c1055e6ebbf401ddc61f78d759c757273118bec77e5082",
+      "bytes": 41529
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v150.tsv",
+      "sha256": "bedd9cb51f1d1bc2c298ed0d38b49c0699721a9ba6f27912f6bd81cac7d7fe7a",
+      "bytes": 58998
+    }
+  },
+  "delivered_episode_count": 112,
+  "new_episodes": [
+    {
+      "seq": 328,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/328_zaha-hadid.TRANSPORT.v1.json",
+        "sha256": "20c652f63521eee5fd3f4991d0746117c2cde9435d2ab0b350b50b7c85a8a21e",
+        "bytes": 899577
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode328-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "85ecaacae7c803e3c45c6692d7b253b0204db6400e11a7ae28fa48d92f35269a",
+        "bytes": 3707
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/328_zaha-hadid.mp4",
+        "sha256": "2b3cb06920447ab99bbe7428c674af439c55d6cad3269bc1ba0111b96feb2509",
+        "bytes": 111084842
+      }
+    }
+  ],
+  "cumulative_new_sequences": [
+    135,
+    177,
+    147,
+    187,
+    141,
+    300,
+    227,
+    261,
+    263,
+    41,
+    44,
+    292,
+    320,
+    272,
+    328
+  ],
+  "independent_media_review_reused": true,
+  "no_repeated_semantic_review": true,
+  "human_listening_claimed": false,
+  "posting_performed": false,
+  "remaining_review_ids": [],
+  "historical_packets_preserved": true
+}

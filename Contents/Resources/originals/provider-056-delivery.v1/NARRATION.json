@@ -1,0 +1,84 @@
+{
+  "schema": "sapp0-provider-narration-verification-v1",
+  "seq": 56,
+  "provider": "elevenlabs",
+  "route": "chrome_ui",
+  "voice_id": "G4Wh6MqJNTzYtuAeMqv5",
+  "voice_name": "Eve - Narrative & Audiobooks",
+  "gender": "female",
+  "language": "en",
+  "provenance_kind": "DERIVED_EXACT_PCM",
+  "audio_ref": {
+    "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/056_axl-rose.wav",
+    "sha256": "64a17d14fc107a643e68043c7f1af7ff0939af32d6003cd4b51cf266c1bbc185",
+    "bytes": 42955352
+  },
+  "original_download_ref": null,
+  "parent_downloads": [
+    {
+      "model_name": "Eleven v4",
+      "original_download_ref": {
+        "path": "/Users/edgardelacruz/Downloads/ElevenLabs_2026-12-04T00_51_53_Eve - Narrative & Audiobooks_pvc_s50_sim75_v4.mp3",
+        "sha256": "715151fc14a48909fd3fecc8f2dc5a96d8beb0f50e34adb954fb5791be888498",
+        "bytes": 3601354
+      },
+      "parent_import_ref": {
+        "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/var/narration-intake/gen333/056/original/en-female/derived-20261204-v1/parents/0/IMPORTED.json",
+        "sha256": "cc9a4f2cdcd356d60a13da981f9c581f0db81c32a8f04bfbbe89705fa64ad7bc",
+        "bytes": 2375
+      },
+      "web_observation_ref": {
+        "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/var/narration-intake/gen333/056/original/en-female/derived-20261204-v1/parents/0/WEB_OBSERVATION.json",
+        "sha256": "7187e5433a8b21428538978f233071b229ea2fe0b25992bd4c7cac50665506e5",
+        "bytes": 1000
+      }
+    },
+    {
+      "model_name": "Eleven Multilingual v2",
+      "original_download_ref": {
+        "path": "/Users/edgardelacruz/Downloads/ElevenLabs_2026-12-04T01_04_46_Eve - Narrative & Audiobooks_pvc_sp95_s71_sb37_se0_b_m2.mp3",
+        "sha256": "af3b3e396840b0b6c76bf3a7fb4fe0efb7d26ccd71f5399781ee77bb26a8f4c7",
+        "bytes": 3920675
+      },
+      "parent_import_ref": {
+        "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/var/narration-intake/gen333/056/original/en-female/derived-20261204-v1/parents/1/IMPORTED.json",
+        "sha256": "8251792a236b9309a300bc65e9591d43cd86dd3ce26dd21ad80d6eaac515660e",
+        "bytes": 2834
+      },
+      "web_observation_ref": {
+        "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/var/narration-intake/gen333/056/original/en-female/derived-20261204-v1/parents/1/WEB_OBSERVATION.json",
+        "sha256": "da32f9fddc214bb03b370946e399d4368a3fa2b099ea426f6f91c41463b85408",
+        "bytes": 1503
+      }
+    }
+  ],
+  "source_ref": {
+    "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/ESSAYS/056_axl-rose.v2.md",
+    "bytes": 7558,
+    "sha256": "42054e8727b30fc89a61f6ca256f9b8e62babc83d6376f2d09c9af91572d7315"
+  },
+  "script_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/var/narration-intake/gen333/056/original/en-female/derived-20261204-v1/script.txt",
+    "sha256": "4c41cec3998e5bd6b7abb117fe1dad2692f31047da4069258f8568f77f703bb0",
+    "bytes": 3705
+  },
+  "acceptance_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/var/narration-intake/gen333/056/original/en-female/derived-20261204-v1/ACCEPTED.json",
+    "sha256": "b74f22f37c229c334cafc08abf7edceb7a28e1899a1082fc492a43d1ac3000de",
+    "bytes": 3209
+  },
+  "content_review_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/var/narration-intake/gen333/056/original/en-female/derived-20261204-v1/CONTENT_REVIEW.json",
+    "sha256": "ca5a0816dcd9dce01dfa94ef52300358a1de7403b66f9f76d241e88b8204dcaf",
+    "bytes": 3214
+  },
+  "playback_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/var/narration-intake/gen333/056/original/en-female/derived-20261204-v1/PLAYBACK.json",
+    "sha256": "5e6ef32baeadfa841a6826e6d44dc8fd48995146d992d32ecf160d6455dfd8db",
+    "bytes": 1770
+  },
+  "qualifications": [],
+  "source_correspondence_from_independent_review": true,
+  "direct_listening_claimed": false,
+  "publication_performed": false
+}

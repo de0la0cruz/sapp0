@@ -1,0 +1,93 @@
+{
+  "schema": "sapp0-original-delivery-completion-v3",
+  "at": "2026-12-03T20:28:38.200348+00:00",
+  "result": "CHECKED_DELIVERED",
+  "supersedes_completion_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/COMPLETED.v4.json",
+    "sha256": "a7e70ba151b5f1f87c98d32f9a070792288869bf9b76e7480fb5b3bef76c19f2",
+    "bytes": 4046
+  },
+  "checks": [
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY263_MECHANICAL_CHECK.v1.json",
+      "sha256": "2de340d87c913cbb63ee7ef181d239735f2d6adc6c72f1413393349eb05b77bb",
+      "bytes": 880703
+    },
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY041_MECHANICAL_CHECK.v1.json",
+      "sha256": "1ddb0b84bc261a5c8b4a6d037a1dc2b57ae72bb0751b4753d3a944abf57c4c1e",
+      "bytes": 887385
+    }
+  ],
+  "latest_indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v145.tsv",
+      "sha256": "ba98996f81273f87bfe7767c960330f39609072cc3ba3ba59b1d65d3577a6249",
+      "bytes": 39699
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v145.tsv",
+      "sha256": "78722d321295ade954d329ad76d9dcb2f553d1e6df235bb027f10634a17d2f02",
+      "bytes": 56485
+    }
+  },
+  "delivered_episode_count": 107,
+  "new_episodes": [
+    {
+      "seq": 263,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/263_jorge-luis-borges.TRANSPORT.v1.json",
+        "sha256": "9867577791f3d79fe74ab715a588cdb2d3544163b4b0e5f5afa085c40ba6463a",
+        "bytes": 862420
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode263-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "034cabdcacaa7b19acd4176ac4f2b72d4bee38cca0ec142633604d1de1b86ca2",
+        "bytes": 4103
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/263_jorge-luis-borges.mp4",
+        "sha256": "232648c312387d1c13a3ea2c9d5d951c74a7e5fd14f6df2fbbbdd322f55ae31e",
+        "bytes": 107714938
+      }
+    },
+    {
+      "seq": 41,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/041_elvis-presley.TRANSPORT.v1.json",
+        "sha256": "8399892a18ee8f09e3fb76bc8448834e38d62dfaad203a36d6f70838b21e5288",
+        "bytes": 869274
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode041-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "13cd185332fc777c351d67c10f385afe22640e0a81a9761a6c40491561e55cf7",
+        "bytes": 4070
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/041_elvis-presley.mp4",
+        "sha256": "f7e32945cc4c2406b5ec14ef8f0ba3ba2c1618ffb9568db61a86ee5f468d205c",
+        "bytes": 116361351
+      }
+    }
+  ],
+  "cumulative_new_sequences": [
+    135,
+    177,
+    147,
+    187,
+    141,
+    300,
+    227,
+    261,
+    263,
+    41
+  ],
+  "independent_media_review_reused": true,
+  "no_repeated_semantic_review": true,
+  "human_listening_claimed": false,
+  "posting_performed": false,
+  "remaining_review_ids": [],
+  "historical_packets_preserved": true
+}

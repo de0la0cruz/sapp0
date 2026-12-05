@@ -1,0 +1,87 @@
+{
+  "schema": "sapp0-original-delivery-completion-v3",
+  "at": "2026-12-03T23:36:36.980874+00:00",
+  "result": "CHECKED_DELIVERED",
+  "supersedes_completion_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/COMPLETED.v18.json",
+    "sha256": "8d862b90dda4280684964811e27e44b0aeb47d180d117189674b2372a46bbe3c",
+    "bytes": 3108
+  },
+  "checks": [
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY063_MECHANICAL_CHECK.v1.json",
+      "sha256": "debec3e4c6b0c4f08f607cb3aa3c03efa93244c2bbe0f51c06e4fd598a8e96ed",
+      "bytes": 969902
+    }
+  ],
+  "latest_indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v158.tsv",
+      "sha256": "525e994ef25b925ced1ed33f36a7e8e84cabc5975b2be1420a748cb0ad23b495",
+      "bytes": 44479
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v158.tsv",
+      "sha256": "974957e54462cd123758d3158ad5f755863986fa942e670589cc50d2a732b678",
+      "bytes": 63323
+    }
+  },
+  "delivered_episode_count": 120,
+  "new_episodes": [
+    {
+      "seq": 63,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/063_brian-eno.TRANSPORT.v1.json",
+        "sha256": "18d17e4b439f9470eaad925713e4fb9895cb5050d8ffa28015fe5ec9bed3cefd",
+        "bytes": 952940
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode063-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "a030acb7086cc23b36ae118d8e4c3294595ebe0e58061f54dbe45ab83b2bef55",
+        "bytes": 4065
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/063_brian-eno.mp4",
+        "sha256": "af116267533a1d42c2811a8db017939a8c06eb83d5b518e5eea1e9520bf16e96",
+        "bytes": 113961500
+      }
+    }
+  ],
+  "cumulative_new_sequences": [
+    135,
+    177,
+    147,
+    187,
+    141,
+    300,
+    227,
+    261,
+    263,
+    41,
+    44,
+    292,
+    320,
+    272,
+    328,
+    314,
+    145,
+    57,
+    55,
+    324,
+    249,
+    206,
+    63
+  ],
+  "independent_media_review_reused": true,
+  "no_repeated_semantic_review": true,
+  "human_listening_claimed": false,
+  "posting_performed": false,
+  "remaining_review_ids": [],
+  "historical_packets_preserved": true,
+  "code_ref": {
+    "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/record_sapp0_original_completion_063_v1.py",
+    "sha256": "bc6b66e6691d1d94903c223eebf0b0cd42a8a3390cfb055c55ca6e37c0afec81",
+    "bytes": 3200
+  }
+}

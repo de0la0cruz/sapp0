@@ -1,0 +1,91 @@
+{
+  "schema": "sapp0-original-delivery-completion-v3",
+  "at": "2026-12-04T00:24:01.549191+00:00",
+  "result": "CHECKED_DELIVERED",
+  "supersedes_completion_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/COMPLETED.v22.json",
+    "sha256": "14ab7f77ca04d374a5903d581f973f78f72c9f4bd74fdcbee8f1e511bd5ef958",
+    "bytes": 3143
+  },
+  "checks": [
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY323_MECHANICAL_CHECK.v1.json",
+      "sha256": "413d9f8f5f996fe5f40cf1c60aca2efe6689e6d0e8c6db21262bb0c3738b8333",
+      "bytes": 996370
+    }
+  ],
+  "latest_indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v162.tsv",
+      "sha256": "ceadef475dac75b16c26eda2c6b673f72fdfd57df5c8556c836584b72c47db63",
+      "bytes": 45945
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v162.tsv",
+      "sha256": "88da49f3bd8b3f2fcd7446d010d55f4b5fe27543dd5a673b8c1a2f1885c9bb64",
+      "bytes": 65475
+    }
+  },
+  "delivered_episode_count": 124,
+  "new_episodes": [
+    {
+      "seq": 323,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/323_dennis-rodman.TRANSPORT.v1.json",
+        "sha256": "60690effdcc0fefa47837060952c019c5b0f78445335641bcc0f7b8d8e4cc10c",
+        "bytes": 979698
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode323-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "9486023ce726b88062fd51026000909e9929ea9987bfe63499ea9f6dbffed50b",
+        "bytes": 3967
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/323_dennis-rodman.mp4",
+        "sha256": "904834f4c718b47cc88a35ed0f17547268d76f27c18f4b94572d6ae5049a955e",
+        "bytes": 120429788
+      }
+    }
+  ],
+  "cumulative_new_sequences": [
+    135,
+    177,
+    147,
+    187,
+    141,
+    300,
+    227,
+    261,
+    263,
+    41,
+    44,
+    292,
+    320,
+    272,
+    328,
+    314,
+    145,
+    57,
+    55,
+    324,
+    249,
+    206,
+    63,
+    93,
+    95,
+    253,
+    323
+  ],
+  "independent_media_review_reused": true,
+  "no_repeated_semantic_review": true,
+  "human_listening_claimed": false,
+  "posting_performed": false,
+  "remaining_review_ids": [],
+  "historical_packets_preserved": true,
+  "code_ref": {
+    "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/record_sapp0_original_completion_323_v1.py",
+    "sha256": "2204910227cef04677df21024eef25e66b0ed482c78c657bddd6a3d675f502a8",
+    "bytes": 3201
+  }
+}

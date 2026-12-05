@@ -1,0 +1,83 @@
+{
+  "schema": "sapp0-original-delivery-completion-v3",
+  "at": "2026-12-03T22:21:47.692968+00:00",
+  "result": "CHECKED_DELIVERED",
+  "supersedes_completion_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/COMPLETED.v14.json",
+    "sha256": "cf7e85a8fa7f54ca20680699226455ece909acd738e4b9852efe9ce56886eca2",
+    "bytes": 3055
+  },
+  "checks": [
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY055_MECHANICAL_CHECK.v1.json",
+      "sha256": "990e9c66055116307e67838aafb17e7560a2679bc369c780886a1e2c0abf952c",
+      "bytes": 943316
+    }
+  ],
+  "latest_indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v154.tsv",
+      "sha256": "9edbc79bd8610e641f886c0169308791139d3f73b7498bf977426ff78a21b85d",
+      "bytes": 43000
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v154.tsv",
+      "sha256": "4e424cceba636bfb2cece2307e90ef073c02c8ce5f98e81cf191d181c40f5f04",
+      "bytes": 61146
+    }
+  },
+  "delivered_episode_count": 116,
+  "new_episodes": [
+    {
+      "seq": 55,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/055_trent-reznor.TRANSPORT.v1.json",
+        "sha256": "358e1fa81cee402ae3437b593bb66803ffb069137f49d58185317d9c02549370",
+        "bytes": 926846
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode055-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "6490f2a89101c61e1e2ba956b0a80f9378379d0446a45c43726900f1d4e9ed49",
+        "bytes": 3939
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/055_trent-reznor.mp4",
+        "sha256": "7f2ef003cc121fdfee6be5920d403b28c921a0e3abae340a5e08a4a65d0c72fc",
+        "bytes": 129611364
+      }
+    }
+  ],
+  "cumulative_new_sequences": [
+    135,
+    177,
+    147,
+    187,
+    141,
+    300,
+    227,
+    261,
+    263,
+    41,
+    44,
+    292,
+    320,
+    272,
+    328,
+    314,
+    145,
+    57,
+    55
+  ],
+  "independent_media_review_reused": true,
+  "no_repeated_semantic_review": true,
+  "human_listening_claimed": false,
+  "posting_performed": false,
+  "remaining_review_ids": [],
+  "historical_packets_preserved": true,
+  "code_ref": {
+    "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/record_sapp0_original_completion_055057_v1.py",
+    "sha256": "3a529c7886cf1c6873e6aac6b4ada14fc80de8adbbfa8bf52cf4b86e72191989",
+    "bytes": 3205
+  }
+}

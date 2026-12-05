@@ -1,0 +1,66 @@
+#!/bin/sh
+set -eu
+sapp0_python=""
+for sapp0_candidate in /opt/homebrew/bin/python3 /usr/local/bin/python3 /usr/bin/python3; do
+  if [ -x "$sapp0_candidate" ] && "$sapp0_candidate" -c 'import sys; assert sys.version_info >= (3, 9)' >/dev/null 2>&1; then
+    sapp0_python="$sapp0_candidate"
+    break
+  fi
+done
+if [ -z "$sapp0_python" ]; then
+  /usr/bin/osascript -e 'display alert "Sapp0 needs Python 3.9 or newer" message "Install Python 3.9 or newer, then open Sapp0 again."'
+  exit 1
+fi
+exec "$sapp0_python" - "$HOME/Library/Application Support/Sapp0 Operations" <<'PYTHON'
+from pathlib import Path
+import json
+import subprocess
+import sys
+import time
+import urllib.request
+import os
+import webbrowser
+
+root = Path(sys.argv[1])
+state = root / "state"
+canonical = state / "github-source" / "master-task-list.json"
+if canonical.is_file():
+    os.environ.setdefault("SAPP0_CANONICAL_FILE", str(canonical))
+origin = "http://127.0.0.1:8765"
+
+def alert(message):
+    # Pass text as an argument, never interpolate it into AppleScript source.
+    subprocess.run(["/usr/bin/osascript", "-e", 'on run argv\ndisplay alert "Sapp0" message (item 1 of argv)\nend run', message])
+
+def health():
+    try:
+        request = urllib.request.Request(origin + "/api/health")
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(request, timeout=0.5) as response:
+            data = json.loads(response.read(4096))
+        return data.get("app") == "Sapp0" and data.get("mode") == "isolated_adapter"
+    except Exception:
+        return False
+
+if not (root / "core.py").is_file():
+    alert("The Sapp0 runtime is missing. Run scripts/install_macos.sh from the extracted Sapp0 package.")
+    sys.exit(1)
+child = None
+if not health():
+    state.mkdir(parents=True, exist_ok=True, mode=0o700)
+    with (state / "launcher.log").open("ab") as logfile:
+        child = subprocess.Popen([sys.executable, str(root / "core.py"), "--state", str(state), "serve", "--port", "8765"], cwd=str(root), stdin=subprocess.DEVNULL, stdout=logfile, stderr=logfile, start_new_session=True)
+    for attempt in range(50):
+        if health():
+            break
+        if child.poll() is not None:
+            break
+        time.sleep(0.1)
+    if not health():
+        alert("Sapp0 could not start on port 8765. Another program may be using it. Details are in ~/Library/Application Support/Sapp0 Operations/state/launcher.log.")
+        sys.exit(1)
+if not webbrowser.open(origin):
+    subprocess.run(["/usr/bin/open", origin], check=True)
+if child is not None:
+    sys.exit(child.wait())
+PYTHON

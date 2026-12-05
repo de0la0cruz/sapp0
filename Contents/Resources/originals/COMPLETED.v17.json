@@ -1,0 +1,85 @@
+{
+  "schema": "sapp0-original-delivery-completion-v3",
+  "at": "2026-12-03T23:28:11.078258+00:00",
+  "result": "CHECKED_DELIVERED",
+  "supersedes_completion_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/COMPLETED.v16.json",
+    "sha256": "9b47a1e6a7a29da3b46eac3445bf1ab3a4c3e4ed254609e750fb07e383c4ffd3",
+    "bytes": 3084
+  },
+  "checks": [
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY249_MECHANICAL_CHECK.v1.json",
+      "sha256": "45e1c19f20654b32d8c67125bd9515722b86ea389448b6f800c063f3b32f8474",
+      "bytes": 956598
+    }
+  ],
+  "latest_indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v156.tsv",
+      "sha256": "a0bbe0e90bad8d7b1933285f1cb7943b158fe92d8695d222483d87d39cbc3808",
+      "bytes": 43741
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v156.tsv",
+      "sha256": "07e557036176d918e75427f7e8f3732c55c34be6cd878cdada98179e857f3ae6",
+      "bytes": 62232
+    }
+  },
+  "delivered_episode_count": 118,
+  "new_episodes": [
+    {
+      "seq": 249,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/249_diane-arbus.TRANSPORT.v1.json",
+        "sha256": "3bac17980cf9538b27e75c89825987057e904aa431699b130115d86985ab82cf",
+        "bytes": 940073
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode249-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "3f1f9df7ac655951b500dd7c7a5f5bfdaa8100917eb72b60d0cda850841f08ec",
+        "bytes": 4104
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/249_diane-arbus.mp4",
+        "sha256": "736833d484ad173987977cf9d22082a6ecd59fc5467f398b5e05964c90c1a0f5",
+        "bytes": 100187463
+      }
+    }
+  ],
+  "cumulative_new_sequences": [
+    135,
+    177,
+    147,
+    187,
+    141,
+    300,
+    227,
+    261,
+    263,
+    41,
+    44,
+    292,
+    320,
+    272,
+    328,
+    314,
+    145,
+    57,
+    55,
+    324,
+    249
+  ],
+  "independent_media_review_reused": true,
+  "no_repeated_semantic_review": true,
+  "human_listening_claimed": false,
+  "posting_performed": false,
+  "remaining_review_ids": [],
+  "historical_packets_preserved": true,
+  "code_ref": {
+    "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/record_sapp0_original_completion_249_v1.py",
+    "sha256": "98a8e46d8d1be5039d7910a1d48726edbf5daf0e14b18b99316b874127be8b14",
+    "bytes": 3201
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "sapp0-provider-delivery-check-v1",
+  "completion_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/COMPLETED.v28.json",
+    "sha256": "b615494760ba0d6a8dc48f51abf0f287c4d78f194c44009b816699ddb864dc34",
+    "bytes": 2740
+  },
+  "transport_ref": {
+    "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/056_axl-rose.TRANSPORT.v1.json",
+    "sha256": "57cb032300fc2e86e8db72dce009e6b24da62ae9d0c83ad8d6947f9c4fd5e490",
+    "bytes": 11041
+  },
+  "indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v167.tsv",
+      "sha256": "42c81a82f443481b657a20b91ed09cd5b97b06d79a964d3b947dc7c78a045cff",
+      "bytes": 47856
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v167.tsv",
+      "sha256": "61f199f25a5da417831f0992e6cd7d4a4ff04ddc2aa38347c6e607777511147c",
+      "bytes": 68210
+    }
+  },
+  "prior_rows_preserved": true,
+  "all_delivered_files_rehashed": true
+}

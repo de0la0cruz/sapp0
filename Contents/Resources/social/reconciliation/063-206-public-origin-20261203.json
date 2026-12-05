@@ -1,0 +1,45 @@
+{
+  "captured_at": "2026-12-03T23:49:47.756455+00:00",
+  "assets": [
+    {
+      "seq": 63,
+      "url": "https://github.com/de0la0cruz/apple-feeds/releases/download/sapp0-333-original-videos-v1/original-063-af116267533a1d42c2811a8db017939a8c06eb83d5b518e5eea1e9520bf16e96.mp4",
+      "http": 206,
+      "content_type": "application/octet-stream",
+      "content_range": "bytes 0-4095/113961500",
+      "asset_id": 829581477,
+      "remote_digest": "sha256:af116267533a1d42c2811a8db017939a8c06eb83d5b518e5eea1e9520bf16e96",
+      "full_file_bytes": 113961500,
+      "prefix_sha256": "d0d3cf85399f21843403ef6572ba50a8c9f7cd76b4ae6f3eb47fd063d9f29cca",
+      "prefix_matches_canonical": true
+    },
+    {
+      "seq": 206,
+      "url": "https://github.com/de0la0cruz/apple-feeds/releases/download/sapp0-333-original-videos-v1/original-206-502be3e9b95620624bbd70097729479720bcc6e90362d514dad98e7fe34ec789.mp4",
+      "http": 206,
+      "content_type": "application/octet-stream",
+      "content_range": "bytes 0-4095/113904672",
+      "asset_id": 829581509,
+      "remote_digest": "sha256:502be3e9b95620624bbd70097729479720bcc6e90362d514dad98e7fe34ec789",
+      "full_file_bytes": 113904672,
+      "prefix_sha256": "cf03548742a29eead5cbabff9c4e06edd2e5a17707846a8d5c2c441fc2d09c70",
+      "prefix_matches_canonical": true
+    }
+  ],
+  "catalog": {
+    "url": "https://de0la0cruz.github.io/apple-feeds/sapp0/catalog.json",
+    "sha256": "936624f4fe49e68706766b7c1a9591bd9d3a0327e2d863832db4d40cf37972e1",
+    "originals": [
+      {
+        "seq": 63,
+        "name": "Brian Eno",
+        "url": "https://github.com/de0la0cruz/apple-feeds/releases/download/sapp0-333-original-videos-v1/original-063-af116267533a1d42c2811a8db017939a8c06eb83d5b518e5eea1e9520bf16e96.mp4"
+      },
+      {
+        "seq": 206,
+        "name": "Martin Scorsese",
+        "url": "https://github.com/de0la0cruz/apple-feeds/releases/download/sapp0-333-original-videos-v1/original-206-502be3e9b95620624bbd70097729479720bcc6e90362d514dad98e7fe34ec789.mp4"
+      }
+    ]
+  }
+}

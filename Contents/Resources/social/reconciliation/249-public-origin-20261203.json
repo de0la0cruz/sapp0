@@ -1,0 +1,15 @@
+{
+  "captured_at": "2026-12-03T23:40:01.834519+00:00",
+  "seq": 249,
+  "url": "https://github.com/de0la0cruz/apple-feeds/releases/download/sapp0-333-original-videos-v1/original-249-736833d484ad173987977cf9d22082a6ecd59fc5467f398b5e05964c90c1a0f5.mp4",
+  "status": 206,
+  "content_type": "application/octet-stream",
+  "content_range": "bytes 0-4095/100187463",
+  "bytes_read": 4096,
+  "prefix_sha256": "dc363fe9855ba785d784318b29704f6098abe75d37aedb70027c1d197c1942d4",
+  "server_asset_digest": "sha256:736833d484ad173987977cf9d22082a6ecd59fc5467f398b5e05964c90c1a0f5",
+  "full_file_bytes": 100187463,
+  "asset_id": 829556399,
+  "prefix_matches_canonical": true,
+  "verification_scope": "GitHub full-file digest and size match canonical; public redirect serves matching first 4096 bytes."
+}

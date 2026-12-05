@@ -1,0 +1,91 @@
+{
+  "schema": "sapp0-original-delivery-completion-v3",
+  "at": "2026-12-03T19:53:23.312822+00:00",
+  "result": "CHECKED_DELIVERED",
+  "supersedes_completion_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/COMPLETED.v2.json",
+    "sha256": "94c6f78ad42ff1eb8994b74c7e7cff689b6acb323dafda222350159790888932",
+    "bytes": 4187
+  },
+  "checks": [
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY141_MECHANICAL_CHECK.v1.json",
+      "sha256": "b99b97799fefdd443a7329fe222590b9978a289abf4f774397789c127bd282db",
+      "bytes": 853942
+    },
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY300_MECHANICAL_CHECK.v1.json",
+      "sha256": "4e28747eb31dab5b4559ee0cd6c2d2cb30bf4e6d2ec3ba22d69f206f956bfe58",
+      "bytes": 860650
+    }
+  ],
+  "latest_indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v141.tsv",
+      "sha256": "e896ede6209c8aac6a6d540b251884d382cc7680a9d9b3e7d140366df5616681",
+      "bytes": 38199
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v141.tsv",
+      "sha256": "c70494f70616e703ef439af0ade4c6be07f74bac1348ba13f83178221c00ca2f",
+      "bytes": 54263
+    }
+  },
+  "delivered_episode_count": 103,
+  "new_episodes": [
+    {
+      "seq": 141,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/141_adut-akech.TRANSPORT.v1.json",
+        "sha256": "4bad1ca95c3393954b1cde4e263a3e2020b4a104146397b639e4823a05e96031",
+        "bytes": 835365
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode141-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "f4c3323c27641fc1ed48cfdc7799ae21d0de16fce1d428e8737a41c31f2fe3fd",
+        "bytes": 3833
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/141_adut-akech.mp4",
+        "sha256": "2ac1fed2f10fae280a30fdd5a0e9b248421d92494ee583332b91067a8dbe61d2",
+        "bytes": 130729333
+      },
+      "historical_listening_packet_superseded_for_production_status": true
+    },
+    {
+      "seq": 300,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/300_george-washington.TRANSPORT.v1.json",
+        "sha256": "1657d0ab21e81a37f6c480139a1871cf060432106dc38b312c6fca66d33944c7",
+        "bytes": 842244
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode300-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "bebd3335cad3fe15a5686566a426846dd3a302904b4571eaf7b4e05488453d0d",
+        "bytes": 3836
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/300_george-washington.mp4",
+        "sha256": "04c4c61ac4b620a7821f6ca87d28a1ffef8c2b1603da0f6460655ad425ff5407",
+        "bytes": 116287724
+      },
+      "historical_listening_packet_superseded_for_production_status": true
+    }
+  ],
+  "cumulative_new_sequences": [
+    135,
+    177,
+    147,
+    187,
+    141,
+    300
+  ],
+  "independent_media_review_reused": true,
+  "no_repeated_semantic_review": true,
+  "human_listening_claimed": false,
+  "posting_performed": false,
+  "remaining_review_ids": [],
+  "historical_packets_preserved": true
+}

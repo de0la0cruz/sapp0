@@ -1,0 +1,72 @@
+{
+  "schema": "sapp0-original-delivery-completion-v3",
+  "at": "2026-12-03T20:54:05.598403+00:00",
+  "result": "CHECKED_DELIVERED",
+  "supersedes_completion_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/COMPLETED.v8.json",
+    "sha256": "02558554df778c70760863f2e43ceb2912bab9cacf7f469c0c95843584b5fbd7",
+    "bytes": 2739
+  },
+  "checks": [
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY320_MECHANICAL_CHECK.v1.json",
+      "sha256": "d8e94d9cad6e255e2534e8767ebbd6c2ba149342fa6e5a115b2d2af88288e4e8",
+      "bytes": 905856
+    }
+  ],
+  "latest_indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v148.tsv",
+      "sha256": "e83af19d3f365ec7c7cf88614ecc719a04437289fac0455dd0c1d4250d9e3584",
+      "bytes": 40787
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v148.tsv",
+      "sha256": "96d4895002446ebea5e0765fddd8e860421156c13d2bb9148f254e1c65f7f3b2",
+      "bytes": 58015
+    }
+  },
+  "delivered_episode_count": 110,
+  "new_episodes": [
+    {
+      "seq": 320,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/320_mike-tyson.TRANSPORT.v1.json",
+        "sha256": "cedc634e8611fcf98181f7c24787c7a1651d22995181e294abe4b49bc721b859",
+        "bytes": 888248
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode320-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "addc973954f2c0b7ecc7a381e9c15478f8441b1b520b88e6b4e4335f76270b5c",
+        "bytes": 3686
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/320_mike-tyson.mp4",
+        "sha256": "450b2451915aa89f61d07238892f766d4fb2d1c1b39e1a8ee07cb0a484bec84b",
+        "bytes": 99963560
+      }
+    }
+  ],
+  "cumulative_new_sequences": [
+    135,
+    177,
+    147,
+    187,
+    141,
+    300,
+    227,
+    261,
+    263,
+    41,
+    44,
+    292,
+    320
+  ],
+  "independent_media_review_reused": true,
+  "no_repeated_semantic_review": true,
+  "human_listening_claimed": false,
+  "posting_performed": false,
+  "remaining_review_ids": [],
+  "historical_packets_preserved": true
+}

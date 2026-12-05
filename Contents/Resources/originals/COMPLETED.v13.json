@@ -1,0 +1,76 @@
+{
+  "schema": "sapp0-original-delivery-completion-v3",
+  "at": "2026-12-03T21:54:28.992070+00:00",
+  "result": "CHECKED_DELIVERED",
+  "supersedes_completion_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/COMPLETED.v12.json",
+    "sha256": "162696ce7ceb423a5db1d0a566828f50fb396c647d8e5f3234ede6f4f67ff621",
+    "bytes": 2766
+  },
+  "checks": [
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY145_MECHANICAL_CHECK.v1.json",
+      "sha256": "ff3e893733be01f0cb59f5832b938b8533b0d3fc61e084b1dd702bcc45a3fb41",
+      "bytes": 930125
+    }
+  ],
+  "latest_indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v152.tsv",
+      "sha256": "73a2b442f388c537bdd12ec9fedcf47f689ca4ec28d459950942d26a84e5b3c2",
+      "bytes": 42269
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v152.tsv",
+      "sha256": "c32c83dc321894368f908d56256a99d22e5000ae7380d016be94a0ba3d8ff103",
+      "bytes": 60088
+    }
+  },
+  "delivered_episode_count": 114,
+  "new_episodes": [
+    {
+      "seq": 145,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/145_alexander-mcqueen.TRANSPORT.v1.json",
+        "sha256": "07588c9898c77d947a0fbc94a84df032756c5b7c0c0211d97a9492c708ec0a11",
+        "bytes": 913314
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode145-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "47609416e41f7322a5020226c58bc9015f0b1aae19650098d15d94905bf7efaa",
+        "bytes": 3942
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/145_alexander-mcqueen.mp4",
+        "sha256": "0ad6082094d65179697baf85a6e8f782f408929110047d2e41f2a0a545402f22",
+        "bytes": 117525546
+      }
+    }
+  ],
+  "cumulative_new_sequences": [
+    135,
+    177,
+    147,
+    187,
+    141,
+    300,
+    227,
+    261,
+    263,
+    41,
+    44,
+    292,
+    320,
+    272,
+    328,
+    314,
+    145
+  ],
+  "independent_media_review_reused": true,
+  "no_repeated_semantic_review": true,
+  "human_listening_claimed": false,
+  "posting_performed": false,
+  "remaining_review_ids": [],
+  "historical_packets_preserved": true
+}

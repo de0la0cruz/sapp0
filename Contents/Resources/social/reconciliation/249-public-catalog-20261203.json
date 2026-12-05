@@ -1,0 +1,62 @@
+{
+  "captured_at": "2026-12-03T23:39:15.696101+00:00",
+  "feeds": [
+    {
+      "url": "https://de0la0cruz.github.io/apple-feeds/sapp0/female.xml",
+      "http": 200,
+      "sha256": "4b396360c983a619f8d96b86831cbfa346af684d3e7bb9a53b9f355df814d554",
+      "item_count": 333,
+      "title": "249 \u00b7 Diane Arbus \u00b7 La distance jusqu'au mod\u00e8le (voix f\u00e9minine)",
+      "guid": "058b045d-486a-5897-a9b4-22920da51197",
+      "enclosure": {
+        "url": "https://github.com/de0la0cruz/apple-feeds/releases/download/sapp0-333-french-volume-01/249-female-423f786f0328.mp3",
+        "length": "2534962",
+        "type": "audio/mpeg"
+      },
+      "media_probe": {
+        "status": 206,
+        "content_type": "application/octet-stream",
+        "content_range": "bytes 0-15/2534962",
+        "content_length": "16",
+        "first_bytes_hex": "49443304000000000428544954320000"
+      }
+    },
+    {
+      "url": "https://de0la0cruz.github.io/apple-feeds/sapp0/male.xml",
+      "http": 200,
+      "sha256": "fbbb1e5639f1f1e24f0fbdd7adc911ddf0cfbafad065f70fe7eadbf1f41a2fa2",
+      "item_count": 333,
+      "title": "249 \u00b7 Diane Arbus \u00b7 La distance jusqu'au mod\u00e8le (voix masculine)",
+      "guid": "e3ff412b-aba5-58b3-8286-e8e675e8aab6",
+      "enclosure": {
+        "url": "https://github.com/de0la0cruz/apple-feeds/releases/download/sapp0-333-french-volume-01/249-male-25c72a367515.mp3",
+        "length": "2431830",
+        "type": "audio/mpeg"
+      },
+      "media_probe": {
+        "status": 206,
+        "content_type": "application/octet-stream",
+        "content_range": "bytes 0-15/2431830",
+        "content_length": "16",
+        "first_bytes_hex": "49443304000000000428544954320000"
+      }
+    }
+  ],
+  "catalog": {
+    "url": "https://de0la0cruz.github.io/apple-feeds/sapp0/catalog.json",
+    "sha256": "88a18257b2f18cccfc61079c5136981839a65924e504ce3f35a542d4423c1ee1",
+    "episode": {
+      "seq": 249,
+      "name": "Diane Arbus",
+      "title": "La distance jusqu'au mod\u00e8le",
+      "female": "https://github.com/de0la0cruz/apple-feeds/releases/download/sapp0-333-french-volume-01/249-female-423f786f0328.mp3",
+      "male": "https://github.com/de0la0cruz/apple-feeds/releases/download/sapp0-333-french-volume-01/249-male-25c72a367515.mp3"
+    },
+    "originals_type": "list",
+    "original_249": {
+      "seq": 249,
+      "name": "Diane Arbus",
+      "url": "https://github.com/de0la0cruz/apple-feeds/releases/download/sapp0-333-original-videos-v1/original-249-736833d484ad173987977cf9d22082a6ecd59fc5467f398b5e05964c90c1a0f5.mp4"
+    }
+  }
+}

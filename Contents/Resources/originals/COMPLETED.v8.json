@@ -1,0 +1,71 @@
+{
+  "schema": "sapp0-original-delivery-completion-v3",
+  "at": "2026-12-03T20:51:16.749482+00:00",
+  "result": "CHECKED_DELIVERED",
+  "supersedes_completion_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/COMPLETED.v7.json",
+    "sha256": "f005d80ddd4167da18ad959d83e8f99efdf61873f0e24dedf444625b9a2a9116",
+    "bytes": 2857
+  },
+  "checks": [
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY292_MECHANICAL_CHECK.v1.json",
+      "sha256": "a1849113c265a523dc90162958165526fdd95e2dfd37cd35cc9d0de8c6f0c12b",
+      "bytes": 900546
+    }
+  ],
+  "latest_indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v147.tsv",
+      "sha256": "1745052a22181e6c1b66cf7ca550c189afcc1e15f193b0b695832bcf36f17c93",
+      "bytes": 40421
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v147.tsv",
+      "sha256": "9dd61242f7bdf4823ae061533856468cf25289c48e7846e1dafb6e355aa75585",
+      "bytes": 57530
+    }
+  },
+  "delivered_episode_count": 109,
+  "new_episodes": [
+    {
+      "seq": 292,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/292_joan-didion.TRANSPORT.v1.json",
+        "sha256": "65dc70f260f66959a511e525b2e3febb7759a3cb9689dd76a4fcee516db97671",
+        "bytes": 882770
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode292-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "f911dfb9a770321742f145dd458a3532665c33ea56ef41d9ff382b117f014acd",
+        "bytes": 3869
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/292_joan-didion.mp4",
+        "sha256": "f43b7fc9ef77caa5311202f5671099232ac61b4fed755392c23976872bb9d2be",
+        "bytes": 106074294
+      }
+    }
+  ],
+  "cumulative_new_sequences": [
+    135,
+    177,
+    147,
+    187,
+    141,
+    300,
+    227,
+    261,
+    263,
+    41,
+    44,
+    292
+  ],
+  "independent_media_review_reused": true,
+  "no_repeated_semantic_review": true,
+  "human_listening_claimed": false,
+  "posting_performed": false,
+  "remaining_review_ids": [],
+  "historical_packets_preserved": true
+}

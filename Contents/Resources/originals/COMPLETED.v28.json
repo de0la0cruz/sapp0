@@ -1,0 +1,87 @@
+{
+  "schema": "sapp0-original-delivery-completion-v4",
+  "at": "2026-12-04T01:31:04.064096+00:00",
+  "result": "CHECKED_DELIVERED",
+  "supersedes_completion_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/COMPLETED.v27.json",
+    "sha256": "a565c4218b185735a508520254c523d6ef4a479a455c5840f806ac4e6fd86622",
+    "bytes": 3190
+  },
+  "latest_indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v167.tsv",
+      "sha256": "42c81a82f443481b657a20b91ed09cd5b97b06d79a964d3b947dc7c78a045cff",
+      "bytes": 47856
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v167.tsv",
+      "sha256": "61f199f25a5da417831f0992e6cd7d4a4ff04ddc2aa38347c6e607777511147c",
+      "bytes": 68210
+    }
+  },
+  "delivered_episode_count": 129,
+  "new_episodes": [
+    {
+      "seq": 56,
+      "provider": "elevenlabs",
+      "provenance_kind": "DERIVED_EXACT_PCM",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/056_axl-rose.TRANSPORT.v1.json",
+        "sha256": "57cb032300fc2e86e8db72dce009e6b24da62ae9d0c83ad8d6947f9c4fd5e490",
+        "bytes": 11041
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/work/elevenlabs-056-native-review-20261203/independent-production-review.v1/INDEPENDENT_ENCODED_MEDIA_REVIEW.v1.json",
+        "sha256": "8b86635c8e5c8f7eaf7047465257f6dcea9f3392c8e9062530eab9d3c05c4441",
+        "bytes": 4868
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/056_axl-rose.mp4",
+        "sha256": "35a6c8f273582f7f711c406155c10f99a640fde3ab7b6fa7fc3c9c09bc61bdb9",
+        "bytes": 113822359
+      }
+    }
+  ],
+  "cumulative_new_sequences": [
+    135,
+    177,
+    147,
+    187,
+    141,
+    300,
+    227,
+    261,
+    263,
+    41,
+    44,
+    292,
+    320,
+    272,
+    328,
+    314,
+    145,
+    57,
+    55,
+    324,
+    249,
+    206,
+    63,
+    93,
+    95,
+    253,
+    323,
+    65,
+    219,
+    87,
+    301,
+    56
+  ],
+  "historical_packets_preserved": true,
+  "posting_performed": false,
+  "human_listening_claimed": false,
+  "code_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/register.py",
+    "sha256": "e9f138a69f50637f825cdad968dd811a0b3b80144d5ba248d35c4cb0a4512469",
+    "bytes": 15192
+  }
+}

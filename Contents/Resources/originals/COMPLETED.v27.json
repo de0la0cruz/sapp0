@@ -1,0 +1,95 @@
+{
+  "schema": "sapp0-original-delivery-completion-v3",
+  "at": "2026-12-04T00:45:11.555466+00:00",
+  "result": "CHECKED_DELIVERED",
+  "supersedes_completion_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/COMPLETED.v26.json",
+    "sha256": "3a30a3c37ad57a20f40af883ef416e5b93e2d1643eaad74b5015f66dcc61ab72",
+    "bytes": 3180
+  },
+  "checks": [
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY301_MECHANICAL_CHECK.v1.json",
+      "sha256": "3bae50965a9212ed710ad011257089f2aa4b594d5f868eff56fee6551aa3d5b9",
+      "bytes": 1023189
+    }
+  ],
+  "latest_indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v166.tsv",
+      "sha256": "675475e571e42c16cf7b196376eb68266c28f7aef3b3809500006c53c62a2bb5",
+      "bytes": 47457
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v166.tsv",
+      "sha256": "abf1b663c3e40e95365775491105e270dd204c50b7b499215b1970568d30c6bd",
+      "bytes": 67730
+    }
+  },
+  "delivered_episode_count": 128,
+  "new_episodes": [
+    {
+      "seq": 301,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/301_benjamin-franklin.TRANSPORT.v1.json",
+        "sha256": "ade4a8cc3b066e5759dffd036f74bec4d91f56c6ae84e0ad94b920ce45d03844",
+        "bytes": 1007192
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode301-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "d0eb2d019add4160a7d3fc0dbc17f6895d88c9d214933a8829274d2db9613051",
+        "bytes": 4037
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/301_benjamin-franklin.mp4",
+        "sha256": "e9b96f16da6c3f4d33ea6b9b64a9cfdcca396d6a113a0ac53cae4c3748393758",
+        "bytes": 124092339
+      }
+    }
+  ],
+  "cumulative_new_sequences": [
+    135,
+    177,
+    147,
+    187,
+    141,
+    300,
+    227,
+    261,
+    263,
+    41,
+    44,
+    292,
+    320,
+    272,
+    328,
+    314,
+    145,
+    57,
+    55,
+    324,
+    249,
+    206,
+    63,
+    93,
+    95,
+    253,
+    323,
+    65,
+    219,
+    87,
+    301
+  ],
+  "independent_media_review_reused": true,
+  "no_repeated_semantic_review": true,
+  "human_listening_claimed": false,
+  "posting_performed": false,
+  "remaining_review_ids": [],
+  "historical_packets_preserved": true,
+  "code_ref": {
+    "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/record_sapp0_original_completion_301_v1.py",
+    "sha256": "441e4042c0e52ab20ce47cb9e5baaf4ea0c0971e9151308b68eecc681482b4aa",
+    "bytes": 3201
+  }
+}

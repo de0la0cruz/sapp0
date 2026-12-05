@@ -1,0 +1,91 @@
+{
+  "schema": "sapp0-original-delivery-completion-v3",
+  "at": "2026-12-03T20:11:46.343339+00:00",
+  "result": "CHECKED_DELIVERED",
+  "supersedes_completion_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/COMPLETED.v3.json",
+    "sha256": "96d0046ded7686c425c9adb53559bc04c98c91dffd2ffc74b62cad46726d559a",
+    "bytes": 4184
+  },
+  "checks": [
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY227_MECHANICAL_CHECK.v1.json",
+      "sha256": "88e7cd2b1dfecdf4eedfbd0478493ec95c8d2ed083b9178d7d44ec352d2669c7",
+      "bytes": 867305
+    },
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY261_MECHANICAL_CHECK.v1.json",
+      "sha256": "40deacbc6aec81b75fd97c30adf43a7a9d9ddbeb84f5aa81b7437c5640621e4f",
+      "bytes": 873977
+    }
+  ],
+  "latest_indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v143.tsv",
+      "sha256": "81708ccf860a97fcc9273d177c4ed9a1199acf95c1f048b3fd99d2863e78f8f2",
+      "bytes": 38942
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v143.tsv",
+      "sha256": "21f38e5a0ea54e87cf1076d90e3d79899fec6293fb0b3d4e93e00d0312281706",
+      "bytes": 55361
+    }
+  },
+  "delivered_episode_count": 105,
+  "new_episodes": [
+    {
+      "seq": 227,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/227_andy-warhol.TRANSPORT.v1.json",
+        "sha256": "502178df93d126faf4489dfc10aa437d0f0d4d25aa933902a2f29c508996d592",
+        "bytes": 849073
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode227-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "3e5f949d825fce4599632f331dcdffbb44013c7be0c41aee6642eff1f8192c46",
+        "bytes": 3809
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/227_andy-warhol.mp4",
+        "sha256": "81b98a601aa42b55b66254faacd5216d86910140356a2cb0e8593543e610eaf6",
+        "bytes": 108979758
+      }
+    },
+    {
+      "seq": 261,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/261_samuel-beckett.TRANSPORT.v1.json",
+        "sha256": "5316a30b13dc541a44891e17815bdcb2f4566c0a3dcb145280e87a7b379d5a77",
+        "bytes": 855525
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode261-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "7a01881f3946a06b1c2d0fa94346fd08afcb56bb917ee31a3c733e356fcad689",
+        "bytes": 3819
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/261_samuel-beckett.mp4",
+        "sha256": "3705dab833c739320c992bc03ec04d9441b35bb620434ba14609b48aa4e32212",
+        "bytes": 112438851
+      }
+    }
+  ],
+  "cumulative_new_sequences": [
+    135,
+    177,
+    147,
+    187,
+    141,
+    300,
+    227,
+    261
+  ],
+  "independent_media_review_reused": true,
+  "no_repeated_semantic_review": true,
+  "human_listening_claimed": false,
+  "posting_performed": false,
+  "remaining_review_ids": [],
+  "historical_packets_preserved": true
+}

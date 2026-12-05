@@ -1,0 +1,57 @@
+{
+  "schema": "sapp0-native-youtube-rss-observation-v1",
+  "observed_at": "2026-12-03T22:37:15.484797+00:00",
+  "method": "Operator-observed native Chrome AX trees and screenshots through cua_repl after explicit narration handoff; no new show submission.",
+  "channel_url": "https://studio.youtube.com/channel/UCu8m4hZOpTtpmazTa3WffRg/content/podcasts",
+  "observed_channel_id": "UCu8m4hZOpTtpmazTa3WffRg",
+  "observed_display_name": "Edgar de la Cruz",
+  "prior_authorized_channel_label": "Daidalos Zeus / @Daidalos_Zeus",
+  "channel_identity_comparison": "Exact channel ID matches the authorized Metricool and prior Studio route. Current dashboard displays Edgar de la Cruz; the displayed name is recorded without assuming a rename history.",
+  "prior_account_record": {
+    "platform": "YouTube",
+    "account": "@Daidalos_Zeus",
+    "login": "de0la0cruz@gmail.com",
+    "scope": "video + French podcasts",
+    "route_status": "Channel ID matched. Original video uploads and podcast playlist setup are tracked separately."
+  },
+  "prior_account_record_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/var/accounts.json",
+    "sha256": "a39a4c4eb97bb6982d605cd7fabd2f8d040e131498cf81f57b2ac1a04c8dede0"
+  },
+  "shows": [
+    {
+      "edition": "male",
+      "title": "333 Rhizomes · voix masculine",
+      "playlist_id": "PLRBZ7s-ZqPHo",
+      "studio_url": "https://studio.youtube.com/playlist/PLRBZ7s-ZqPHo/edit",
+      "visibility": "Private",
+      "video_count": 0,
+      "exact_status": "333 episodes will resume uploading tomorrow",
+      "state": "INGESTION_DEFERRED_BY_PROVIDER",
+      "feed_url_binding": "Title and existing show card observed; detail RSS URL not reopened in this short handoff.",
+      "reset_information": "Tomorrow is the provider wording observed on 2026-12-03; precise reset clock not shown."
+    },
+    {
+      "edition": "female",
+      "title": "333 Rhizomes · voix féminine",
+      "playlist_id": "PLF09VkVaJvao",
+      "studio_url": "https://studio.youtube.com/playlist/PLF09VkVaJvao/edit",
+      "visibility": "Private",
+      "video_count": 0,
+      "state": "OWNERSHIP_CODE_PENDING",
+      "exact_status": "Verification code sent to de0la0cruz@gmail.com. Enter it below to verify.",
+      "code_destination": "de0la0cruz@gmail.com",
+      "code_expiry_display": "Code expires in 60 min.",
+      "code_field_empty": true,
+      "verify_button_disabled": true,
+      "continued_existing_setup": true,
+      "resend_clicked": false,
+      "new_show_created": false
+    }
+  ],
+  "native_browser_released_to": "/root/french_producer",
+  "source_and_queue_tabs_preserved": true,
+  "active_capture_during_actions": false,
+  "remote_publication_claimed": false,
+  "no_credentials_recorded": true
+}

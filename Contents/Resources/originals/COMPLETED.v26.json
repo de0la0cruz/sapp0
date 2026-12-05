@@ -1,0 +1,94 @@
+{
+  "schema": "sapp0-original-delivery-completion-v3",
+  "at": "2026-12-04T00:42:17.338123+00:00",
+  "result": "CHECKED_DELIVERED",
+  "supersedes_completion_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/COMPLETED.v25.json",
+    "sha256": "f2de5d53fa31c981a3465bd5485c72695ab8a40b55d3db68949a714b4e6110f9",
+    "bytes": 3168
+  },
+  "checks": [
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY087_MECHANICAL_CHECK.v1.json",
+      "sha256": "57e0fd28949eb321c1ab0b6035c1ccb9d8b628d4bf0f4fba8d00ef3d0aaf7d8e",
+      "bytes": 1016447
+    }
+  ],
+  "latest_indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v165.tsv",
+      "sha256": "19e4e739d8c9a35c69f584edc05003bb5eeeb3fb4e4d502434f1556f298e0091",
+      "bytes": 47077
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v165.tsv",
+      "sha256": "328cc28573a1ee28c1d4b90ff81e8556ceca69334a2ea6d8f7881bc066b8e665",
+      "bytes": 67159
+    }
+  },
+  "delivered_episode_count": 127,
+  "new_episodes": [
+    {
+      "seq": 87,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/087_pharrell-williams.TRANSPORT.v1.json",
+        "sha256": "b7bef8708d44a13c677bf1410ae553f79bfa1994fb1884393370e103e7bf166a",
+        "bytes": 1000673
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode087-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "76644bd116118a3c18bfcdd0dcd659d8ea8553de0e19d78a7625f555f7331c23",
+        "bytes": 4049
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/087_pharrell-williams.mp4",
+        "sha256": "d1294f54ab78cc1ea1e7e1a82b47a7d21b470b2cf450694835d7133f88266cda",
+        "bytes": 121626096
+      }
+    }
+  ],
+  "cumulative_new_sequences": [
+    135,
+    177,
+    147,
+    187,
+    141,
+    300,
+    227,
+    261,
+    263,
+    41,
+    44,
+    292,
+    320,
+    272,
+    328,
+    314,
+    145,
+    57,
+    55,
+    324,
+    249,
+    206,
+    63,
+    93,
+    95,
+    253,
+    323,
+    65,
+    219,
+    87
+  ],
+  "independent_media_review_reused": true,
+  "no_repeated_semantic_review": true,
+  "human_listening_claimed": false,
+  "posting_performed": false,
+  "remaining_review_ids": [],
+  "historical_packets_preserved": true,
+  "code_ref": {
+    "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/record_sapp0_original_completion_087_v1.py",
+    "sha256": "491d8d343ecb02ed5a05fe86456d35da8ba4103645de9be4746a66d32f8a31dd",
+    "bytes": 3200
+  }
+}

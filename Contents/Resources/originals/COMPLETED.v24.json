@@ -1,0 +1,92 @@
+{
+  "schema": "sapp0-original-delivery-completion-v3",
+  "at": "2026-12-04T00:27:53.765085+00:00",
+  "result": "CHECKED_DELIVERED",
+  "supersedes_completion_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/COMPLETED.v23.json",
+    "sha256": "ecacaee79f150482ce88673358d8d5b88e76703360ec8d0cf8a2a679d1533c04",
+    "bytes": 3146
+  },
+  "checks": [
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY065_MECHANICAL_CHECK.v1.json",
+      "sha256": "b1c20b84c4a4e38012a3b82522b7f1f7df45a21b87ed9b7ff6749b20572467d7",
+      "bytes": 1003023
+    }
+  ],
+  "latest_indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v163.tsv",
+      "sha256": "91acef6ce807f01bef09b8b7dbdc33b98101daad023b4edb83b794282c51d3f7",
+      "bytes": 46319
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v163.tsv",
+      "sha256": "e0adad3f8e806902289fb97bdac33bc0a70c13c8eb01c917863c645805006a4a",
+      "bytes": 66025
+    }
+  },
+  "delivered_episode_count": 125,
+  "new_episodes": [
+    {
+      "seq": 65,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/065_jeff-buckley.TRANSPORT.v1.json",
+        "sha256": "8b2ead22a26a845c511de6e4a57b01bfed2e20259619e17b65fb4e4f456bff84",
+        "bytes": 986524
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode065-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "57c2b7365d11ad43da9f1a7dff5e0e2d186117735a38075747a1b41d2195d177",
+        "bytes": 3968
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/065_jeff-buckley.mp4",
+        "sha256": "c2d2c2f5b09a48d96fb98711291f23c1535100b666b16ac8183a66a3508d9c7f",
+        "bytes": 123053876
+      }
+    }
+  ],
+  "cumulative_new_sequences": [
+    135,
+    177,
+    147,
+    187,
+    141,
+    300,
+    227,
+    261,
+    263,
+    41,
+    44,
+    292,
+    320,
+    272,
+    328,
+    314,
+    145,
+    57,
+    55,
+    324,
+    249,
+    206,
+    63,
+    93,
+    95,
+    253,
+    323,
+    65
+  ],
+  "independent_media_review_reused": true,
+  "no_repeated_semantic_review": true,
+  "human_listening_claimed": false,
+  "posting_performed": false,
+  "remaining_review_ids": [],
+  "historical_packets_preserved": true,
+  "code_ref": {
+    "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/record_sapp0_original_completion_065_v1.py",
+    "sha256": "23596fd84bf999c9a2a9390821fcaeadeb9b936c81540990dabfb218e1c91eaf",
+    "bytes": 3200
+  }
+}

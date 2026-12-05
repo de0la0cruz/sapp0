@@ -1,0 +1,63 @@
+{
+  "captured_at": "2026-12-04T00:11:21.719324+00:00",
+  "assets": [
+    {
+      "seq": 93,
+      "url": "https://github.com/de0la0cruz/apple-feeds/releases/download/sapp0-333-original-videos-v1/original-093-c735ae1bc7c48771c4f1575d9670942e34816441c015340867485eeb19971dc6.mp4",
+      "http": 206,
+      "content_type": "application/octet-stream",
+      "content_range": "bytes 0-4095/134585178",
+      "asset_id": 829615534,
+      "remote_digest": "sha256:c735ae1bc7c48771c4f1575d9670942e34816441c015340867485eeb19971dc6",
+      "full_file_bytes": 134585178,
+      "prefix_sha256": "f16e0e7ea83a7153ccda7e85584101c1e717b4ced403128b32215edebe28ef89",
+      "prefix_matches_canonical": true
+    },
+    {
+      "seq": 95,
+      "url": "https://github.com/de0la0cruz/apple-feeds/releases/download/sapp0-333-original-videos-v1/original-095-e714a2116d076a34b4e2fe23c6f2d7319ebfb551920b6a99daa485867bff1e3a.mp4",
+      "http": 206,
+      "content_type": "application/octet-stream",
+      "content_range": "bytes 0-4095/124620106",
+      "asset_id": 829642497,
+      "remote_digest": "sha256:e714a2116d076a34b4e2fe23c6f2d7319ebfb551920b6a99daa485867bff1e3a",
+      "full_file_bytes": 124620106,
+      "prefix_sha256": "3580d32aa9d29a60f1d5e3ecc79f76d4efd92fe5a31f1bad04bb60948bea5e38",
+      "prefix_matches_canonical": true
+    },
+    {
+      "seq": 253,
+      "url": "https://github.com/de0la0cruz/apple-feeds/releases/download/sapp0-333-original-videos-v1/original-253-73d21b62eeed0d1a7360b9a4ddf1a800b11e335ffae7e1de31aea80071bd889e.mp4",
+      "http": 206,
+      "content_type": "application/octet-stream",
+      "content_range": "bytes 0-4095/127595759",
+      "asset_id": 829642553,
+      "remote_digest": "sha256:73d21b62eeed0d1a7360b9a4ddf1a800b11e335ffae7e1de31aea80071bd889e",
+      "full_file_bytes": 127595759,
+      "prefix_sha256": "c9cd2b1da95045ece72e016625c7602c8b2fe9c253cb9ba3b2b71617185bfe7f",
+      "prefix_matches_canonical": true
+    }
+  ],
+  "catalog": {
+    "url": "https://de0la0cruz.github.io/apple-feeds/sapp0/catalog.json",
+    "sha256": "f70d24dba12b2a6e3e50d61ddd1723dc919821cb370836f8d6619e9f00d424aa",
+    "videos": 123,
+    "originals": [
+      {
+        "seq": 93,
+        "name": "Chuck D",
+        "url": "https://github.com/de0la0cruz/apple-feeds/releases/download/sapp0-333-original-videos-v1/original-093-c735ae1bc7c48771c4f1575d9670942e34816441c015340867485eeb19971dc6.mp4"
+      },
+      {
+        "seq": 95,
+        "name": "Future",
+        "url": "https://github.com/de0la0cruz/apple-feeds/releases/download/sapp0-333-original-videos-v1/original-095-e714a2116d076a34b4e2fe23c6f2d7319ebfb551920b6a99daa485867bff1e3a.mp4"
+      },
+      {
+        "seq": 253,
+        "name": "Louise Bourgeois",
+        "url": "https://github.com/de0la0cruz/apple-feeds/releases/download/sapp0-333-original-videos-v1/original-253-73d21b62eeed0d1a7360b9a4ddf1a800b11e335ffae7e1de31aea80071bd889e.mp4"
+      }
+    ]
+  }
+}

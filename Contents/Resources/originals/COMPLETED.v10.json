@@ -1,0 +1,73 @@
+{
+  "schema": "sapp0-original-delivery-completion-v3",
+  "at": "2026-12-03T21:04:53.214306+00:00",
+  "result": "CHECKED_DELIVERED",
+  "supersedes_completion_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/COMPLETED.v9.json",
+    "sha256": "f87d520d49bb329fa9c33cd32fc4772b5223c924c1dff9a721091213aecc206e",
+    "bytes": 2745
+  },
+  "checks": [
+    {
+      "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/series-verification-20261126T154452ET/DELIVERY272_MECHANICAL_CHECK.v1.json",
+      "sha256": "6207f0eed4e3028232109a1561d6d9ec864384eafdf6d0e725c8aa440a1e8cf5",
+      "bytes": 911325
+    }
+  ],
+  "latest_indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v149.tsv",
+      "sha256": "aa4a63539ce0149e30817b4a73acc9baa9e75f18daed57ad6c2751802b056c37",
+      "bytes": 41163
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v149.tsv",
+      "sha256": "201c9ea054459d3c0366699a91faad4464870730e956334e6e3ded98de9b232b",
+      "bytes": 58515
+    }
+  },
+  "delivered_episode_count": 111,
+  "new_episodes": [
+    {
+      "seq": 272,
+      "status": "DELIVERED_AFTER_INDEPENDENT_MEDIA_REVIEW",
+      "transport_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/272_langston-hughes.TRANSPORT.v1.json",
+        "sha256": "ca3e49970cefe863f77586b9029399831fa7c2863deacbc0bd534e41ea016fb9",
+        "bytes": 893927
+      },
+      "independent_media_review_ref": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/outputs/video-pipeline-20261126T154535ET/reviews/episode272-render-audit-sapp0.v1/INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "0a6226ba88a447e2537b7d0c79c91654d6a9f998e4185703280cc21b4da2c5d1",
+        "bytes": 3723
+      },
+      "video_ref": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/272_langston-hughes.mp4",
+        "sha256": "77cc029675d36f796a4d615c8df01730ccc89985818f2a3012c66d16fa7eca8d",
+        "bytes": 94578141
+      }
+    }
+  ],
+  "cumulative_new_sequences": [
+    135,
+    177,
+    147,
+    187,
+    141,
+    300,
+    227,
+    261,
+    263,
+    41,
+    44,
+    292,
+    320,
+    272
+  ],
+  "independent_media_review_reused": true,
+  "no_repeated_semantic_review": true,
+  "human_listening_claimed": false,
+  "posting_performed": false,
+  "remaining_review_ids": [],
+  "historical_packets_preserved": true
+}

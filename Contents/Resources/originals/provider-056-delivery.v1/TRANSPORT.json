@@ -1,0 +1,226 @@
+{
+  "schema": "sapp0-provider-media-transport-v1",
+  "at": "2026-12-04T01:31:04.061687+00:00",
+  "seq": 56,
+  "generation_id": "AG-GEN-333.v1-056",
+  "provider": "elevenlabs",
+  "voice_id": "G4Wh6MqJNTzYtuAeMqv5",
+  "voice_name": "Eve - Narrative & Audiobooks",
+  "provenance_kind": "DERIVED_EXACT_PCM",
+  "independent_episode_review_ref": {
+    "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/work/elevenlabs-056-native-review-20261203/independent-production-review.v1/INDEPENDENT_ENCODED_MEDIA_REVIEW.v1.json",
+    "sha256": "8b86635c8e5c8f7eaf7047465257f6dcea9f3392c8e9062530eab9d3c05c4441",
+    "bytes": 4868
+  },
+  "source_assembly_receipt_ref": {
+    "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/work/elevenlabs-056-native-review-20261203/render.v1/MEDIA_RECEIPT.json",
+    "sha256": "fbdc962294fd2e39d9ea3d8c1001bd77f086dd9632ed537e1f437e61e090d2c0",
+    "bytes": 3620
+  },
+  "source_inputs": {
+    "transcript": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/ESSAYS/056_axl-rose.v2.md",
+      "bytes": 7558,
+      "sha256": "42054e8727b30fc89a61f6ca256f9b8e62babc83d6376f2d09c9af91572d7315"
+    },
+    "image": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/IMAGES_333.v4/056_axl_rose.jpg",
+      "sha256": "bf45de9e3970d715ad30549491d61983a5b4e90ac1a45b80253ccd3b857a1f76",
+      "bytes": 798793
+    },
+    "audio": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/056_axl-rose.wav",
+      "sha256": "64a17d14fc107a643e68043c7f1af7ff0939af32d6003cd4b51cf266c1bbc185",
+      "bytes": 42955352
+    },
+    "narration_receipt": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/056_axl-rose.NARRATION.verification.v1.json",
+      "sha256": "9a4a2d182d50c9c30bd257d69198f83f5102ac7e3270fd48e255b04382562b31",
+      "bytes": 4185
+    },
+    "alignment": {
+      "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/var/narration-intake/gen333/056/original/en-female/derived-20261204-v1/CAPTIONS.json",
+      "sha256": "370217eb09a4d47653ee4026e541b0d81774c789cd2125b86383894ab09b87f6",
+      "bytes": 8981
+    }
+  },
+  "delivered_files": [
+    {
+      "source": {
+        "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/var/narration-intake/gen333/056/original/en-female/derived-20261204-v1/audio.wav",
+        "sha256": "64a17d14fc107a643e68043c7f1af7ff0939af32d6003cd4b51cf266c1bbc185",
+        "bytes": 42955352
+      },
+      "destination": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/056_axl-rose.wav",
+        "sha256": "64a17d14fc107a643e68043c7f1af7ff0939af32d6003cd4b51cf266c1bbc185",
+        "bytes": 42955352
+      },
+      "bytes_identical": true
+    },
+    {
+      "source": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/work/elevenlabs-056-native-review-20261203/render.v1/video.mp4",
+        "sha256": "35a6c8f273582f7f711c406155c10f99a640fde3ab7b6fa7fc3c9c09bc61bdb9",
+        "bytes": 113822359
+      },
+      "destination": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/056_axl-rose.mp4",
+        "sha256": "35a6c8f273582f7f711c406155c10f99a640fde3ab7b6fa7fc3c9c09bc61bdb9",
+        "bytes": 113822359
+      },
+      "bytes_identical": true
+    },
+    {
+      "source": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/work/elevenlabs-056-native-review-20261203/render.v1/en.srt",
+        "sha256": "cea8c989ae051b38e8b4f3b9517868a7f1a0531e923c20407c5856b930c7392e",
+        "bytes": 4941
+      },
+      "destination": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/056_axl-rose.en.srt",
+        "sha256": "cea8c989ae051b38e8b4f3b9517868a7f1a0531e923c20407c5856b930c7392e",
+        "bytes": 4941
+      },
+      "bytes_identical": true
+    },
+    {
+      "source": {
+        "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/var/narration-intake/gen333/056/original/en-female/derived-20261204-v1/ACCEPTED.json",
+        "sha256": "b74f22f37c229c334cafc08abf7edceb7a28e1899a1082fc492a43d1ac3000de",
+        "bytes": 3209
+      },
+      "destination": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/056_axl-rose.PROVIDER_ACCEPTANCE.v1.json",
+        "sha256": "b74f22f37c229c334cafc08abf7edceb7a28e1899a1082fc492a43d1ac3000de",
+        "bytes": 3209
+      },
+      "bytes_identical": true
+    },
+    {
+      "source": {
+        "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/var/narration-intake/gen333/056/original/en-female/derived-20261204-v1/DERIVED.json",
+        "sha256": "4c0c04c1110259c19e9a00775e9e7487630bf0ef8e9782aa7915c9118e4244b1",
+        "bytes": 4442
+      },
+      "destination": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/056_axl-rose.PROVIDER_PROVENANCE.v1.json",
+        "sha256": "4c0c04c1110259c19e9a00775e9e7487630bf0ef8e9782aa7915c9118e4244b1",
+        "bytes": 4442
+      },
+      "bytes_identical": true
+    },
+    {
+      "source": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/work/elevenlabs-056-native-review-20261203/independent-production-review.v1/INDEPENDENT_ENCODED_MEDIA_REVIEW.v1.json",
+        "sha256": "8b86635c8e5c8f7eaf7047465257f6dcea9f3392c8e9062530eab9d3c05c4441",
+        "bytes": 4868
+      },
+      "destination": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/056_axl-rose.INDEPENDENT_MEDIA_REVIEW.v1.json",
+        "sha256": "8b86635c8e5c8f7eaf7047465257f6dcea9f3392c8e9062530eab9d3c05c4441",
+        "bytes": 4868
+      },
+      "bytes_identical": true
+    },
+    {
+      "source": {
+        "path": "/Users/edgardelacruz/Documents/Codex/2026-10-29/dow/work/elevenlabs-056-native-review-20261203/render.v1/MEDIA_RECEIPT.json",
+        "sha256": "fbdc962294fd2e39d9ea3d8c1001bd77f086dd9632ed537e1f437e61e090d2c0",
+        "bytes": 3620
+      },
+      "destination": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/056_axl-rose.SOURCE_RENDER_RECEIPT.v1.json",
+        "sha256": "fbdc962294fd2e39d9ea3d8c1001bd77f086dd9632ed537e1f437e61e090d2c0",
+        "bytes": 3620
+      },
+      "bytes_identical": true
+    },
+    {
+      "source": {
+        "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/provider-056-delivery.v1/NARRATION.json",
+        "sha256": "9a4a2d182d50c9c30bd257d69198f83f5102ac7e3270fd48e255b04382562b31",
+        "bytes": 4185
+      },
+      "destination": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/056_axl-rose.NARRATION.verification.v1.json",
+        "sha256": "9a4a2d182d50c9c30bd257d69198f83f5102ac7e3270fd48e255b04382562b31",
+        "bytes": 4185
+      },
+      "bytes_identical": true
+    },
+    {
+      "source": {
+        "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/provider-056-delivery.v1/ASSEMBLY.json",
+        "sha256": "5bd9e97cf0704245d6afded77314fd0e97d8edbbc45075a6876d5d8f2f3c0544",
+        "bytes": 2900
+      },
+      "destination": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/056_axl-rose.ASSEMBLY_RECEIPT.v1.json",
+        "sha256": "5bd9e97cf0704245d6afded77314fd0e97d8edbbc45075a6876d5d8f2f3c0544",
+        "bytes": 2900
+      },
+      "bytes_identical": true
+    },
+    {
+      "source": {
+        "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/provider-056-delivery.v1/AUDIO-INDEX.tsv",
+        "sha256": "42c81a82f443481b657a20b91ed09cd5b97b06d79a964d3b947dc7c78a045cff",
+        "bytes": 47856
+      },
+      "destination": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v167.tsv",
+        "sha256": "42c81a82f443481b657a20b91ed09cd5b97b06d79a964d3b947dc7c78a045cff",
+        "bytes": 47856
+      },
+      "bytes_identical": true
+    },
+    {
+      "source": {
+        "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/originals/provider-056-delivery.v1/VIDEOS-INDEX.tsv",
+        "sha256": "61f199f25a5da417831f0992e6cd7d4a4ff04ddc2aa38347c6e607777511147c",
+        "bytes": 68210
+      },
+      "destination": {
+        "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v167.tsv",
+        "sha256": "61f199f25a5da417831f0992e6cd7d4a4ff04ddc2aa38347c6e607777511147c",
+        "bytes": 68210
+      },
+      "bytes_identical": true
+    }
+  ],
+  "indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v167.tsv",
+      "sha256": "42c81a82f443481b657a20b91ed09cd5b97b06d79a964d3b947dc7c78a045cff",
+      "bytes": 47856
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v167.tsv",
+      "sha256": "61f199f25a5da417831f0992e6cd7d4a4ff04ddc2aa38347c6e607777511147c",
+      "bytes": 68210
+    }
+  },
+  "previous_indexes": {
+    "AUDIO": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/AUDIO/INDEX.v166.tsv",
+      "sha256": "675475e571e42c16cf7b196376eb68266c28f7aef3b3809500006c53c62a2bb5",
+      "bytes": 47457
+    },
+    "VIDEOS": {
+      "path": "/Users/edgardelacruz/Desktop/openai-codex-execution-prompt-ag-ng-2/REGEX GENERATIONS/ATHEOLOGY_VIDEO_ESSAYS/GEN_333.v1/VIDEOS/INDEX.v166.tsv",
+      "sha256": "abf1b663c3e40e95365775491105e270dd204c50b7b499215b1970568d30c6bd",
+      "bytes": 67730
+    }
+  },
+  "existing_files_preserved": true,
+  "no_overwrites": true,
+  "human_listening_reviewed": false,
+  "publication_performed": false,
+  "series_complete": false,
+  "code_ref": {
+    "path": "/Users/edgardelacruz/Desktop/Sapp0.app/Contents/Resources/narration/register.py",
+    "sha256": "e9f138a69f50637f825cdad968dd811a0b3b80144d5ba248d35c4cb0a4512469",
+    "bytes": 15192
+  }
+}
